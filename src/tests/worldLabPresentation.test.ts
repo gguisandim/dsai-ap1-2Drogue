@@ -45,7 +45,7 @@ function project(variantId?: string) {
 }
 
 describe('World Lab visual presentation inspection', () => {
-  it('exposes theme, tileset, frames, spritesheets, decorations and Puny origin', () => {
+  it('exposes theme, tileset, frames, spritesheets, decorations and asset origins', () => {
     const { stage } = project();
     const visual = stage.visualPresentation;
     expect(visual).toBeDefined();
@@ -58,13 +58,17 @@ describe('World Lab visual presentation inspection', () => {
         textureKey: 'puny_world', frameWidth: 16, frameHeight: 16, frameCount: 1755,
       }),
       expect.objectContaining({
-        textureKey: 'puny_warrior_128', frameWidth: 128, frameHeight: 114, frameCount: 12,
+        textureKey: 'creature_igapo_afogado', frameWidth: 128, frameHeight: 114, frameCount: 12,
       }),
     ]));
     expect(visual?.assetOrigins).toEqual(expect.arrayContaining([
       expect.objectContaining({
         assetId: 'asset.puny.world', pack: 'Puny World (16x16)',
         author: 'Shade', license: 'CC0',
+      }),
+      expect.objectContaining({
+        assetId: 'asset.creature.igapo.afogado',
+        pack: 'Criaturas regionais do Umbra Trail — etapa 1',
       }),
     ]));
     expect(visual?.decorations?.map(decoration => decoration.id)).toEqual(expect.arrayContaining([

@@ -21,8 +21,8 @@ const GROVE_TEXTURE = 'texture.raiz-do-mundo.grove';
 const ENTRANCE_TEXTURE = 'texture.raiz-do-mundo.entrance';
 const PASSAGE_TEXTURE = 'texture.raiz-do-mundo.passage';
 const MAGE_TEXTURE = 'texture.raiz-do-mundo.puny-mage';
-const WARRIOR_TEXTURE = 'texture.raiz-do-mundo.puny-warrior';
-const ARCHER_TEXTURE = 'texture.raiz-do-mundo.puny-archer';
+const ROOT_VINE_TEXTURE = 'texture.raiz-do-mundo.raiz-cipo';
+const ROOT_BUD_TEXTURE = 'texture.raiz-do-mundo.raiz-broto';
 
 const frame = (value: number, extra: { readonly tint?: number; readonly alpha?: number } = {}) =>
   Object.freeze({ textureId: WORLD_TEXTURE, frame: value, ...extra });
@@ -38,7 +38,7 @@ const groundFrame = (value: number) => Object.freeze({
   frame: value,
 });
 
-const enemyAnimations = (prefix: 'puny_warrior' | 'puny_archer') => Object.freeze({
+const enemyAnimations = (prefix: string) => Object.freeze({
   walk: `${prefix}_walk`, attack: `${prefix}_attack`, hurt: `${prefix}_hurt`,
 });
 
@@ -97,8 +97,18 @@ export const WORLD_ROOT_VISUAL_RESOURCES: ChapterVisualResources = Object.freeze
     Object.freeze({ id: ENTRANCE_TEXTURE, textureKey: 'world_root_entrance' }),
     Object.freeze({ id: PASSAGE_TEXTURE, textureKey: 'world_root_passage' }),
     Object.freeze({ id: MAGE_TEXTURE, textureKey: 'puny_mage', frameWidth: 32, frameHeight: 32, frameCount: 24 * 8 }),
-    Object.freeze({ id: WARRIOR_TEXTURE, textureKey: 'puny_warrior_128', frameWidth: 128, frameHeight: 114, frameCount: 12 }),
-    Object.freeze({ id: ARCHER_TEXTURE, textureKey: 'puny_archer_128', frameWidth: 128, frameHeight: 114, frameCount: 12 }),
+    Object.freeze({
+      id: ROOT_VINE_TEXTURE, textureKey: 'creature_raiz_cipo',
+      frameWidth: 128, frameHeight: 114, frameCount: 12,
+      sourceWidth: 512, sourceHeight: 342, pixelArt: true,
+      perspective: 'top-down' as const, originId: 'origin.umbra.creatures.imagegen',
+    }),
+    Object.freeze({
+      id: ROOT_BUD_TEXTURE, textureKey: 'creature_raiz_broto',
+      frameWidth: 128, frameHeight: 114, frameCount: 12,
+      sourceWidth: 512, sourceHeight: 342, pixelArt: true,
+      perspective: 'top-down' as const, originId: 'origin.umbra.creatures.imagegen',
+    }),
   ]),
   tilesets: Object.freeze([Object.freeze({
     id: WORLD_ROOT_TILESET_ID, revision: 1, tileSize: 32 as const,
@@ -198,12 +208,14 @@ export const WORLD_ROOT_VISUAL_RESOURCES: ChapterVisualResources = Object.freeze
       animations: Object.freeze({ idle: 'puny_mage_idle' }), tint: 0xb9fff0, scale: 1.7, depth: 6,
     }),
     Object.freeze({
-      id: 'sprite.raiz-do-mundo.guardian', textureId: WARRIOR_TEXTURE,
-      animations: enemyAnimations('puny_warrior'), tint: 0x9bc88d, scale: 1, depth: 5,
+      id: 'sprite.raiz-do-mundo.raiz-cipo', textureId: ROOT_VINE_TEXTURE,
+      animations: enemyAnimations('creature_raiz_cipo'), scale: 1, depth: 5,
+      anchor: Object.freeze({ x: 0.5, y: 0.5 }), scaleClass: 'character' as const,
     }),
     Object.freeze({
-      id: 'sprite.raiz-do-mundo.archer', textureId: ARCHER_TEXTURE,
-      animations: enemyAnimations('puny_archer'), tint: 0x89d7c8, scale: 1, depth: 5,
+      id: 'sprite.raiz-do-mundo.raiz-broto', textureId: ROOT_BUD_TEXTURE,
+      animations: enemyAnimations('creature_raiz_broto'), scale: 1, depth: 5,
+      anchor: Object.freeze({ x: 0.5, y: 0.5 }), scaleClass: 'character' as const,
     }),
   ]),
   sounds: Object.freeze([
@@ -248,8 +260,8 @@ export const WORLD_ROOT_PRESENTATION: StagePresentationDefinition = Object.freez
   tilesetId: WORLD_ROOT_TILESET_ID,
   npcSprites: Object.freeze({ 'environment.world-root-keeper': 'sprite.raiz-do-mundo.keeper' }),
   enemySprites: Object.freeze({
-    affinity: 'sprite.raiz-do-mundo.guardian',
-    applaud: 'sprite.raiz-do-mundo.archer',
+    affinity: 'sprite.raiz-do-mundo.raiz-cipo',
+    applaud: 'sprite.raiz-do-mundo.raiz-broto',
   }),
   audioProfileId: WORLD_ROOT_AUDIO_PROFILE_ID,
   environmentId: WORLD_ROOT_ENVIRONMENT_ID,

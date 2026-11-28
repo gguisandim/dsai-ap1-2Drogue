@@ -14,6 +14,10 @@ import { preloadFloresAssets } from '../presentation/assets/bootFloresAssets';
 import { createPalacioAnimations, preloadPalacioAssets } from '../presentation/assets/bootPalacioAssets';
 import { createMinasAnimations, preloadMinasAssets } from '../presentation/assets/bootMinasAssets';
 import { preloadStageSummaryAssets } from '../presentation/assets/bootStageSummaryAssets';
+import {
+  createCreatureAnimations,
+  preloadCreatureAssets,
+} from '../presentation/assets/bootCreatureAssets';
 
 export class BootScene extends Phaser.Scene {
   constructor() {
@@ -28,6 +32,7 @@ export class BootScene extends Phaser.Scene {
         frameHeight: 114,
       });
     });
+    preloadCreatureAssets(this);
     preloadPunyAssets(this);
     preloadIgapoAssets(this);
     preloadWorldRootAssets(this);
@@ -54,6 +59,7 @@ export class BootScene extends Phaser.Scene {
     createPlayerClassAnimations(this);
     createPalacioAnimations(this);
     createMinasAnimations(this);
+    createCreatureAnimations(this);
 
     ['enemy_melee_anim', 'enemy_ranged_anim', 'boss_guardian_anim'].forEach(key => {
       this.anims.create({

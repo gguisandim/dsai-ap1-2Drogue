@@ -80,8 +80,10 @@ export const IGAPO_SCENERY_IDS = Object.freeze({
 
 const PUNY_WORLD_TEXTURE = 'texture.aguas.puny-world';
 const PUNY_MAGE_TEXTURE = 'texture.aguas.puny-mage';
-const PUNY_WARRIOR_TEXTURE = 'texture.aguas.puny-warrior';
-const PUNY_ARCHER_TEXTURE = 'texture.aguas.puny-archer';
+const IGAPO_DROWNED_TEXTURE = 'texture.aguas.igapo-afogado';
+const IGAPO_LANTERN_TEXTURE = 'texture.aguas.igapo-lanternario';
+const CORRUPTED_SHARD_TEXTURE = 'texture.aguas.coracao-estilhado';
+const CORRUPTED_ORACLE_TEXTURE = 'texture.aguas.coracao-oraculo';
 
 const IGAPO_ASSET_ORIGIN_ID = 'origin.aguas.igapo-original';
 
@@ -163,7 +165,7 @@ const worldTile = (
   ...(extra.variants ? { variants: Object.freeze(extra.variants) } : {}),
 });
 
-const enemyAnimations = (prefix: 'puny_warrior' | 'puny_archer') => Object.freeze({
+const enemyAnimations = (prefix: string) => Object.freeze({
   walk: `${prefix}_walk`,
   attack: `${prefix}_attack`,
   hurt: `${prefix}_hurt`,
@@ -1243,30 +1245,16 @@ export const AGUAS_VISUAL_RESOURCES: ChapterVisualResources = Object.freeze({
       originId: IGAPO_ASSET_ORIGIN_ID,
     }),
     ...originalTextures,
-    Object.freeze({
-      id: PUNY_WARRIOR_TEXTURE,
-      textureKey: 'puny_warrior_128',
-      frameWidth: 128,
-      frameHeight: 114,
-      frameCount: 12,
-      sourceWidth: 512,
-      sourceHeight: 342,
-      pixelArt: true,
-      perspective: 'top-down' as const,
-      originId: 'origin.puny-characters',
-    }),
-    Object.freeze({
-      id: PUNY_ARCHER_TEXTURE,
-      textureKey: 'puny_archer_128',
-      frameWidth: 128,
-      frameHeight: 114,
-      frameCount: 12,
-      sourceWidth: 512,
-      sourceHeight: 342,
-      pixelArt: true,
-      perspective: 'top-down' as const,
-      originId: 'origin.puny-characters',
-    }),
+    ...[
+      [IGAPO_DROWNED_TEXTURE, 'creature_igapo_afogado'],
+      [IGAPO_LANTERN_TEXTURE, 'creature_igapo_lanternario'],
+      [CORRUPTED_SHARD_TEXTURE, 'creature_coracao_estilhado'],
+      [CORRUPTED_ORACLE_TEXTURE, 'creature_coracao_oraculo'],
+    ].map(([id, textureKey]) => Object.freeze({
+      id, textureKey, frameWidth: 128, frameHeight: 114, frameCount: 12,
+      sourceWidth: 512, sourceHeight: 342, pixelArt: true,
+      perspective: 'top-down' as const, originId: 'origin.umbra.creatures.imagegen',
+    })),
   ]),
   tilesets: Object.freeze([igapoRibeirinhoTileset, igapoSombrioTileset]),
   decorations: Object.freeze([
@@ -1286,9 +1274,8 @@ export const AGUAS_VISUAL_RESOURCES: ChapterVisualResources = Object.freeze({
     }),
     Object.freeze({
       id: IGAPO_AFFINITY_SPRITE_ID,
-      textureId: PUNY_WARRIOR_TEXTURE,
-      animations: enemyAnimations('puny_warrior'),
-      tint: 0xa8e6c0,
+      textureId: IGAPO_DROWNED_TEXTURE,
+      animations: enemyAnimations('creature_igapo_afogado'),
       scale: 1,
       depth: 5,
       anchor: Object.freeze({ x: 0.5, y: 0.5 }),
@@ -1296,9 +1283,8 @@ export const AGUAS_VISUAL_RESOURCES: ChapterVisualResources = Object.freeze({
     }),
     Object.freeze({
       id: IGAPO_APPLAUD_SPRITE_ID,
-      textureId: PUNY_ARCHER_TEXTURE,
-      animations: enemyAnimations('puny_archer'),
-      tint: 0xa8ddec,
+      textureId: IGAPO_LANTERN_TEXTURE,
+      animations: enemyAnimations('creature_igapo_lanternario'),
       scale: 1,
       depth: 5,
       anchor: Object.freeze({ x: 0.5, y: 0.5 }),
@@ -1316,9 +1302,8 @@ export const AGUAS_VISUAL_RESOURCES: ChapterVisualResources = Object.freeze({
     }),
     Object.freeze({
       id: IGAPO_SOMBRIO_AFFINITY_SPRITE_ID,
-      textureId: PUNY_WARRIOR_TEXTURE,
-      animations: enemyAnimations('puny_warrior'),
-      tint: 0x86ac9d,
+      textureId: CORRUPTED_SHARD_TEXTURE,
+      animations: enemyAnimations('creature_coracao_estilhado'),
       scale: 1,
       depth: 5,
       anchor: Object.freeze({ x: 0.5, y: 0.5 }),
@@ -1326,9 +1311,8 @@ export const AGUAS_VISUAL_RESOURCES: ChapterVisualResources = Object.freeze({
     }),
     Object.freeze({
       id: IGAPO_SOMBRIO_APPLAUD_SPRITE_ID,
-      textureId: PUNY_ARCHER_TEXTURE,
-      animations: enemyAnimations('puny_archer'),
-      tint: 0x7f9fb4,
+      textureId: CORRUPTED_ORACLE_TEXTURE,
+      animations: enemyAnimations('creature_coracao_oraculo'),
       scale: 1,
       depth: 5,
       anchor: Object.freeze({ x: 0.5, y: 0.5 }),

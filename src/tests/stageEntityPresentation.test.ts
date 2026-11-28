@@ -100,10 +100,20 @@ describe('stage entity presentation', () => {
       animations: { idle: 'puny_mage_idle' },
     });
     expect(loaded.presentation.enemySprites.affinity).toMatchObject({
-      id: 'sprite.aguas.affinity-forgotten', textureKey: 'puny_warrior_128', tint: 0xa8e6c0,
+      id: 'sprite.aguas.affinity-forgotten', textureKey: 'creature_igapo_afogado',
+      animations: {
+        walk: 'creature_igapo_afogado_walk',
+        attack: 'creature_igapo_afogado_attack',
+        hurt: 'creature_igapo_afogado_hurt',
+      },
     });
     expect(loaded.presentation.enemySprites.applaud).toMatchObject({
-      id: 'sprite.aguas.applaud-forgotten', textureKey: 'puny_archer_128', tint: 0xa8ddec,
+      id: 'sprite.aguas.applaud-forgotten', textureKey: 'creature_igapo_lanternario',
+      animations: {
+        walk: 'creature_igapo_lanternario_walk',
+        attack: 'creature_igapo_lanternario_attack',
+        hurt: 'creature_igapo_lanternario_hurt',
+      },
     });
     expect(loaded.encounter?.waves.flatMap(wave => wave.enemies.map(enemy => enemy.type)))
       .toEqual(['affinity', 'applaud', 'affinity', 'affinity', 'applaud']);
