@@ -38,6 +38,10 @@ export class BootScene extends Phaser.Scene {
       frameWidth: 32,
       frameHeight: 32,
     });
+    this.load.spritesheet('vestibule_cathedral', new URL('../assets/vestibule/cathedral.svg', import.meta.url).href, {
+      frameWidth: 32,
+      frameHeight: 32,
+    });
     if (!this.isStageSummaryCaptureRequested()) preloadStageSummaryAssets(this);
   }
 

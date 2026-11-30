@@ -6,6 +6,7 @@ const CAPTURE_WIDTH = 460;
 const CAPTURE_HEIGHT = 250;
 const CAPTURE_FOCUS: Readonly<Record<string, { x: number; y: number }>> = {
   level_01_forgotten_passage: { x: 22.5, y: 8.5 },
+  level_01_vestibule: { x: 21, y: 16.5 },
 };
 
 interface StageSummaryCaptureData {
@@ -20,6 +21,7 @@ interface StageSummaryCaptureState {
   readonly title?: string;
   readonly renderer?: 'webgl' | 'canvas';
   readonly renderSetupMs?: number;
+  readonly rendererHeapBytes?: number;
   readonly error?: string;
 }
 
@@ -85,6 +87,8 @@ export class StageSummaryCaptureScene extends Phaser.Scene {
         false,
       );
       const renderSetupMs = performance.now() - renderStartedAt;
+      const chromiumPerformance: Performance & { memory?: { usedJSHeapSize: number } } = performance;
+      const rendererHeapBytes = chromiumPerformance.memory?.usedJSHeapSize;
 
       this.time.delayedCall(100, () => {
         this.setCaptureState({
@@ -94,6 +98,7 @@ export class StageSummaryCaptureScene extends Phaser.Scene {
           title: loaded.manifest.title,
           renderer: this.game.renderer.type === Phaser.WEBGL ? 'webgl' : 'canvas',
           renderSetupMs,
+          rendererHeapBytes,
         });
       });
     } catch (error) {

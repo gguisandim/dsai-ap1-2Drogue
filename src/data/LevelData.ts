@@ -1,5 +1,6 @@
 // src/data/LevelData.ts
 import { createVeiledGardensLevelDefinition } from '../stages/chapters/flores-veladas/veiledGardensMap';
+import { composeVestibuleDecorations } from './VestibuleEnvironment';
 // Hand-crafted level definitions for the Bayonetta-inspired roguelike.
 // Each level has a tile map (40 wide × 25 tall), enemy placements, item placements,
 // decorations, and metadata.
@@ -93,7 +94,7 @@ export interface LevelDefinition {
 // ═══════════════════════════════════════════════════════════════════
 // LEVEL 1 — THE VESTIBULE (Tutorial)
 // ═══════════════════════════════════════════════════════════════════
-export const LEVEL_01_VESTIBULE: LevelDefinition = {
+const legacyVestibule: LevelDefinition = {
   id: 'level_01_vestibule',
   name: 'The Vestibule',
   description: 'The entrance hall of Vigrid Cathedral. A place of fading holiness, now corrupted by angelic zealots.',
@@ -175,6 +176,11 @@ export const LEVEL_01_VESTIBULE: LevelDefinition = {
   ],
   parTime: 120,
   difficulty: 1,
+};
+
+export const LEVEL_01_VESTIBULE: LevelDefinition = {
+  ...legacyVestibule,
+  decorations: composeVestibuleDecorations(legacyVestibule),
 };
 
 // ═══════════════════════════════════════════════════════════════════

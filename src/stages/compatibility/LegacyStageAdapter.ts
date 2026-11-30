@@ -1,9 +1,10 @@
 import { CORRIDOR_LEVEL } from '../../data/CorridorLevelData';
-import { ALL_LEVELS, LevelDefinition } from '../../data/LevelData';
+import { ALL_LEVELS, LEVEL_01_VESTIBULE, LevelDefinition } from '../../data/LevelData';
 import { VERSE_SECTIONS } from '../../data/VerseLevelData';
-import type { ChapterId, ChapterManifest, StageId, StageModule } from '../contracts';
+import type { ChapterId, ChapterManifest, StageId, StageModule, StagePresentationDefinition } from '../contracts';
 import { StageRegistry } from '../runtime/StageRegistry';
 import { PASSAGE_PRESENTATION, PASSAGE_VISUAL_RESOURCES } from './PassagePresentation';
+import { VESTIBULE_PRESENTATION, VESTIBULE_VISUAL_RESOURCES } from './VestibulePresentation';
 
 interface LegacyChapterRegistration {
   readonly chapter: ChapterManifest;
@@ -14,6 +15,7 @@ interface LegacyChapterDefinition {
   readonly id: ChapterId;
   readonly title: string;
   readonly levels: readonly LevelDefinition[];
+  readonly visualResources?: ChapterManifest['visualResources'];
 }
 
 /** IDs whose canonical module is now owned by an authored campaign chapter. */
@@ -23,9 +25,14 @@ const UNMIGRATED_LEGACY_LEVELS = ALL_LEVELS.filter(level => !migratedLegacyStage
 
 const LEGACY_CHAPTER_DEFINITIONS: readonly LegacyChapterDefinition[] = [
   { id: 'legacy.verse', title: 'Legacy Verse Sections', levels: VERSE_SECTIONS },
-  { id: 'legacy.levels', title: 'Legacy Authored Levels', levels: UNMIGRATED_LEGACY_LEVELS },
-  { id: 'legacy.corridor', title: 'Legacy Forgotten Passage', levels: [CORRIDOR_LEVEL] },
+  { id: 'legacy.levels', title: 'Legacy Authored Levels', levels: UNMIGRATED_LEGACY_LEVELS, visualResources: VESTIBULE_VISUAL_RESOURCES },
+  { id: 'legacy.corridor', title: 'Legacy Forgotten Passage', levels: [CORRIDOR_LEVEL], visualResources: PASSAGE_VISUAL_RESOURCES },
 ];
+
+const LEGACY_PRESENTATIONS = new Map<string, StagePresentationDefinition>([
+  [CORRIDOR_LEVEL.id, PASSAGE_PRESENTATION],
+  [LEVEL_01_VESTIBULE.id, VESTIBULE_PRESENTATION],
+]);
 
 export function createLegacyStageModule(
   level: LevelDefinition,
@@ -33,6 +40,7 @@ export function createLegacyStageModule(
   order: number,
   targetStageId: StageId | 'campaign.complete',
 ): StageModule {
+  const presentation = LEGACY_PRESENTATIONS.get(level.id);
   return {
     manifest: {
       schemaVersion: 1,
@@ -49,7 +57,7 @@ export function createLegacyStageModule(
         targetStageId,
       }],
       tags: ['legacy'],
-      ...(level.id === CORRIDOR_LEVEL.id ? { presentation: PASSAGE_PRESENTATION } : {}),
+      ...(presentation ? { presentation } : {}),
     },
   };
 }
@@ -70,7 +78,7 @@ function createLegacyChapterRegistration(definition: LegacyChapterDefinition): L
       title: definition.title,
       stageIds,
       entryStageId: stageIds[0],
-      ...(definition.id === 'legacy.corridor' ? { visualResources: PASSAGE_VISUAL_RESOURCES } : {}),
+      ...(definition.visualResources ? { visualResources: definition.visualResources } : {}),
       tags: ['legacy'],
     },
     stages,

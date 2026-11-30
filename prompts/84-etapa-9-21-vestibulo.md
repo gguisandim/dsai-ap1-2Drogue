@@ -8,13 +8,29 @@
 - Esforço: `desconhecido`
 - SPEC: `SPEC/2026-11-27-etapa-9-21-vestibulo.md`
 - Commit: `pendente`
-- Execução: `pendente`
+- Execução: `23 testes dirigidos e 1.238 testes em 103 suítes aprovados; gates, build, validate:pages, auditoria de segredos e git diff --check aprovados; captura e inspeção WebGL antes e depois a 460 × 250; montagem de 46,3 para 53,1 ms e heap JS de 43,09 para 44,15 MiB em amostras únicas`
 
 ## Arquivos modificados
 
 - `SPEC/2026-11-27-etapa-9-21-vestibulo.md`
 - `SPEC/README.md`
 - `prompts/84-etapa-9-21-vestibulo.md`
+- `docs/diario-de-desenvolvimento.md`
+- `docs/evidence/etapa-9-21/antes.png`
+- `scripts/capture-stage-summaries.cjs`
+- `src/assets/stage-summaries/level-01-vestibule--default.png`
+- `src/assets/vestibule/cathedral.svg`
+- `src/data/LevelData.ts`
+- `src/data/VestibuleEnvironment.ts`
+- `src/data/composeEnvironmentalDecorations.ts`
+- `src/devtools/stage-summary-capture/StageSummaryCaptureScene.ts`
+- `src/scenes/BootScene.ts`
+- `src/stages/compatibility/LegacyPunyAppearance.ts`
+- `src/stages/compatibility/LegacyStageAdapter.ts`
+- `src/stages/compatibility/PassagePresentation.ts`
+- `src/stages/compatibility/VestibulePresentation.ts`
+- `src/tests/passageEnvironment.test.ts`
+- `src/tests/vestibuleEnvironment.test.ts`
 
 ## Prompt efetivamente recebido
 

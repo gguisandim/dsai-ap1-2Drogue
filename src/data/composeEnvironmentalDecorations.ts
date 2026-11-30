@@ -7,6 +7,7 @@ export interface EnvironmentalRegion {
   readonly id: string;
   readonly bounds: readonly [left: number, top: number, right: number, bottom: number];
   readonly tiles: readonly number[];
+  readonly adjacentTo?: readonly number[];
   readonly props: readonly Prop[];
 }
 
@@ -16,6 +17,15 @@ function rank(id: string, { x, y }: Point): number {
     hash = Math.imul(hash ^ character.charCodeAt(0), 16777619);
   }
   return (hash ^ (hash >>> 16)) >>> 0;
+}
+
+function bordersTile(
+  map: readonly (readonly number[])[],
+  { x, y }: Point,
+  tiles: readonly number[],
+): boolean {
+  return [map[y - 1]?.[x], map[y][x - 1], map[y][x + 1], map[y + 1]?.[x]]
+    .some(tile => tile !== undefined && tiles.includes(tile));
 }
 
 /** Assigns each prop to one distinct eligible tile, in stable region priority. */
@@ -29,7 +39,7 @@ export function composeEnvironmentalDecorations(
   const regionIds = new Set<string>();
   const result: DecorationPlacement[] = [];
 
-  for (const { id, bounds: [left, top, right, bottom], tiles, props } of regions) {
+  for (const { id, bounds: [left, top, right, bottom], tiles, adjacentTo, props } of regions) {
     if (regionIds.has(id)) throw new Error(`Duplicate environmental region: ${id}`);
     regionIds.add(id);
     if (![left, top, right, bottom].every(Number.isInteger) ||
@@ -42,7 +52,8 @@ export function composeEnvironmentalDecorations(
     for (let y = top; y <= bottom; y++) {
       for (let x = left; x <= right; x++) {
         const point = { x, y };
-        if (tiles.includes(map[y][x]) && !occupied.has(key(point))) {
+        if (tiles.includes(map[y][x]) && !occupied.has(key(point)) &&
+            (adjacentTo === undefined || bordersTile(map, point, adjacentTo))) {
           candidates.push({ point, rank: rank(id, point) });
         }
       }

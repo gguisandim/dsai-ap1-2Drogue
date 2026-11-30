@@ -222,6 +222,7 @@ async function run() {
     fs.mkdirSync(profileDir, { recursive: true });
     browser = spawn(browserPath, [
       '--headless=new',
+      '--enable-precise-memory-info',
       `--remote-debugging-port=${cdpPort}`,
       '--remote-debugging-address=127.0.0.1',
       '--remote-allow-origins=*',
@@ -320,7 +321,10 @@ async function run() {
         const hash = require('node:crypto').createHash('sha256').update(validated).digest('hex');
         hashes.set(hash, (hashes.get(hash) ?? 0) + 1);
         const setupTime = Number.isFinite(state.renderSetupMs) ? ` setup=${state.renderSetupMs.toFixed(1)}ms` : '';
-        console.log(`${index + 1}/${targets.length} ${target.stageId} [${target.presentationVariantId ?? 'default'}] ${target.fileName} ${state.renderer}${setupTime}`);
+        const heap = Number.isFinite(state.rendererHeapBytes)
+          ? ` heap=${(state.rendererHeapBytes / 1024 ** 2).toFixed(2)}MiB`
+          : '';
+        console.log(`${index + 1}/${targets.length} ${target.stageId} [${target.presentationVariantId ?? 'default'}] ${target.fileName} ${state.renderer}${setupTime}${heap}`);
       } finally {
         cdp.close();
         cdp = undefined;

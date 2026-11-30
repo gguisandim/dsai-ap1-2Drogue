@@ -1,5 +1,25 @@
 # Diário de desenvolvimento
 
+## 2026-11-27 — Etapa 9.21, Vestíbulo de Vigrid
+
+- O Vestíbulo recebeu um atlas de mármore, alvenaria, colunas, vitrais e
+  ornamentos em pixel art. Os 14 adereços originais mantêm suas posições.
+  Doze novos elementos ocupam bordas autorizadas entre entrada, alas e saída.
+- A composição agora aceita adjacência ortogonal e exclui posições reservadas
+  por itens, inimigos, ondas e patrulhas. As seis luzes acompanham a posição
+  resolvida das luminárias. Os adversários reutilizam a apresentação Puny
+  da Passagem, com tons próprios e os mesmos parâmetros de combate do Vestíbulo.
+- O ambiente foi inspecionado pelas [capturas WebGL antes](evidence/etapa-9-21/antes.png)
+  e [depois](../src/assets/stage-summaries/level-01-vestibule--default.png),
+  com o mesmo enquadramento de 460 × 250. Somente o resumo do Vestíbulo foi
+  regenerado. A homologação humana segue pendente.
+- Em uma amostra por versão, a montagem passou de 46,3 para 53,1 ms e o
+  heap JavaScript do Chromium de 43,09 para 44,15 MiB. A medição não cobre
+  FPS em combate, recursos nativos ou memória da GPU.
+- A execução de fechamento em 2026-11-30 aprovou 1.238 testes em 103 suítes.
+  Também passaram os 23 testes dirigidos, gates, build, validação do
+  artefato do Pages, auditoria de segredos e verificação de whitespace.
+
 ## 2026-11-27 — Etapa 9.20, A Passagem Esquecida
 
 - A cripta recebeu alvenaria em pixel art, variações de piso e parede,
