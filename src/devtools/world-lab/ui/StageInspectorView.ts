@@ -91,7 +91,7 @@ const TILE_COLORS: Readonly<Record<number, string>> = Object.freeze({
 
 const MARKER_LABEL: Readonly<Record<WorldLabStageMarker['kind'], string>> = Object.freeze({
   spawn: 'S', enemy: 'E', boss: 'B', item: 'I', npc: 'N', anchor: 'A',
-  'section-exit': '↗', 'physical-exit': 'X', decoration: 'D',
+  'section-exit': '↗', 'physical-exit': 'X', decoration: 'D', 'decoration-animation': '↻',
 });
 
 function markerClass(marker: WorldLabStageMarker): string {
@@ -160,6 +160,10 @@ export function renderStageInspector(
         ...(stage.visualPresentation.npcSprites ?? []),
         ...(stage.visualPresentation.enemySprites ?? []),
       ].flatMap(item => item.animations).join(', ') || 'nenhuma'}`,
+      `Animações ambientais: ${stage.visualPresentation.animations?.map(animation =>
+        `${animation.kind}:${animation.id}→${animation.decorationId}`
+        + ` (${animation.periodMs} ms; amplitude ${animation.amplitude}`
+        + `${animation.syncGroup ? `; grupo ${animation.syncGroup}` : ''})`).join(', ') || 'nenhuma'}`,
       `VFX: ${stage.visualPresentation.effects?.map(effect => `${effect.kind}:${effect.id}`
         + `${effect.count !== undefined ? `×${effect.count}` : ''}`
         + (effect.radius !== undefined ? ` (${effect.x}, ${effect.y}; raio ${effect.radius}px; opacidade ${effect.alpha}; profundidade ${effect.depth}; ${effect.falloff})` : '')

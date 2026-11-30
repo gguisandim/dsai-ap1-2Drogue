@@ -1,5 +1,8 @@
 import { CORRIDOR_LEVEL } from '../../data/CorridorLevelData';
-import { ALL_LEVELS, LEVEL_01_VESTIBULE, LEVEL_02_NAVE, LEVEL_03_VIGRID_STREETS, LEVEL_04_COLOSSEUM, LevelDefinition } from '../../data/LevelData';
+import {
+  ALL_LEVELS, LEVEL_01_VESTIBULE, LEVEL_02_NAVE, LEVEL_03_VIGRID_STREETS, LEVEL_04_COLOSSEUM,
+  LEVEL_05_CLOCKTOWER, LevelDefinition,
+} from '../../data/LevelData';
 import { VERSE_SECTIONS } from '../../data/VerseLevelData';
 import type { ChapterId, ChapterManifest, StageId, StageModule, StagePresentationDefinition } from '../contracts';
 import { StageRegistry } from '../runtime/StageRegistry';
@@ -8,6 +11,7 @@ import { VESTIBULE_PRESENTATION, VESTIBULE_VISUAL_RESOURCES } from './VestibuleP
 import { NAVE_PRESENTATION, NAVE_VISUAL_RESOURCES } from './NavePresentation';
 import { VIGRID_PRESENTATION, VIGRID_VISUAL_RESOURCES } from './VigridPresentation';
 import { COLOSSEUM_PRESENTATION, COLOSSEUM_VISUAL_RESOURCES } from './ColosseumPresentation';
+import { CLOCKTOWER_PRESENTATION, CLOCKTOWER_VISUAL_RESOURCES } from './ClocktowerPresentation';
 
 interface LegacyChapterRegistration {
   readonly chapter: ChapterManifest;
@@ -25,7 +29,10 @@ interface LegacyChapterDefinition {
 export const MIGRATED_LEGACY_STAGE_IDS = Object.freeze(['level_08_paradiso']);
 const migratedLegacyStageIds = new Set<string>(MIGRATED_LEGACY_STAGE_IDS);
 const UNMIGRATED_LEGACY_LEVELS = ALL_LEVELS.filter(level => !migratedLegacyStageIds.has(level.id));
-const LEGACY_LEVEL_VISUAL_PACKS = [VESTIBULE_VISUAL_RESOURCES, NAVE_VISUAL_RESOURCES, VIGRID_VISUAL_RESOURCES, COLOSSEUM_VISUAL_RESOURCES];
+const LEGACY_LEVEL_VISUAL_PACKS = [
+  VESTIBULE_VISUAL_RESOURCES, NAVE_VISUAL_RESOURCES, VIGRID_VISUAL_RESOURCES,
+  COLOSSEUM_VISUAL_RESOURCES, CLOCKTOWER_VISUAL_RESOURCES,
+];
 const LEGACY_LEVEL_VISUAL_RESOURCES = {
   textures: LEGACY_LEVEL_VISUAL_PACKS.flatMap(pack => pack.textures),
   tilesets: LEGACY_LEVEL_VISUAL_PACKS.flatMap(pack => pack.tilesets),
@@ -48,6 +55,7 @@ const LEGACY_PRESENTATIONS = new Map<string, StagePresentationDefinition>([
   [LEVEL_02_NAVE.id, NAVE_PRESENTATION],
   [LEVEL_03_VIGRID_STREETS.id, VIGRID_PRESENTATION],
   [LEVEL_04_COLOSSEUM.id, COLOSSEUM_PRESENTATION],
+  [LEVEL_05_CLOCKTOWER.id, CLOCKTOWER_PRESENTATION],
 ]);
 
 export function createLegacyStageModule(

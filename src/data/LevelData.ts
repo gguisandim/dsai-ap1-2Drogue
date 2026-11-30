@@ -4,6 +4,7 @@ import { composeVestibuleDecorations } from './VestibuleEnvironment';
 import { composeNaveDecorations } from './NaveEnvironment';
 import { composeVigridDecorations } from './VigridEnvironment';
 import { composeColosseumDecorations } from './ColosseumEnvironment';
+import { composeClocktowerDecorations } from './ClocktowerEnvironment';
 // Hand-crafted level definitions for the Bayonetta-inspired roguelike.
 // Each level has a tile map (40 wide × 25 tall), enemy placements, item placements,
 // decorations, and metadata.
@@ -542,7 +543,7 @@ export const LEVEL_04_COLOSSEUM: LevelDefinition = {
 // ═══════════════════════════════════════════════════════════════════
 // LEVEL 5 — THE CLOCKTOWER
 // ═══════════════════════════════════════════════════════════════════
-export const LEVEL_05_CLOCKTOWER: LevelDefinition = {
+const legacyClocktower: LevelDefinition = {
   id: 'level_05_clocktower',
   name: 'The Clocktower',
   description: 'Gears grind and pendulums swing in this towering mechanism. Angels lurk between the cogs of time itself.',
@@ -645,6 +646,11 @@ export const LEVEL_05_CLOCKTOWER: LevelDefinition = {
   ],
   parTime: 300,
   difficulty: 5,
+};
+
+export const LEVEL_05_CLOCKTOWER: LevelDefinition = {
+  ...legacyClocktower,
+  decorations: composeClocktowerDecorations(legacyClocktower),
 };
 
 // ═══════════════════════════════════════════════════════════════════

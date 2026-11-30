@@ -1,5 +1,43 @@
 # Diário de desenvolvimento
 
+## 2026-11-30 — Etapa 9.25, Torre do Relógio
+
+- A Torre recebeu um atlas próprio de latão, cobre, madeira escura e pedra,
+  com piso, parede, pilar e mecanismos em 16 quadros. As decorações autorais
+  mantêm posição, escala e rotação; a composição setorial acrescenta rodas de
+  escape, contrapesos e válvulas em quatro nichos, com espaçamento mínimo de
+  três tiles e reserva de atores, patrulhas, ondas e itens.
+- Um contrato declarativo de animação ambiental aceita rotação contínua,
+  oscilação, deslocamento vertical e cintilação por adereço. Período,
+  amplitude, fase e grupo de sincronização são validados pelo registro visual.
+  O controlador compartilha o relógio da cena, preserva a pose-base e libera
+  as inscrições no encerramento. O World Lab projeta as animações, expõe seus
+  parâmetros no inspetor e marca os adereços animados. A captura aceita um
+  instante determinístico para a evidência.
+- Os adversários, o mapa lógico, as colisões, as ondas, os itens, a progressão
+  e a trilha original permanecem idênticos à referência legada.
+- A [captura anterior](evidence/etapa-9-25/antes.png) e a
+  [captura atual](evidence/etapa-9-25/depois.png) usam a mesma câmera WebGL,
+  460 × 250, sem atores ou HUD, com a animação congelada em 1.300 ms.
+  A aprovação visual humana está pendente.
+- Cinco amostras por configuração, com 45 intervalos de frame por amostra,
+  no mesmo Chromium headless, enquadramento e build de desenvolvimento.
+  O legado foi medido resolvendo a apresentação legada no mesmo mapa.
+  As métricas usam medianas por configuração, exceto o pior FPS instantâneo
+  observado e a contagem de efeitos após a amostragem.
+
+| Configuração | Montagem | FPS médio | Pior FPS | Frame mediano / p95 | Heap JS | Objetos | Efeitos ativos / criados | Animações |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Legada | 27,2 ms | 60,0 | 58,1 | 16,7 / 16,8 ms | 44,23 MiB | 1.000 | 0 / 0 | 0 |
+| Torre modernizada | 37,9 ms | 60,0 | 52,1 | 16,7 / 16,8 ms | 46,17 MiB | 1.059 | 22 / 27 | 10 |
+
+As medições incluem todos os objetos de cenário montados e a prévia
+ambiental em repouso. O heap é o da página Chromium. A prévia não mede
+combate, memória de GPU nem chamadas de desenho.
+
+Passaram 4 testes dirigidos, 1.254 testes em 107 suítes, build, gates,
+auditoria de segredos e verificação de whitespace.
+
 ## 2026-11-30 — Etapa 9.24, Ruínas do Coliseu
 
 - O Coliseu recebeu um atlas próprio de arenito queimado, degraus de

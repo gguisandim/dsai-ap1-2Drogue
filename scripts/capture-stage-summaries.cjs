@@ -19,12 +19,16 @@ const OUTPUT = argument('--output-dir');
 const OUTPUT_DIR = OUTPUT ? path.resolve(REPO, OUTPUT) : path.join(REPO, 'src', 'assets', 'stage-summaries');
 const SAMPLES = Number(argument('--samples') ?? '1');
 const AMBIENT_LIMIT = argument('--ambient-limit');
+const ANIMATION_MS = argument('--animation-ms');
 const LEGACY = CLI_ARGS.includes('--legacy-presentation');
 if (!Number.isInteger(SAMPLES) || SAMPLES < 1 || SAMPLES > 12) throw new Error('--samples must be from 1 to 12.');
 if (AMBIENT_LIMIT !== undefined && (!Number.isInteger(Number(AMBIENT_LIMIT)) || Number(AMBIENT_LIMIT) < 1 || Number(AMBIENT_LIMIT) > 64)) {
   throw new Error('--ambient-limit must be from 1 to 64.');
 }
-if ((LEGACY || AMBIENT_LIMIT !== undefined) && !OUTPUT) {
+if (ANIMATION_MS !== undefined && (!Number.isInteger(Number(ANIMATION_MS)) || Number(ANIMATION_MS) < 0)) {
+  throw new Error('--animation-ms must be a non-negative integer.');
+}
+if ((LEGACY || AMBIENT_LIMIT !== undefined || ANIMATION_MS !== undefined) && !OUTPUT) {
   throw new Error('Alternate presentations require --output-dir to preserve selector assets.');
 }
 
@@ -274,6 +278,7 @@ async function run() {
       if (SAMPLES > 1) query.set('stageSummaryProfile', '1');
       if (LEGACY) query.set('stageSummaryLegacy', '1');
       if (AMBIENT_LIMIT !== undefined) query.set('stageSummaryAmbientLimit', AMBIENT_LIMIT);
+      if (ANIMATION_MS !== undefined) query.set('stageSummaryAnimationMs', ANIMATION_MS);
       const url = `http://127.0.0.1:${devPort}/?${query.toString()}`;
       const page = await requestJson(`http://127.0.0.1:${cdpPort}/json/new?${encodeURIComponent(url)}`, {
         method: 'PUT',

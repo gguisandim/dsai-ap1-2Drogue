@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" shape-rendering="crispEdges">
+  <defs>
+    <g id="floor">
+      <path fill="#3b2a1c" d="M0 0h32v32H0z"/>
+      <path fill="#4a3523" d="M0 0h16v16H0zm16 16h16v16H16z"/>
+      <path fill="#2a1d13" d="M0 15h32v2H0zM15 0h2v32h-2z"/>
+      <path fill="#6b4a2a" d="M2 2h3v3H2zm24 4h4v2h-4zM5 22h5v2H5zm18 4h6v2h-6z"/>
+    </g>
+    <g id="wall">
+      <path fill="#5a3d22" d="M0 0h32v32H0z"/>
+      <path fill="#7a5429" d="M0 2h30v9H0zm0 13h30v9H0z"/>
+      <path fill="#a3763a" d="M0 2h30v2H0zm0 13h30v2H0z"/>
+      <path fill="#3a2515" d="M0 11h30v2H0zm0 11h30v2H0zM4 2h2v9H4zm20 0h2v9h-2zM10 15h2v9h-2zm16 0h2v9h-2z"/>
+    </g>
+    <g id="pillar">
+      <path fill="#2f2117" d="M0 0h32v32H0z"/>
+      <path fill="#7d6039" d="M6 4h20v24H6z"/>
+      <path fill="#a8874f" d="M6 4h4v24H6zM22 4h4v24h-4z"/>
+      <path fill="#c6a565" d="M3 2h26v4H3zm0 24h26v4H3z"/>
+      <path fill="#5c4427" d="M10 10h12v2H10zm0 6h12v2H10zm0 6h12v2H10z"/>
+    </g>
+    <g id="giant-gear">
+      <path fill="#8a6428" d="M4 4h6v4H4zm18 0h6v4h-6zM4 24h6v4H4zm18 0h6v4h-6zM2 9h4v14H2zm24 0h4v14h-4z"/>
+      <path fill="#c39a4a" d="M7 7h18v18H7z"/>
+      <path fill="#e0bf72" d="M7 7h18v4H7zm0 14h18v4H7zM7 7h4v18H7zm14 0h4v18h-4z"/>
+      <path fill="#4a3316" d="M12 12h8v8h-8z"/>
+      <path fill="#2a1c0d" d="M14 14h4v4h-4z"/>
+    </g>
+    <g id="small-gear">
+      <path fill="#9c7331" d="M9 7h4v3H9zm10 0h4v3h-4zM7 9h3v4H7zm15 0h3v4h-3zM7 19h3v4H7zm15 0h3v4h-3zM9 22h4v3H9zm10 0h4v3h-4z"/>
+      <path fill="#c9a154" d="M10 10h12v12H10z"/>
+      <path fill="#e5c883" d="M10 10h12v3H10zm0 9h12v3H10z"/>
+      <path fill="#4a3316" d="M13 13h6v6h-6z"/>
+    </g>
+    <g id="pendulum">
+      <path fill="#5c4427" d="M15 2h2v20h-2z"/>
+      <path fill="#a8874f" d="M13 1h6v3h-6z"/>
+      <path fill="#c39a4a" d="M9 20h14v10H9z"/>
+      <path fill="#e0bf72" d="M9 20h14v3H9z"/>
+      <path fill="#6b4a2a" d="M12 24h8v3h-8z"/>
+    </g>
+    <g id="clock-face">
+      <path fill="#3a2515" d="M3 3h26v26H3z"/>
+      <path fill="#c39a4a" d="M5 5h22v22H5z"/>
+      <path fill="#f0d78c" d="M7 7h18v18H7z"/>
+      <path fill="#5c4427" d="M15 8h2v9h-2zM15 15h7v2h-7z"/>
+      <path fill="#8a6428" d="M9 9h2v2H9zm12 0h2v2h-2zM9 21h2v2H9zm12 0h2v2h-2zM15 21h2v2h-2z"/>
+      <path fill="#2a1c0d" d="M15 15h2v2h-2z"/>
+    </g>
+    <g id="chain">
+      <path fill="#6b4a2a" d="M12 0h8v4h-8zM10 4h12v4H10zM12 8h8v4h-8zM10 12h12v4H10zM12 16h8v4h-8zM10 20h12v4H10zM12 24h8v4h-8zM10 28h12v4H10z"/>
+      <path fill="#b08a45" d="M14 1h4v2h-4zm-2 4h8v2h-8zm2 4h4v2h-4zm-2 4h8v2h-8zm2 4h4v2h-4zm-2 4h8v2h-8zm2 4h4v2h-4zm-2 4h8v2h-8z"/>
+    </g>
+    <g id="brass-pipe">
+      <path fill="#6b4a2a" d="M0 12h32v8H0z"/>
+      <path fill="#b08a45" d="M0 13h32v3H0z"/>
+      <path fill="#e0bf72" d="M0 13h32v1H0z"/>
+      <path fill="#8a6428" d="M4 10h5v12H4zm19 0h5v12h-5z"/>
+      <path fill="#3a2515" d="M6 12h2v8H6zm19 0h2v8h-2z"/>
+    </g>
+    <g id="oil-stain">
+      <path fill="#1d140c" d="M6 14h20v8H6z"/>
+      <path fill="#241a10" d="M3 17h26v5H3z"/>
+      <path fill="#332416" d="M9 12h9v3H9zm6 11h10v3H15z"/>
+      <path fill="#4a3316" d="M12 16h5v2h-5z"/>
+    </g>
+    <g id="escape-wheel">
+      <path fill="#8a6428" d="M14 1h4v30h-4zM1 14h30v4H1z"/>
+      <path fill="#c39a4a" d="M6 6h20v20H6z"/>
+      <path fill="#e0bf72" d="M6 6h20v4H6zm0 16h20v4H6zM6 6h4v20H6zm16 0h4v20h-4z"/>
+      <path fill="#3a2515" d="M12 12h8v8h-8z"/>
+      <path fill="#a8874f" d="M14 14h4v4h-4z"/>
+    </g>
+    <g id="counterweight">
+      <path fill="#5c4427" d="M15 0h2v10h-2z"/>
+      <path fill="#3a2515" d="M7 9h18v3H7z"/>
+      <path fill="#8a6428" d="M9 12h14v16H9z"/>
+      <path fill="#c39a4a" d="M9 12h14v4H9z"/>
+      <path fill="#e0bf72" d="M9 12h14v2H9z"/>
+      <path fill="#5c4427" d="M12 18h8v2h-8zm0 4h8v2h-8z"/>
+    </g>
+    <g id="brass-valve">
+      <path fill="#8a6428" d="M14 6h4v20h-4zM6 14h20v4H6z"/>
+      <path fill="#c39a4a" d="M8 8h16v16H8z"/>
+      <path fill="#e0bf72" d="M8 8h16v4H8zm0 12h16v4H8zM8 8h4v16H8zm12 0h4v16h-4z"/>
+      <path fill="#3a2515" d="M13 13h6v6h-6z"/>
+      <path fill="#a8874f" d="M14 14h4v4h-4z"/>
+    </g>
+  </defs>
+  <g transform="translate(0 0)"><use href="#floor"/></g>
+  <g transform="translate(32 0)"><use href="#floor"/><path fill="#7a5429" d="M3 5h4v2H3zm20 14h6v2h-6z"/></g>
+  <g transform="translate(64 0)"><use href="#wall"/></g>
+  <g transform="translate(96 0)"><use href="#wall"/><path fill="#c6a565" d="M6 5h3v3H6zm17 15h4v3h-4z"/></g>
+  <g transform="translate(0 32)"><use href="#pillar"/></g>
+  <g transform="translate(32 32)"><use href="#pillar"/><path fill="#e0bf72" d="M8 8h16v2H8zm0 14h16v2H8z"/></g>
+  <g transform="translate(64 32)"><use href="#giant-gear"/></g>
+  <g transform="translate(96 32)"><use href="#small-gear"/></g>
+  <g transform="translate(0 64)"><use href="#pendulum"/></g>
+  <g transform="translate(32 64)"><use href="#clock-face"/></g>
+  <g transform="translate(64 64)"><use href="#chain"/></g>
+  <g transform="translate(96 64)"><use href="#brass-pipe"/></g>
+  <g transform="translate(0 96)"><use href="#oil-stain"/></g>
+  <g transform="translate(32 96)"><use href="#escape-wheel"/></g>
+  <g transform="translate(64 96)"><use href="#counterweight"/></g>
+  <g transform="translate(96 96)"><use href="#brass-valve"/></g>
+</svg>

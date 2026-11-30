@@ -30,6 +30,7 @@ import {
   STAGE_CATALOG_ROLES,
   STAGE_COMMAND_TYPES,
   STAGE_CONDITION_TYPES,
+  STAGE_AMBIENT_ANIMATION_KINDS,
   STAGE_DIALOGUE_BUILTIN_SPEAKERS,
   STAGE_EFFECT_KINDS,
   STAGE_ENCOUNTER_COMPLETION_MODES,
@@ -209,6 +210,7 @@ function authoringVocabulary(
       perspectives: STAGE_VISUAL_PERSPECTIVES,
       scaleClasses: STAGE_VISUAL_SCALE_CLASSES,
       effectKinds: STAGE_EFFECT_KINDS,
+      animationKinds: STAGE_AMBIENT_ANIMATION_KINDS,
       soundWaveforms: STAGE_SOUND_WAVEFORMS,
       audioEvents: STAGE_AUDIO_EVENTS,
       presentationVariants: Object.freeze({

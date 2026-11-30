@@ -3,6 +3,7 @@ import type {
   ChapterManifest,
   ChapterVisualResources,
   NpcDefinition,
+  ResolvedStageAmbientAnimation,
   ResolvedStageAudioProfile,
   ResolvedStageDecorationVisual,
   ResolvedStageEffect,
@@ -13,6 +14,7 @@ import type {
   ResolvedStageTexture,
   ResolvedStageTileVisual,
   StageDiagnostic,
+  StageAmbientAnimationDefinition,
   StageAudioProfileDefinition,
   StageEnemyArchetype,
   StageEffectDefinition,
@@ -29,6 +31,7 @@ import type {
   StageDecorationVisualDefinition,
 } from '../contracts';
 import {
+  STAGE_AMBIENT_ANIMATION_KINDS,
   STAGE_AUDIO_EVENTS,
   STAGE_EFFECT_KINDS,
   STAGE_ENEMY_ARCHETYPES,
@@ -279,6 +282,9 @@ export class StageVisualRegistry {
       ));
     }
     this.validateEffects(presentation.effects ?? [], manifest.id, diagnostics);
+    this.validateAnimations(
+      presentation.animations ?? [], theme?.decorationIds, manifest.id, diagnostics,
+    );
     const budget = presentation.ambientBudget;
     if (budget !== undefined && (!Number.isInteger(budget) || budget < 1 || budget > 64)) {
       diagnostics.push(this.diagnostic(
@@ -359,6 +365,73 @@ export class StageVisualRegistry {
         diagnostics.push(this.diagnostic(
           'stage.visual.effect.falloff-invalid', 'Gradient lights require a valid falloff and pulsation of at most 0.5.',
           [...path, 'falloff'], stageId, effect.id,
+        ));
+      }
+    });
+  }
+
+  private validateAnimations(
+    animations: readonly StageAmbientAnimationDefinition[],
+    allowedDecorations: readonly string[] | undefined,
+    stageId: string,
+    diagnostics: StageDiagnostic[],
+  ): void {
+    const seen = new Set<string>();
+    if (animations.length > 48) diagnostics.push(this.diagnostic(
+      'stage.visual.animation.budget-invalid', 'Ambient animation count must not exceed 48.',
+      ['manifest', 'presentation', 'animations'], stageId, undefined,
+    ));
+    const allowed = allowedDecorations ? new Set(allowedDecorations) : undefined;
+    animations.forEach((animation, index) => {
+      const path = ['manifest', 'presentation', 'animations', index] as const;
+      if (!STABLE_ID.test(animation.id) || seen.has(animation.id)) diagnostics.push(this.diagnostic(
+        seen.has(animation.id)
+          ? 'stage.visual.animation.id-duplicate' : 'stage.visual.animation.id-invalid',
+        seen.has(animation.id)
+          ? `Ambient animation id is duplicated: ${animation.id}.` : 'Ambient animation id must be stable.',
+        [...path, 'id'], stageId, animation.id,
+      ));
+      seen.add(animation.id);
+      if (!STAGE_AMBIENT_ANIMATION_KINDS.includes(animation.kind)) diagnostics.push(this.diagnostic(
+        'stage.visual.animation.kind-invalid', `Ambient animation kind is unsupported: ${String(animation.kind)}.`,
+        [...path, 'kind'], stageId, animation.id,
+      ));
+      const decorationRegistered = this.decorations.has(animation.decorationId);
+      if (!decorationRegistered || (allowed !== undefined && !allowed.has(animation.decorationId))) {
+        diagnostics.push(this.diagnostic(
+          'stage.visual.animation.decoration-unknown',
+          `Ambient animation decoration is not registered or not allowed by the theme: ${animation.decorationId}.`,
+          [...path, 'decorationId'], stageId, animation.id,
+        ));
+      }
+      if (!Number.isInteger(animation.periodMs) || animation.periodMs < 200 || animation.periodMs > 20000) {
+        diagnostics.push(this.diagnostic(
+          'stage.visual.animation.period-invalid', 'Ambient animation period must be an integer from 200 to 20000 ms.',
+          [...path, 'periodMs'], stageId, animation.id,
+        ));
+      }
+      const amplitudeLimit = animation.kind === 'rotate' ? 720
+        : animation.kind === 'swing' ? 90
+          : animation.kind === 'bob' ? 48 : 1;
+      if (!Number.isFinite(animation.amplitude) || animation.amplitude < 0 ||
+        animation.amplitude > amplitudeLimit) {
+        diagnostics.push(this.diagnostic(
+          'stage.visual.animation.amplitude-invalid',
+          `Ambient animation amplitude must be between 0 and ${amplitudeLimit}.`,
+          [...path, 'amplitude'], stageId, animation.id,
+        ));
+      }
+      if (animation.phase !== undefined && (!Number.isFinite(animation.phase) ||
+        animation.phase < 0 || animation.phase > 1)) {
+        diagnostics.push(this.diagnostic(
+          'stage.visual.animation.phase-invalid', 'Ambient animation phase must be between 0 and 1.',
+          [...path, 'phase'], stageId, animation.id,
+        ));
+      }
+      if (animation.syncGroup !== undefined && !STABLE_ID.test(animation.syncGroup)) {
+        diagnostics.push(this.diagnostic(
+          'stage.visual.animation.sync-group-invalid', 'Ambient animation sync group must be a stable id.',
+          [...path, 'syncGroup'], stageId, animation.id,
         ));
       }
     });
@@ -559,6 +632,9 @@ export class StageVisualRegistry {
     const effects: readonly ResolvedStageEffect[] = Object.freeze(
       (selectedPresentation?.effects ?? []).map(effect => Object.freeze({ ...effect })),
     );
+    const animations: readonly ResolvedStageAmbientAnimation[] = Object.freeze(
+      (selectedPresentation?.animations ?? []).map(animation => Object.freeze({ ...animation })),
+    );
 
     const completed = finish(diagnostics);
     if (completed.some(item => item.severity === 'error') || !theme || !tileset ||
@@ -590,6 +666,7 @@ export class StageVisualRegistry {
           ? { ambientBudget: selectedPresentation.ambientBudget }
           : {}),
         effects,
+        ...(animations.length > 0 ? { animations } : {}),
       }),
     });
   }

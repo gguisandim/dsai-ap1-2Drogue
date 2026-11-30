@@ -158,6 +158,19 @@ function entityMarkers(stage: LoadedStage): WorldLabStageMarker[] {
     id: `${stage.manifest.id}.decoration.${decoration.type}.${index}`,
     kind: 'decoration', x: decoration.x, y: decoration.y, label: decoration.type,
   }));
+  const animations = stage.presentation?.animations ?? [];
+  if (animations.length > 0) {
+    const overrides = stage.presentation?.decorationOverrides;
+    animations.forEach(animation => stage.level.decorations.forEach((decoration, index) => {
+      const resolved = overrides?.[decoration.type] ?? decoration.type;
+      if (resolved !== animation.decorationId) return;
+      markers.push({
+        id: `${stage.manifest.id}.animation.${animation.id}.${index}`,
+        kind: 'decoration-animation', x: decoration.x, y: decoration.y,
+        label: `${decoration.type} · ${animation.kind}`,
+      });
+    }));
+  }
   stage.npcs.forEach(npc => {
     if (npc.spawn.kind !== 'tile') return;
     markers.push({
@@ -387,6 +400,17 @@ function projectStage(input: WorldLabStageProjectionInput): WorldLabStageView {
           radius: effect.radius, falloff: effect.falloff,
         } : {}),
       }))),
+      ...(presentation.animations && presentation.animations.length > 0 ? {
+        animations: Object.freeze(presentation.animations.map(animation => Object.freeze({
+          id: animation.id,
+          kind: animation.kind,
+          decorationId: animation.decorationId,
+          periodMs: animation.periodMs,
+          amplitude: animation.amplitude,
+          ...(animation.phase !== undefined ? { phase: animation.phase } : {}),
+          ...(animation.syncGroup !== undefined ? { syncGroup: animation.syncGroup } : {}),
+        }))),
+      } : {}),
       ...(presentation.audio ? { audio: Object.freeze({
         profileId: presentation.audio.id,
         ...(presentation.audio.music ? { musicSoundId: presentation.audio.music.id } : {}),

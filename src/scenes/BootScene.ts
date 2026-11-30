@@ -54,6 +54,10 @@ export class BootScene extends Phaser.Scene {
       frameWidth: 32,
       frameHeight: 32,
     });
+    this.load.spritesheet('clocktower_brass', new URL('../assets/clocktower/brass.svg', import.meta.url).href, {
+      frameWidth: 32,
+      frameHeight: 32,
+    });
     if (!this.isStageSummaryCaptureRequested()) preloadStageSummaryAssets(this);
   }
 

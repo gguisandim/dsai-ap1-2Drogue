@@ -83,6 +83,7 @@ export interface StageAuthoringVisualVocabulary {
   readonly perspectives: readonly string[];
   readonly scaleClasses: readonly string[];
   readonly effectKinds: readonly string[];
+  readonly animationKinds: readonly string[];
   readonly soundWaveforms: readonly string[];
   readonly audioEvents: readonly string[];
   readonly presentationVariants: Readonly<{

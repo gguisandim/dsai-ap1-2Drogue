@@ -92,6 +92,7 @@ const ART_WARNINGS: Readonly<Record<string, string>> = Object.freeze({
 const MARKERS: Readonly<Record<WorldLabMarkerKind, string>> = Object.freeze({
   spawn: 'Spawn', enemy: 'Inimigo', boss: 'Chefe', item: 'Item', npc: 'NPC', anchor: 'Âncora',
   'section-exit': 'Saída de seção', 'physical-exit': 'Saída física', decoration: 'Decoração',
+  'decoration-animation': 'Decoração animada',
 });
 
 const ORIGINS: Readonly<Record<WorldLabDiagnostic['origin'], string>> = Object.freeze({

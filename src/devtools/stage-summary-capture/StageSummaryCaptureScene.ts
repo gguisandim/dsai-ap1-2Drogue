@@ -11,6 +11,7 @@ const CAPTURE_FOCUS: Readonly<Record<string, { x: number; y: number; zoom?: numb
   level_02_nave: { x: 20, y: 12.5, zoom: 0.75 },
   level_03_vigrid_streets: { x: 20, y: 9, zoom: 0.75 },
   level_04_colosseum: { x: 20, y: 12.5, zoom: 0.42 },
+  level_05_clocktower: { x: 20, y: 12.5, zoom: 0.42 },
 };
 
 function previewMultiplier(options: URLSearchParams, name: string): number {
@@ -41,6 +42,7 @@ interface StageSummaryCaptureState {
     readonly sceneObjects: number;
     readonly effects: number;
     readonly activeEffects: number;
+    readonly animations: number;
   };
   readonly error?: string;
 }
@@ -86,6 +88,10 @@ export class StageSummaryCaptureScene extends Phaser.Scene {
       const intensity = previewMultiplier(options, 'stageSummaryIntensity');
       const range = previewMultiplier(options, 'stageSummaryRange');
       const layer = options.get('stageSummaryLayer');
+      const animationMs = Number(options.get('stageSummaryAnimationMs'));
+      const animationClock = options.has('stageSummaryAnimationMs') && Number.isFinite(animationMs)
+        ? () => animationMs
+        : undefined;
       const presentation = resolved?.ambientBudget !== undefined ? {
         ...resolved,
         ambientBudget: Number.isInteger(limit) && limit > 0 && limit <= 64 ? limit : resolved.ambientBudget,
@@ -131,6 +137,7 @@ export class StageSummaryCaptureScene extends Phaser.Scene {
           const point = camera.getWorldPoint(pointer.x, pointer.y);
           return { x: point.x, y: point.y, depth: 5 };
         } : undefined,
+        animationClock,
       );
       const renderSetupMs = performance.now() - renderStartedAt;
       const chromiumPerformance: Performance & { memory?: { usedJSHeapSize: number } } = performance;
@@ -170,6 +177,7 @@ export class StageSummaryCaptureScene extends Phaser.Scene {
             sceneObjects: rendered.images.length + rendered.environmentObjects.length,
             effects: rendered.effectObjects.length,
             activeEffects: rendered.effectObjects.filter(effect => effect.visible).length,
+            animations: rendered.animationCount,
           });
         });
       });

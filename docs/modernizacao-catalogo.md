@@ -30,7 +30,7 @@ contém 27 capturas, incluindo oito variantes. A ordenação real é por
 
 - [x] 9.23 Ruas de Vigrid, oclusão e profundidade. Implementação validada.
 - [x] 9.24 Coliseu, composição setorial e ambiência espacial. Implementação validada.
-- [ ] 9.25 Torre do Relógio, mecanismos ambientais sincronizados
+- [x] 9.25 Torre do Relógio, mecanismos ambientais sincronizados. Implementação validada.
 - [ ] 9.26 Inferno, lava, atmosfera e qualidade
 - [ ] 9.27 Cripta das Bruxas, narrativa ambiental
 - [ ] 9.28 Limbo
@@ -60,6 +60,34 @@ contém 27 capturas, incluindo oito variantes. A ordenação real é por
 Base após a 9.22, 197.455 linhas de produção, 24.508 de testes e 1.243 testes
 em 104 suítes. A contagem usa fontes TS/JS em `src` e `scripts`; testes em
 `src/tests`. Documentação e assets são contabilizados à parte.
+
+### 9.25 Torre do Relógio
+
+- [SPEC](../SPEC/2026-11-30-etapa-9-25-torre-relogio.md) · [Antes](evidence/etapa-9-25/antes.png) ·
+  [Depois](evidence/etapa-9-25/depois.png).
+- Produção +536/−7, saldo acumulado +529 (198.421). Testes +204, saldo
+  acumulado +204 (25.015). Três arquivos novos de produção, um de teste, um
+  SVG e duas capturas comparativas; 19 arquivos existentes modificados.
+- O contrato declarativo de animação ambiental aceita rotação, oscilação,
+  deslocamento vertical e cintilação por adereço, com período, amplitude,
+  fase e grupo de sincronização validados pelo registro visual. O controlador
+  compartilhado preserva a pose-base, segue o relógio da cena e libera as
+  inscrições no encerramento. O World Lab projeta as animações, expõe seus
+  parâmetros e marca os adereços animados.
+- Cinco amostras WebGL em repouso por configuração, 45 intervalos de frame
+  por amostra, viewport idêntico. Medianas antes → depois: montagem 27,2 →
+  37,9 ms, FPS médio 60,0 → 60,0, frame mediano 16,7 → 16,7 ms, p95
+  16,8 → 16,8 ms, heap 44,23 → 46,17 MiB. Pior FPS instantâneo 58,1 → 52,1.
+  Objetos montados 1.000 → 1.059, efeitos ativos 0 → 22 de 27, animações
+  ambientais 0 → 10.
+  As medições não incluem combate, recursos da GPU ou movimento do jogador.
+- SHA-256 da captura anterior:
+  `981ed1c892c83599057f4cbf1f09a7ed09a7766ce0e35eb1b824865ac3cca759`.
+  Captura atual:
+  `94694c3388be51a73798a9f69656d5266ebc6b738e4fef52ee9997e606716491`.
+- Validação: 4 testes dirigidos, 1.254 testes em 107 suítes, build, gates,
+  auditoria de segredos e verificação de whitespace.
+  Homologação humana pendente.
 
 ### 9.24 Ruínas do Coliseu
 

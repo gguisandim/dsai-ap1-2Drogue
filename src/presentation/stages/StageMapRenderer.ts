@@ -8,6 +8,11 @@ import type {
   StageLogicalTileId,
 } from '../../stages/contracts';
 import { createGradientLight, manageAmbientEffects, type AmbientObject } from './AmbientEffects';
+import {
+  createAmbientAnimationController,
+  type AmbientAnimationController,
+  type AmbientAnimationTarget,
+} from './AmbientAnimations';
 import { bindForegroundOcclusion, type OcclusionFocus } from './ForegroundOcclusion';
 
 export interface RenderedStageExitTile {
@@ -21,6 +26,8 @@ export interface StageMapRenderResult {
   readonly environmentObjects: readonly Phaser.GameObjects.GameObject[];
   readonly effectObjects: readonly AmbientObject[];
   readonly pendingExitTiles: readonly RenderedStageExitTile[];
+  readonly animationController?: AmbientAnimationController;
+  readonly animationCount: number;
 }
 
 export class StageMapRenderError extends Error {
@@ -197,10 +204,12 @@ export class StageMapRenderer {
     collisionGroup: Phaser.Physics.Arcade.StaticGroup,
     includeLegacyExit: boolean,
     getFocus?: () => OcclusionFocus | undefined,
+    animationClock?: () => number,
   ): StageMapRenderResult {
     this.assertTextures(scene, presentation);
     const images: Phaser.GameObjects.Image[] = [];
     const decorationImages: Phaser.GameObjects.Image[] = [];
+    const animationTargets = new Map<string, AmbientAnimationTarget[]>();
     const environmentObjects: Phaser.GameObjects.GameObject[] = [];
     const foregroundDecorations: Phaser.GameObjects.Image[] = [];
     const pendingExitTiles: RenderedStageExitTile[] = [];
@@ -289,6 +298,9 @@ export class StageMapRenderer {
       if (definition.occlusion && getFocus) bindForegroundOcclusion(scene, image, definition.occlusion, getFocus);
       images.push(image);
       decorationImages.push(image);
+      const animatedTargets = animationTargets.get(decorationId);
+      if (animatedTargets) animatedTargets.push(image);
+      else animationTargets.set(decorationId, [image]);
       const layer = placement.layer ?? definition.layer;
       if (layer === 'foreground') foregroundDecorations.push(image);
     });
@@ -316,13 +328,42 @@ export class StageMapRenderer {
     if (presentation.ambientBudget !== undefined) manageAmbientEffects(scene, effects, presentation.ambientBudget);
     environmentObjects.push(...effects);
 
+    const animationController = this.attachAnimations(
+      scene, presentation, animationTargets, animationClock,
+    );
+
     return Object.freeze({
       images: Object.freeze(images),
       decorationImages: Object.freeze(decorationImages),
       environmentObjects: Object.freeze(environmentObjects),
       effectObjects: effects,
       pendingExitTiles: Object.freeze(pendingExitTiles),
+      ...(animationController ? { animationController } : {}),
+      animationCount: animationController?.activeCount ?? 0,
     });
+  }
+
+  private attachAnimations(
+    scene: Phaser.Scene,
+    presentation: ResolvedStagePresentation,
+    targets: ReadonlyMap<string, readonly AmbientAnimationTarget[]>,
+    animationClock?: () => number,
+  ): AmbientAnimationController | undefined {
+    const controller = createAmbientAnimationController(presentation.animations ?? [], targets);
+    if (!controller) return undefined;
+    const clock = animationClock ?? (() => scene.time.now);
+    const update = (): void => {
+      controller.applyAt(clock());
+    };
+    const shutdown = (): void => {
+      scene.events.off('update', update);
+      controller.dispose();
+    };
+    scene.events.on('update', update);
+    scene.events.once('shutdown', shutdown);
+    scene.events.once('destroy', shutdown);
+    update();
+    return controller;
   }
 
   /**

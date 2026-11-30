@@ -215,7 +215,8 @@ export type WorldLabMarkerKind =
   | 'anchor'
   | 'section-exit'
   | 'physical-exit'
-  | 'decoration';
+  | 'decoration'
+  | 'decoration-animation';
 
 export interface WorldLabStageMarker {
   readonly id: string;
@@ -260,6 +261,7 @@ export interface WorldLabStageVisualPresentation {
   readonly npcSprites?: readonly WorldLabSpritePresentation[];
   readonly enemySprites?: readonly WorldLabSpritePresentation[];
   readonly effects?: readonly WorldLabEffectPresentation[];
+  readonly animations?: readonly WorldLabAmbientAnimationPresentation[];
   readonly ambientBudget?: number;
   readonly artAssets?: readonly WorldLabArtAssetPresentation[];
   readonly audio?: {
@@ -321,6 +323,16 @@ export interface WorldLabEffectPresentation {
   readonly height?: number;
   readonly radius?: number;
   readonly falloff?: 'soft' | 'focused';
+}
+
+export interface WorldLabAmbientAnimationPresentation {
+  readonly id: string;
+  readonly kind: 'rotate' | 'swing' | 'bob' | 'flicker';
+  readonly decorationId: string;
+  readonly periodMs: number;
+  readonly amplitude: number;
+  readonly phase?: number;
+  readonly syncGroup?: string;
 }
 
 export interface WorldLabSpritePresentation {

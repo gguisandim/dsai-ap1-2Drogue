@@ -79,6 +79,24 @@ export interface StageEffectDefinition {
   readonly falloff?: 'soft' | 'focused';
 }
 
+export type StageAmbientAnimationKind = 'rotate' | 'swing' | 'bob' | 'flicker';
+
+/**
+ * Declarative, visual-only animation bound to a registered decoration.
+ * Amplitudes use degrees per period for `rotate`, degrees for `swing`,
+ * pixels for `bob` and a 0..1 alpha fraction for `flicker`.
+ */
+export interface StageAmbientAnimationDefinition {
+  readonly id: string;
+  readonly kind: StageAmbientAnimationKind;
+  readonly decorationId: string;
+  readonly periodMs: number;
+  readonly amplitude: number;
+  /** Normalized 0..1 offset inside the period. */
+  readonly phase?: number;
+  readonly syncGroup?: string;
+}
+
 export interface StageVisualTextureDefinition {
   readonly id: string;
   readonly textureKey: string;
@@ -221,6 +239,7 @@ export interface StagePresentationDefinition {
   readonly audioProfileId?: string;
   readonly environmentId?: string;
   readonly effects?: readonly StageEffectDefinition[];
+  readonly animations?: readonly StageAmbientAnimationDefinition[];
   readonly ambientBudget?: number;
 }
 
@@ -317,6 +336,8 @@ export interface ResolvedStageEnvironment {
 
 export interface ResolvedStageEffect extends StageEffectDefinition {}
 
+export interface ResolvedStageAmbientAnimation extends StageAmbientAnimationDefinition {}
+
 export interface ResolvedStagePresentation {
   readonly themeId: string;
   readonly themeRevision: number;
@@ -331,5 +352,6 @@ export interface ResolvedStagePresentation {
   readonly audio?: ResolvedStageAudioProfile;
   readonly environment?: ResolvedStageEnvironment;
   readonly effects: readonly ResolvedStageEffect[];
+  readonly animations?: readonly ResolvedStageAmbientAnimation[];
   readonly ambientBudget?: number;
 }
