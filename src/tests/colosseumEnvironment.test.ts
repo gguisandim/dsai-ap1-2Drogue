@@ -138,7 +138,7 @@ describe('Colosseum environment and spatial audio', () => {
       ...LEVEL_04_COLOSSEUM,
       decorations: authored.map(item => ({ ...item, type: item.type.replace(/^colosseum\./, '') })),
     })).toEqual(LEVEL_04_COLOSSEUM.decorations);
-    expect(service.registry.get('level_06_inferno')?.manifest.presentation?.enemySprites).toBeUndefined();
+    expect(service.registry.get('level_07_witches_crypt')?.manifest.presentation?.enemySprites).toBeUndefined();
   });
 
   it('samples spatial audio attenuation and validates emitter constraints in the visual registry', () => {

@@ -40,6 +40,7 @@ export const STAGE_ENEMY_ARCHETYPES: readonly StageEnemyArchetype[] = Object.fre
 
 export const STAGE_EFFECT_KINDS: readonly StageEffectKind[] = Object.freeze([
   'fireflies', 'mist', 'pulse', 'spirits', 'local-light', 'water-shimmer', 'foliage-sway',
+  'lava-bubbles', 'ember-rise',
 ]);
 
 export const STAGE_AMBIENT_ANIMATION_KINDS: readonly StageAmbientAnimationKind[] = Object.freeze([

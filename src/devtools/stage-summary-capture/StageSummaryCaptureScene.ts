@@ -12,6 +12,7 @@ const CAPTURE_FOCUS: Readonly<Record<string, { x: number; y: number; zoom?: numb
   level_03_vigrid_streets: { x: 20, y: 9, zoom: 0.75 },
   level_04_colosseum: { x: 20, y: 12.5, zoom: 0.42 },
   level_05_clocktower: { x: 20, y: 12.5, zoom: 0.42 },
+  level_06_inferno: { x: 20, y: 12.5, zoom: 0.42 },
 };
 
 function previewMultiplier(options: URLSearchParams, name: string): number {

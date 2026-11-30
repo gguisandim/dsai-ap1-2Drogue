@@ -531,6 +531,34 @@ export class StageMapRenderer {
         }
         return;
       }
+      if (effect.kind === 'lava-bubbles') {
+        const lavaTiles = level.tileMap.flatMap((row, y) => row.flatMap((tile, x) =>
+          tile === 4 ? [{ x, y }] : []));
+        const maximum = Math.min(effect.count ?? 24, lavaTiles.length);
+        for (let index = 0; index < maximum; index += 1) {
+          const tile = lavaTiles[
+            Math.floor(effectUnit(effect.id, index, 'tile') * lavaTiles.length) % lavaTiles.length
+          ];
+          const bubble = scene.add.circle(
+            tileCenter(tile.x) + (effectUnit(effect.id, index, 'jx') - 0.5) * tileSize * 0.6,
+            tileCenter(tile.y) + (effectUnit(effect.id, index, 'jy') - 0.5) * tileSize * 0.6,
+            tileSize * (0.09 + effectUnit(effect.id, index, 'r') * 0.09),
+            effect.color,
+            effect.alpha * (0.6 + effectUnit(effect.id, index, 'alpha') * 0.4),
+          ).setDepth(effect.depth);
+          objects.push(bubble);
+          this.animate(scene, bubble, {
+            y: bubble.y - tileSize * (0.25 + effectUnit(effect.id, index, 'rise') * 0.3),
+            alpha: 0,
+            scaleX: 1.7,
+            scaleY: 1.7,
+            duration: effect.durationMs + index * 37,
+            delay: index * 97,
+            ease: 'Sine.easeOut', repeat: -1,
+          });
+        }
+        return;
+      }
 
       const originX = tileCenter(effect.x ?? 0);
       const originY = tileCenter(effect.y ?? 0);
@@ -583,14 +611,17 @@ export class StageMapRenderer {
       for (let index = 0; index < count; index += 1) {
         const x = originX - width / 2 + effectUnit(effect.id, index, 'x') * width;
         const y = originY - height / 2 + effectUnit(effect.id, index, 'y') * height;
-        const spirit = effect.kind === 'spirits';
+        const rising = effect.kind === 'spirits' || effect.kind === 'ember-rise';
+        const radius = effect.kind === 'ember-rise'
+          ? 1.2 + effectUnit(effect.id, index, 'r') * 1.4
+          : rising ? 2 + effectUnit(effect.id, index, 'r') * 2 : 1 + effectUnit(effect.id, index, 'r') * 1.6;
         const mote = scene.add.circle(
-          x, y, spirit ? 2 + effectUnit(effect.id, index, 'r') * 2 : 1 + effectUnit(effect.id, index, 'r') * 1.6,
+          x, y, radius,
           effect.color, effect.alpha * (0.55 + effectUnit(effect.id, index, 'a') * 0.45),
         ).setDepth(effect.depth);
         objects.push(mote);
         const direction = index % 2 === 0 ? 1 : -1;
-        this.animate(scene, mote, spirit ? {
+        this.animate(scene, mote, rising ? {
           y: y - height * (0.55 + effectUnit(effect.id, index, 'rise') * 0.45),
           x: x + direction * (effect.amplitude ?? 18),
           alpha: 0,

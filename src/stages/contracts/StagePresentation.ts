@@ -56,7 +56,9 @@ export type StageEffectKind =
   | 'spirits'
   | 'local-light'
   | 'water-shimmer'
-  | 'foliage-sway';
+  | 'foliage-sway'
+  | 'lava-bubbles'
+  | 'ember-rise';
 
 /**
  * Declarative, visual-only effect. Coordinates and extents use logical tiles;

@@ -331,12 +331,12 @@ export class StageVisualRegistry {
           [...path, 'durationMs'], stageId, effect.id,
         ));
       }
-      const positioned = !['water-shimmer', 'foliage-sway'].includes(effect.kind);
+      const positioned = !['water-shimmer', 'foliage-sway', 'lava-bubbles'].includes(effect.kind);
       if (positioned && (!Number.isFinite(effect.x) || !Number.isFinite(effect.y))) diagnostics.push(this.diagnostic(
         'stage.visual.effect.position-invalid', 'Visual effect requires finite tile coordinates.',
         [...path, 'x'], stageId, effect.id,
       ));
-      const area = ['fireflies', 'mist', 'spirits'].includes(effect.kind);
+      const area = ['fireflies', 'mist', 'spirits', 'ember-rise'].includes(effect.kind);
       if (area && (!Number.isFinite(effect.width) || Number(effect.width) <= 0 ||
         !Number.isFinite(effect.height) || Number(effect.height) <= 0)) diagnostics.push(this.diagnostic(
         'stage.visual.effect.area-invalid', 'Area effect width and height must be positive.',
@@ -345,6 +345,13 @@ export class StageVisualRegistry {
       if (area && (!Number.isInteger(effect.count) || Number(effect.count) < 1 || Number(effect.count) > 64)) {
         diagnostics.push(this.diagnostic(
           'stage.visual.effect.count-invalid', 'Area effect count must be an integer between 1 and 64.',
+          [...path, 'count'], stageId, effect.id,
+        ));
+      }
+      if (['water-shimmer', 'lava-bubbles'].includes(effect.kind) && effect.count !== undefined &&
+        (!Number.isInteger(effect.count) || effect.count < 1 || effect.count > 64)) {
+        diagnostics.push(this.diagnostic(
+          'stage.visual.effect.count-invalid', 'Sampled effect count must be an integer between 1 and 64.',
           [...path, 'count'], stageId, effect.id,
         ));
       }

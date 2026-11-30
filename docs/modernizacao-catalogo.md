@@ -31,7 +31,7 @@ contém 27 capturas, incluindo oito variantes. A ordenação real é por
 - [x] 9.23 Ruas de Vigrid, oclusão e profundidade. Implementação validada.
 - [x] 9.24 Coliseu, composição setorial e ambiência espacial. Implementação validada.
 - [x] 9.25 Torre do Relógio, mecanismos ambientais sincronizados. Implementação validada.
-- [ ] 9.26 Inferno, lava, atmosfera e qualidade
+- [x] 9.26 Inferno, lava, atmosfera e qualidade. Implementação validada.
 - [ ] 9.27 Cripta das Bruxas, narrativa ambiental
 - [ ] 9.28 Limbo
 - [ ] 9.29 Ithavoll
@@ -60,6 +60,34 @@ contém 27 capturas, incluindo oito variantes. A ordenação real é por
 Base após a 9.22, 197.455 linhas de produção, 24.508 de testes e 1.243 testes
 em 104 suítes. A contagem usa fontes TS/JS em `src` e `scripts`; testes em
 `src/tests`. Documentação e assets são contabilizados à parte.
+
+### 9.26 Inferno, lava e atmosfera
+
+- [SPEC](../SPEC/2026-11-30-etapa-9-26-inferno.md) · [Antes](evidence/etapa-9-26/antes.png) ·
+  [Depois](evidence/etapa-9-26/depois.png).
+- Produção +209/−9, saldo acumulado +200 (198.621). Testes +167, saldo
+  acumulado +167 (25.182). Dois arquivos novos de produção, um de teste, um
+  SVG e duas capturas comparativas; 10 arquivos existentes modificados.
+- Dois efeitos ambientais reutilizáveis foram adicionados: bolhas de lava
+  amostradas dos tiles de hazard e brasas ascensionais em área declarada.
+  Ambos são validados pelo registro visual, usam o orçamento ambiental e não
+  alteram o mapa lógico. As animações reutilizam cintilação, oscilação e
+  deslocamento vertical sobre os adereços autorais.
+- Cinco amostras WebGL em repouso por configuração, 45 intervalos de frame
+  por amostra, viewport idêntico. Medianas antes → depois: montagem 18,4 →
+  27,1 ms, FPS médio 60,0 → 60,0, frame mediano 16,7 → 16,7 ms, p95
+  16,9 → 16,9 ms, heap 44,95 → 46,57 MiB. Pior FPS instantâneo 58,5 → 20,0
+  na primeira amostra moderna, outlier de inicialização; as demais ficaram
+  entre 58,8 e 59,5. Objetos montados 1.604 → 1.684, efeitos ativos 0 → 36
+  de 47, animações ambientais 0 → 8.
+  As medições não incluem combate, recursos da GPU ou movimento do jogador.
+- SHA-256 da captura anterior:
+  `200d5995f5c697c39b4abefdcb76192f5aae9173956c680383c73535e6358993`.
+  Captura atual:
+  `45c3a49eb0f8291e3c9ca3a896381bf48302fc2982a7e6cc189845a439be7b59`.
+- Validação: 4 testes dirigidos, 1.258 testes em 108 suítes, build, gates,
+  auditoria de segredos e verificação de whitespace.
+  Homologação humana pendente.
 
 ### 9.25 Torre do Relógio
 

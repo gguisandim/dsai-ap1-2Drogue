@@ -5,6 +5,7 @@ import { composeNaveDecorations } from './NaveEnvironment';
 import { composeVigridDecorations } from './VigridEnvironment';
 import { composeColosseumDecorations } from './ColosseumEnvironment';
 import { composeClocktowerDecorations } from './ClocktowerEnvironment';
+import { composeInfernoDecorations } from './InfernoEnvironment';
 // Hand-crafted level definitions for the Bayonetta-inspired roguelike.
 // Each level has a tile map (40 wide × 25 tall), enemy placements, item placements,
 // decorations, and metadata.
@@ -656,7 +657,7 @@ export const LEVEL_05_CLOCKTOWER: LevelDefinition = {
 // ═══════════════════════════════════════════════════════════════════
 // LEVEL 6 — THE INFERNO DESCENT
 // ═══════════════════════════════════════════════════════════════════
-export const LEVEL_06_INFERNO: LevelDefinition = {
+const legacyInferno: LevelDefinition = {
   id: 'level_06_inferno',
   name: 'The Inferno Descent',
   description: 'A fiery chasm where demons reign. Rivers of molten rock flow beneath crumbling obsidian bridges.',
@@ -761,6 +762,11 @@ export const LEVEL_06_INFERNO: LevelDefinition = {
   ],
   parTime: 300,
   difficulty: 6,
+};
+
+export const LEVEL_06_INFERNO: LevelDefinition = {
+  ...legacyInferno,
+  decorations: composeInfernoDecorations(legacyInferno),
 };
 
 // ═══════════════════════════════════════════════════════════════════

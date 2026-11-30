@@ -1,5 +1,44 @@
 # Diário de desenvolvimento
 
+## 2026-11-30 — Etapa 9.26, Inferno, lava e atmosfera
+
+- O Inferno recebeu um atlas próprio de obsidiana, basalto e magma, com piso,
+  parede, pilar e lava em 16 quadros. As decorações autorais mantêm posição,
+  escala e rotação; a composição setorial acrescenta chaminés de magma,
+  espirais de obsidiana, braseiros, quedas de lava e lajes rachadas em quatro
+  nichos, com espaçamento mínimo de três tiles e reserva de atores, patrulhas,
+  ondas, itens e adereços autorais.
+- Dois efeitos ambientais reutilizáveis foram adicionados: bolhas de lava
+  amostradas deterministicamente dos tiles de hazard e brasas ascensionais em
+  área declarada. Ambos são validados pelo registro visual, usam o orçamento
+  ambiental e não alteram o mapa lógico. As animações existentes cintilam as
+  chamas, oscilam as correntes e deslocam os geysers.
+- Os adversários, o mapa lógico, as colisões, as ondas, os itens, a progressão
+  e a trilha original permanecem idênticos à referência legada.
+- A [captura anterior](evidence/etapa-9-26/antes.png) e a
+  [captura atual](evidence/etapa-9-26/depois.png) usam a mesma câmera WebGL,
+  460 × 250, sem atores ou HUD, com a animação congelada em 1.300 ms.
+  A aprovação visual humana está pendente.
+- Cinco amostras por configuração, com 45 intervalos de frame por amostra,
+  no mesmo Chromium headless, enquadramento e build de desenvolvimento.
+  O legado foi medido resolvendo a apresentação legada no mesmo mapa.
+  As métricas usam medianas por configuração, exceto o pior FPS instantâneo
+  observado e a contagem de efeitos após a amostragem.
+
+| Configuração | Montagem | FPS médio | Pior FPS | Frame mediano / p95 | Heap JS | Objetos | Efeitos ativos / criados | Animações |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Legada | 18,4 ms | 60,0 | 58,5 | 16,7 / 16,9 ms | 44,95 MiB | 1.604 | 0 / 0 | 0 |
+| Inferno modernizado | 27,1 ms | 60,0 | 20,0 | 16,7 / 16,9 ms | 46,57 MiB | 1.684 | 36 / 47 | 8 |
+
+O pior FPS de 20,0 ocorreu na primeira amostra moderna, um outlier de
+inicialização; as demais amostras ficaram entre 58,8 e 59,5. As medições
+incluem todos os objetos de cenário montados e a prévia ambiental em repouso.
+O heap é o da página Chromium. A prévia não mede combate, memória de GPU nem
+chamadas de desenho.
+
+Passaram 4 testes dirigidos, 1.258 testes em 108 suítes, build, gates,
+auditoria de segredos e verificação de whitespace.
+
 ## 2026-11-30 — Etapa 9.25, Torre do Relógio
 
 - A Torre recebeu um atlas próprio de latão, cobre, madeira escura e pedra,
