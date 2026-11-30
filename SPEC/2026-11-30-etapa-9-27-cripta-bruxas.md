@@ -27,7 +27,8 @@ Critérios observáveis: a resolução do tema contém todos os adereços autora
 setoriais; nenhuma adição ocupa ator, patrulha, item ou adereço autoral; o mapa
 lógico e os adversários permanecem iguais; animações e efeitos resolvem sem
 diagnóstico de erro; o World Lab marca as animações; a captura compara a mesma
-câmera antes e depois.
+câmera antes e depois; as sobreposições ambientais cobrem todo o viewport da
+captura mesmo com zoom reduzido, sem faixas retangulares.
 
 Testes cobrem distribuição setorial, reservas, isolamento dos adversários,
 resolução das animações e efeitos e projeção no World Lab. Antes e depois usam
