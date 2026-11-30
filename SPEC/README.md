@@ -98,3 +98,4 @@ Cada arquivo descreve uma parte do sistema antes do código correspondente entra
 | 2026-11-30 | [Ruas de Vigrid — Etapa 9.23](./2026-11-30-etapa-9-23-ruas-vigrid.md) |
 | 2026-11-30 | [Ruínas do Coliseu — Etapa 9.24](./2026-11-30-etapa-9-24-coliseu.md) |
 | 2026-11-30 | [Torre do Relógio — Etapa 9.25](./2026-11-30-etapa-9-25-torre-relogio.md) |
+| 2026-11-30 | [Inferno, lava e atmosfera — Etapa 9.26](./2026-11-30-etapa-9-26-inferno.md) |
