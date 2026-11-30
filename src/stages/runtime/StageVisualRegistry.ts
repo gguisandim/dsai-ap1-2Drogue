@@ -279,6 +279,13 @@ export class StageVisualRegistry {
       ));
     }
     this.validateEffects(presentation.effects ?? [], manifest.id, diagnostics);
+    const budget = presentation.ambientBudget;
+    if (budget !== undefined && (!Number.isInteger(budget) || budget < 1 || budget > 64)) {
+      diagnostics.push(this.diagnostic(
+        'stage.visual.effect.budget-invalid', 'Ambient effect budget must be an integer from 1 to 64.',
+        ['manifest', 'presentation', 'ambientBudget'], manifest.id,
+      ));
+    }
     return finish(diagnostics);
   }
 
@@ -347,6 +354,13 @@ export class StageVisualRegistry {
         'stage.visual.effect.amplitude-invalid', 'Visual effect amplitude must be between 0 and 160.',
         [...path, 'amplitude'], stageId, effect.id,
       ));
+      if (effect.falloff !== undefined && (effect.kind !== 'local-light' ||
+          !['soft', 'focused'].includes(effect.falloff) || (effect.amplitude ?? 0) > 0.5)) {
+        diagnostics.push(this.diagnostic(
+          'stage.visual.effect.falloff-invalid', 'Gradient lights require a valid falloff and pulsation of at most 0.5.',
+          [...path, 'falloff'], stageId, effect.id,
+        ));
+      }
     });
   }
 
@@ -571,6 +585,9 @@ export class StageVisualRegistry {
         ),
         ...(audio ? { audio } : {}),
         ...(environment ? { environment } : {}),
+        ...(selectedPresentation?.ambientBudget !== undefined
+          ? { ambientBudget: selectedPresentation.ambientBudget }
+          : {}),
         effects,
       }),
     });

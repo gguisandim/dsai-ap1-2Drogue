@@ -7,6 +7,7 @@ import type {
   ResolvedStageTexture,
   StageLogicalTileId,
 } from '../../stages/contracts';
+import { createGradientLight, manageAmbientEffects, type AmbientObject } from './AmbientEffects';
 
 export interface RenderedStageExitTile {
   readonly x: number;
@@ -17,6 +18,7 @@ export interface StageMapRenderResult {
   readonly images: readonly Phaser.GameObjects.Image[];
   readonly decorationImages: readonly Phaser.GameObjects.Image[];
   readonly environmentObjects: readonly Phaser.GameObjects.GameObject[];
+  readonly effectObjects: readonly AmbientObject[];
   readonly pendingExitTiles: readonly RenderedStageExitTile[];
 }
 
@@ -305,14 +307,17 @@ export class StageMapRenderer {
       }
     }
 
-    environmentObjects.push(...this.renderEffects(
+    const effects = this.renderEffects(
       scene, level, presentation.effects, foregroundDecorations, tileSize,
-    ));
+    );
+    if (presentation.ambientBudget !== undefined) manageAmbientEffects(scene, effects, presentation.ambientBudget);
+    environmentObjects.push(...effects);
 
     return Object.freeze({
       images: Object.freeze(images),
       decorationImages: Object.freeze(decorationImages),
       environmentObjects: Object.freeze(environmentObjects),
+      effectObjects: effects,
       pendingExitTiles: Object.freeze(pendingExitTiles),
     });
   }
@@ -441,8 +446,8 @@ export class StageMapRenderer {
     effects: readonly ResolvedStageEffect[],
     foregroundDecorations: readonly Phaser.GameObjects.Image[],
     tileSize: number,
-  ): readonly Phaser.GameObjects.GameObject[] {
-    const objects: Phaser.GameObjects.GameObject[] = [];
+  ): readonly AmbientObject[] {
+    const objects: AmbientObject[] = [];
     const tileCenter = (value: number): number => value * tileSize + tileSize / 2;
     effects.forEach(effect => {
       if (effect.kind === 'foliage-sway') {
@@ -485,6 +490,15 @@ export class StageMapRenderer {
 
       const originX = tileCenter(effect.x ?? 0);
       const originY = tileCenter(effect.y ?? 0);
+      if (effect.falloff) {
+        const light = createGradientLight(scene, originX, originY, effect);
+        objects.push(light);
+        if (effect.amplitude) this.animate(scene, light, {
+          alpha: effect.alpha * (1 - effect.amplitude),
+          duration: effect.durationMs, ease: 'Sine.easeInOut', yoyo: true, repeat: -1,
+        });
+        return;
+      }
       if (effect.kind === 'pulse' || effect.kind === 'local-light') {
         const glow = scene.add.circle(
           originX, originY, effect.radius ?? 24, effect.color, effect.alpha,

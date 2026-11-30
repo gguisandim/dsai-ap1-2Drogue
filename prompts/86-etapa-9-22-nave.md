@@ -8,13 +8,35 @@
 - Esforço: `desconhecido`
 - SPEC: `SPEC/2026-11-30-etapa-9-22-nave-iluminacao.md`
 - Commit: `pendente`
-- Execução: `pendente`
+- Execução: `33 testes dirigidos e 1.243 testes em 104 suítes aprovados; build, gates, validate:pages, auditoria de segredos e git diff --check aprovados; nove amostras WebGL em três configurações e captura final da Nave a 460 × 250`
 
 ## Arquivos modificados
 
 - `SPEC/2026-11-30-etapa-9-22-nave-iluminacao.md`
 - `SPEC/README.md`
 - `prompts/86-etapa-9-22-nave.md`
+- `docs/diario-de-desenvolvimento.md`
+- `docs/evidence/etapa-9-22/antes.png`
+- `scripts/capture-stage-summaries.cjs`
+- `src/assets/nave/marble.svg`
+- `src/assets/stage-summaries/level-02-nave--default.png`
+- `src/data/LevelData.ts`
+- `src/data/NaveEnvironment.ts`
+- `src/devtools/stage-summary-capture/StageSummaryCaptureScene.ts`
+- `src/devtools/world-lab/WorldLabProjector.ts`
+- `src/devtools/world-lab/contracts.ts`
+- `src/devtools/world-lab/ui/StageInspectorView.ts`
+- `src/presentation/stages/AmbientEffects.ts`
+- `src/presentation/stages/StageMapRenderer.ts`
+- `src/scenes/BootScene.ts`
+- `src/stages/compatibility/LegacyStageAdapter.ts`
+- `src/stages/compatibility/NavePresentation.ts`
+- `src/stages/contracts/StagePresentation.ts`
+- `src/stages/runtime/StageVisualRegistry.ts`
+- `src/tests/naveEnvironment.test.ts`
+- `src/tests/passageEnvironment.test.ts`
+- `src/tests/vestibuleEnvironment.test.ts`
+- `src/tests/worldLabUi.test.ts`
 
 ## Prompt efetivamente recebido
 

@@ -39,7 +39,7 @@ describe('Passagem Esquecida environmental composition', () => {
     expect(presentation?.enemySprites.affinity.animations.attack).toBe('puny_warrior_attack');
     expect(presentation?.enemySprites.applaud.animations.walk).toBe('puny_archer_walk');
     expect(presentation?.enemySprites.applaud.animations.death).toBe('passage_archer_death');
-    expect(service.registry.get('level_02_nave')?.manifest.presentation).toBeUndefined();
+    expect(service.registry.get('level_03_vigrid_streets')?.manifest.presentation).toBeUndefined();
     expect(CORRIDOR_LEVEL.decorations).toHaveLength(12);
     for (const { type, x, y } of CORRIDOR_LEVEL.decorations) {
       expect(presentation?.decorations[type].textureKey).toBe('passage_masonry');

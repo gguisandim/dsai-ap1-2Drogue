@@ -33,6 +33,45 @@ export interface StageInspectorValidation {
   readonly selectedCheckId?: string;
 }
 
+function renderAmbientPreview(stageId: string, budget: number): HTMLFormElement {
+  const form = document.createElement('form');
+  form.action = new URL('./', window.location.href).href;
+  form.target = '_blank';
+  form.rel = 'noopener';
+  for (const [name, value] of Object.entries({
+    stageSummaryCapture: '1', stageSummaryProfile: '1', stageSummaryInspector: '1', stageId,
+  })) {
+    const input = document.createElement('input');
+    Object.assign(input, { type: 'hidden', name, value });
+    form.append(input);
+  }
+  for (const [name, title, value, min, max, step] of [
+    ['stageSummaryIntensity', 'Intensidade', '1', '0', '2', '0.1'],
+    ['stageSummaryRange', 'Alcance', '1', '0', '2', '0.1'],
+    ['stageSummaryAmbientLimit', 'Limite de efeitos', String(budget), '1', '64', '1'],
+  ]) {
+    const label = document.createElement('label');
+    const input = document.createElement('input');
+    Object.assign(input, { type: 'number', name, value, min, max, step, required: true });
+    label.append(title, input);
+    form.append(label);
+  }
+  const label = document.createElement('label');
+  const layers = document.createElement('select');
+  layers.name = 'stageSummaryLayer';
+  for (const [value, title] of [['all', 'Todas'], ['lights', 'Luzes'], ['particles', 'Partículas'], ['none', 'Ocultas']]) {
+    const option = document.createElement('option');
+    Object.assign(option, { value, textContent: title });
+    layers.append(option);
+  }
+  label.append('Camadas', layers);
+  const preview = document.createElement('button');
+  preview.type = 'submit';
+  preview.textContent = 'Medir prévia ambiental';
+  form.append(label, preview);
+  return form;
+}
+
 function validationCheckClass(status: WorldLabValidationCheck['status']): string {
   return `wl-validation-check wl-validation-check--${status.toLowerCase()}`;
 }
@@ -122,13 +161,20 @@ export function renderStageInspector(
         ...(stage.visualPresentation.enemySprites ?? []),
       ].flatMap(item => item.animations).join(', ') || 'nenhuma'}`,
       `VFX: ${stage.visualPresentation.effects?.map(effect => `${effect.kind}:${effect.id}`
-        + `${effect.count !== undefined ? `×${effect.count}` : ''}`).join(', ') || 'nenhum'}`,
+        + `${effect.count !== undefined ? `×${effect.count}` : ''}`
+        + (effect.radius !== undefined ? ` (${effect.x}, ${effect.y}; raio ${effect.radius}px; opacidade ${effect.alpha}; profundidade ${effect.depth}; ${effect.falloff})` : '')
+        + (effect.width !== undefined ? ` (${effect.x}, ${effect.y}; ${effect.width}×${effect.height} tiles)` : '')
+      ).join(', ') || 'nenhum'}`,
+      ...(stage.visualPresentation.ambientBudget !== undefined
+        ? [`Limite de VFX ativos: ${stage.visualPresentation.ambientBudget}`] : []),
       `Áudio: ${stage.visualPresentation.audio?.profileId ?? 'silêncio legado'}`,
       `Ambiente: ${stage.visualPresentation.environment
         ? `${stage.visualPresentation.environment.id}, luz ${stage.visualPresentation.environment.lightIntensity}, névoa ${stage.visualPresentation.environment.fog?.opacity ?? 0}`
         : 'legado'}`,
     ].join(' · ');
     container.append(visual);
+    const budget = stage.visualPresentation.ambientBudget;
+    if (budget !== undefined) container.append(renderAmbientPreview(stage.stageId, budget));
   }
   const svg = svgElement('svg', {
     class: 'wl-stage-svg', role: 'img', 'aria-label': `Mapa da fase ${stage.stageId}`,

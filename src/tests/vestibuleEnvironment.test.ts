@@ -54,6 +54,6 @@ describe('Vestibule environmental presentation', () => {
     const lights = presentation?.effects.filter(({ kind }) => kind === 'local-light');
     expect(lights?.map(({ x, y }) => ({ x, y }))).toEqual(lamps.map(({ x, y }) => ({ x, y })));
     expect(presentation?.enemySprites).toEqual(LEGACY_RESOLVED_STAGE_PRESENTATION.enemySprites);
-    expect(service.registry.get('level_02_nave')?.manifest.presentation).toBeUndefined();
+    expect(service.registry.get('level_03_vigrid_streets')?.manifest.presentation).toBeUndefined();
   });
 });

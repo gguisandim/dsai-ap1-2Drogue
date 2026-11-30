@@ -260,6 +260,7 @@ export interface WorldLabStageVisualPresentation {
   readonly npcSprites?: readonly WorldLabSpritePresentation[];
   readonly enemySprites?: readonly WorldLabSpritePresentation[];
   readonly effects?: readonly WorldLabEffectPresentation[];
+  readonly ambientBudget?: number;
   readonly artAssets?: readonly WorldLabArtAssetPresentation[];
   readonly audio?: {
     readonly profileId: string;
@@ -307,6 +308,12 @@ export interface WorldLabEffectPresentation {
   readonly alpha: number;
   readonly depth: number;
   readonly count?: number;
+  readonly x?: number;
+  readonly y?: number;
+  readonly width?: number;
+  readonly height?: number;
+  readonly radius?: number;
+  readonly falloff?: 'soft' | 'focused';
 }
 
 export interface WorldLabSpritePresentation {

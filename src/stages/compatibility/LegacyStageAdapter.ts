@@ -1,10 +1,11 @@
 import { CORRIDOR_LEVEL } from '../../data/CorridorLevelData';
-import { ALL_LEVELS, LEVEL_01_VESTIBULE, LevelDefinition } from '../../data/LevelData';
+import { ALL_LEVELS, LEVEL_01_VESTIBULE, LEVEL_02_NAVE, LevelDefinition } from '../../data/LevelData';
 import { VERSE_SECTIONS } from '../../data/VerseLevelData';
 import type { ChapterId, ChapterManifest, StageId, StageModule, StagePresentationDefinition } from '../contracts';
 import { StageRegistry } from '../runtime/StageRegistry';
 import { PASSAGE_PRESENTATION, PASSAGE_VISUAL_RESOURCES } from './PassagePresentation';
 import { VESTIBULE_PRESENTATION, VESTIBULE_VISUAL_RESOURCES } from './VestibulePresentation';
+import { NAVE_PRESENTATION, NAVE_VISUAL_RESOURCES } from './NavePresentation';
 
 interface LegacyChapterRegistration {
   readonly chapter: ChapterManifest;
@@ -22,16 +23,24 @@ interface LegacyChapterDefinition {
 export const MIGRATED_LEGACY_STAGE_IDS = Object.freeze(['level_08_paradiso']);
 const migratedLegacyStageIds = new Set<string>(MIGRATED_LEGACY_STAGE_IDS);
 const UNMIGRATED_LEGACY_LEVELS = ALL_LEVELS.filter(level => !migratedLegacyStageIds.has(level.id));
+const CATHEDRAL_VISUAL_RESOURCES = {
+  textures: [...VESTIBULE_VISUAL_RESOURCES.textures, ...NAVE_VISUAL_RESOURCES.textures],
+  tilesets: [...VESTIBULE_VISUAL_RESOURCES.tilesets, ...NAVE_VISUAL_RESOURCES.tilesets],
+  themes: [...VESTIBULE_VISUAL_RESOURCES.themes, ...NAVE_VISUAL_RESOURCES.themes],
+  decorations: [...(VESTIBULE_VISUAL_RESOURCES.decorations ?? []), ...(NAVE_VISUAL_RESOURCES.decorations ?? [])],
+  environments: [...(VESTIBULE_VISUAL_RESOURCES.environments ?? []), ...(NAVE_VISUAL_RESOURCES.environments ?? [])],
+};
 
 const LEGACY_CHAPTER_DEFINITIONS: readonly LegacyChapterDefinition[] = [
   { id: 'legacy.verse', title: 'Legacy Verse Sections', levels: VERSE_SECTIONS },
-  { id: 'legacy.levels', title: 'Legacy Authored Levels', levels: UNMIGRATED_LEGACY_LEVELS, visualResources: VESTIBULE_VISUAL_RESOURCES },
+  { id: 'legacy.levels', title: 'Legacy Authored Levels', levels: UNMIGRATED_LEGACY_LEVELS, visualResources: CATHEDRAL_VISUAL_RESOURCES },
   { id: 'legacy.corridor', title: 'Legacy Forgotten Passage', levels: [CORRIDOR_LEVEL], visualResources: PASSAGE_VISUAL_RESOURCES },
 ];
 
 const LEGACY_PRESENTATIONS = new Map<string, StagePresentationDefinition>([
   [CORRIDOR_LEVEL.id, PASSAGE_PRESENTATION],
   [LEVEL_01_VESTIBULE.id, VESTIBULE_PRESENTATION],
+  [LEVEL_02_NAVE.id, NAVE_PRESENTATION],
 ]);
 
 export function createLegacyStageModule(

@@ -76,6 +76,7 @@ export interface StageEffectDefinition {
   readonly count?: number;
   readonly radius?: number;
   readonly amplitude?: number;
+  readonly falloff?: 'soft' | 'focused';
 }
 
 export interface StageVisualTextureDefinition {
@@ -204,6 +205,7 @@ export interface StagePresentationDefinition {
   readonly audioProfileId?: string;
   readonly environmentId?: string;
   readonly effects?: readonly StageEffectDefinition[];
+  readonly ambientBudget?: number;
 }
 
 export interface ResolvedStageTexture {
@@ -311,4 +313,5 @@ export interface ResolvedStagePresentation {
   readonly audio?: ResolvedStageAudioProfile;
   readonly environment?: ResolvedStageEnvironment;
   readonly effects: readonly ResolvedStageEffect[];
+  readonly ambientBudget?: number;
 }

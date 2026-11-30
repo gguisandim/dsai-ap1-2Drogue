@@ -1,5 +1,41 @@
 # Diário de desenvolvimento
 
+## 2026-11-30 — Etapa 9.22, Nave da Catedral de Vigrid
+
+- A Nave recebeu mármore com veios, colunas, bancos, mosaicos, detalhes em
+  bronze e água em pixel art. As posições dos adereços existentes foram
+  mantidas e a composição regional distribui 11 novos ornamentos. O teste
+  compara todos os visuais dos adversários com a referência legada.
+- A iluminação tem duas curvas de atenuação, fontes estáticas e pulsantes.
+  Os gradientes sobrepostos delimitam as zonas da entrada, da água e do
+  altar. A Nave usa um limite de 24 efeitos visíveis. O renderizador oculta
+  e pausa efeitos afastados da câmera. O inspetor estrutural do World Lab
+  mostra as fontes e abre a prévia com intensidade, alcance, camada e limite
+  ajustáveis, além de exibir a contagem de efeitos ativos.
+- A [captura anterior](evidence/etapa-9-22/antes.png) e a
+  [captura atual](../src/assets/stage-summaries/level-02-nave--default.png)
+  usam a mesma câmera WebGL, a 460 × 250, sem atores ou HUD. Somente o resumo
+  da Nave foi regenerado. A aprovação visual humana está pendente.
+- Três amostras por configuração, com 45 intervalos de frame por amostra,
+  no mesmo Chromium headless, enquadramento e build de desenvolvimento.
+  O legado foi medido resolvendo a apresentação legada no mesmo mapa.
+  As métricas abaixo usam medianas por configuração, exceto o pior FPS
+  instantâneo observado e a contagem de efeitos após a amostragem.
+
+| Configuração | Montagem | FPS médio | Pior FPS | Frame mediano / p95 | Heap JS | Objetos | Efeitos ativos / criados |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Legada | 18,7 ms | 60,0 | 58,1 | 16,7 / 16,9 ms | 43,25 MiB | 1.000 | 0 / 0 |
+| Nave, limite 24 | 21,2 ms | 60,0 | 58,8 | 16,7 / 16,9 ms | 45,09 MiB | 1.080 | 23 / 32 |
+| Nave, limite 8 | 16,7 ms | 60,0 | 57,8 | 16,7 / 16,9 ms | 45,44 MiB | 1.080 | 8 / 32 |
+
+Os números incluem todos os objetos de cenário montados e medem a prévia
+ambiental em repouso. O heap é o da página Chromium. A prévia não mede
+combate, memória de GPU nem chamadas de desenho. O orçamento limita a
+atividade dos efeitos sem variar sua alocação inicial.
+
+Passaram 33 testes dirigidos, 1.243 testes em 104 suítes, build, gates,
+validação do Pages, auditoria de segredos e verificação de whitespace.
+
 ## 2026-11-30 — Etapa 9.21.1, adversários do Vestíbulo
 
 - A avaliação humana aprovou o cenário da 9.21 e reprovou a substituição

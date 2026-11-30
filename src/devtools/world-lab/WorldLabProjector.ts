@@ -376,10 +376,15 @@ function projectStage(input: WorldLabStageProjectionInput): WorldLabStageView {
         ...(sprite.frame !== undefined ? { frame: sprite.frame } : {}),
         animations: Object.freeze(Object.values(sprite.animations).sort(compare)),
       })).sort((left, right) => compare(left.logicalId, right.logicalId))),
+      ...(presentation.ambientBudget !== undefined ? { ambientBudget: presentation.ambientBudget } : {}),
       effects: Object.freeze(presentation.effects.map(effect => Object.freeze({
         id: effect.id, kind: effect.kind, color: effect.color,
         alpha: effect.alpha, depth: effect.depth,
         ...(effect.count !== undefined ? { count: effect.count } : {}),
+        ...(presentation.ambientBudget !== undefined ? {
+          x: effect.x, y: effect.y, width: effect.width, height: effect.height,
+          radius: effect.radius, falloff: effect.falloff,
+        } : {}),
       }))),
       ...(presentation.audio ? { audio: Object.freeze({
         profileId: presentation.audio.id,

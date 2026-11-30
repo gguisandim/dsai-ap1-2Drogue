@@ -1,6 +1,7 @@
 // src/data/LevelData.ts
 import { createVeiledGardensLevelDefinition } from '../stages/chapters/flores-veladas/veiledGardensMap';
 import { composeVestibuleDecorations } from './VestibuleEnvironment';
+import { composeNaveDecorations } from './NaveEnvironment';
 // Hand-crafted level definitions for the Bayonetta-inspired roguelike.
 // Each level has a tile map (40 wide × 25 tall), enemy placements, item placements,
 // decorations, and metadata.
@@ -186,7 +187,7 @@ export const LEVEL_01_VESTIBULE: LevelDefinition = {
 // ═══════════════════════════════════════════════════════════════════
 // LEVEL 2 — THE NAVE
 // ═══════════════════════════════════════════════════════════════════
-export const LEVEL_02_NAVE: LevelDefinition = {
+const legacyNave: LevelDefinition = {
   id: 'level_02_nave',
   name: 'The Nave',
   description: 'The grand central hall of Vigrid Cathedral. Rows of shattered pews line the blood-stained marble floor.',
@@ -301,6 +302,11 @@ export const LEVEL_02_NAVE: LevelDefinition = {
   ],
   parTime: 180,
   difficulty: 2,
+};
+
+export const LEVEL_02_NAVE: LevelDefinition = {
+  ...legacyNave,
+  decorations: composeNaveDecorations(legacyNave),
 };
 
 // ═══════════════════════════════════════════════════════════════════
