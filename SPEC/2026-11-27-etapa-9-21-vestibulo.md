@@ -16,13 +16,25 @@ vitrais violáceos e fontes de luz âmbar. O corredor de combate permanece legí
 - A luz e as partículas são declarativas. A luz de cada nova luminária usa
   sua posição resolvida, sem física ou alterações de combate. O World Lab
   recebe os mesmos adereços, camadas e efeitos do runtime.
-- Os adversários usam as spritesheets Puny e a mesma escala, hitbox e
-  sequência de movimento, ataque, dano e morte adotada na Passagem.
+- Os adversários usam integralmente a apresentação legada anterior a
+  `2ff04a7`, conforme a correção 9.21.1.
 - O resumo é uma captura Phaser de 460 × 250 sem atores ou HUD. Só o PNG do
   Vestíbulo é regenerado.
 
 Os testes verificam adjacência, determinismo, referências, ocupação, luzes
 alinhadas às luminárias e isolamento de estágios. As capturas antes e depois
 usam a mesma câmera. A verificação de desempenho registra o tempo de montagem
-do cenário e distingue heap JavaScript de memória de GPU. A aprovação visual
-humana permanece pendente.
+do cenário e distingue heap JavaScript de memória de GPU.
+
+## Correção 9.21.1 — 2026-11-30
+
+A avaliação humana aprovou o ambiente e reprovou as substituições Puny
+dos adversários em `2ff04a7`. O Vestíbulo volta a resolver os visuais
+legados de todos os arquétipos, incluindo `enemy_melee_anim` para Affinity,
+com o tint original `0xf2cf68`, escala 1 e animações originais de movimento,
+ataque e dano. O ciclo de morte volta à apresentação legada. Mantêm-se o
+cenário aprovado, a captura do seletor e todos os dados de gameplay.
+
+O teste de integração usa a entrada normal do seletor e compara a resolução
+dos adversários com a referência legada integral. As evidências visuais
+comparam as apresentações reprovada e restaurada no mesmo cenário.
