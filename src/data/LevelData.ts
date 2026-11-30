@@ -2,6 +2,7 @@
 import { createVeiledGardensLevelDefinition } from '../stages/chapters/flores-veladas/veiledGardensMap';
 import { composeVestibuleDecorations } from './VestibuleEnvironment';
 import { composeNaveDecorations } from './NaveEnvironment';
+import { composeVigridDecorations } from './VigridEnvironment';
 // Hand-crafted level definitions for the Bayonetta-inspired roguelike.
 // Each level has a tile map (40 wide × 25 tall), enemy placements, item placements,
 // decorations, and metadata.
@@ -312,7 +313,7 @@ export const LEVEL_02_NAVE: LevelDefinition = {
 // ═══════════════════════════════════════════════════════════════════
 // LEVEL 3 — VIGRID STREETS
 // ═══════════════════════════════════════════════════════════════════
-export const LEVEL_03_VIGRID_STREETS: LevelDefinition = {
+const legacyVigrid: LevelDefinition = {
   id: 'level_03_vigrid_streets',
   name: 'Vigrid Streets',
   description: 'The cobblestone streets of the ancient Italian city of Vigrid, where angels descend from golden portals.',
@@ -413,6 +414,11 @@ export const LEVEL_03_VIGRID_STREETS: LevelDefinition = {
   ],
   parTime: 200,
   difficulty: 3,
+};
+
+export const LEVEL_03_VIGRID_STREETS: LevelDefinition = {
+  ...legacyVigrid,
+  decorations: composeVigridDecorations(legacyVigrid),
 };
 
 // ═══════════════════════════════════════════════════════════════════

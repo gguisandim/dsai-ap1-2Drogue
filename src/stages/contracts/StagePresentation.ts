@@ -114,6 +114,11 @@ export interface StageTilesetDefinition {
   readonly tiles: Readonly<Record<StageLogicalTileId, StageTileVisualDefinition>>;
 }
 
+export interface StageDecorationOcclusion {
+  readonly minimumAlpha: number;
+  readonly fadeMs: number;
+}
+
 export interface StageDecorationVisualDefinition {
   readonly id: string;
   readonly textureId: string;
@@ -125,6 +130,7 @@ export interface StageDecorationVisualDefinition {
   readonly tint?: number;
   readonly anchor?: StageVisualAnchor;
   readonly scaleClass?: StageVisualScaleClass;
+  readonly occlusion?: StageDecorationOcclusion;
 }
 
 export interface StageVisualThemeDefinition {
@@ -236,6 +242,7 @@ export interface ResolvedStageDecorationVisual {
   readonly layer: StageVisualLayer;
   readonly depth: number;
   readonly defaultScale: number;
+  readonly occlusion?: StageDecorationOcclusion;
   readonly tint?: number;
   readonly frame?: number;
   readonly frameWidth?: number;

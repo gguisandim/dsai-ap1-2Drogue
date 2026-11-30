@@ -1,5 +1,15 @@
 # Diário de desenvolvimento
 
+## 2026-11-30 — Etapa 9.23, Ruas de Vigrid
+
+- A praça recebeu passagens de pedra, estuque, telhas, toldos e quatro
+  fachadas de primeiro plano. As fachadas ajustam a ordem visual e a
+  opacidade perto do jogador, usando os mesmos limites na prévia do World
+  Lab. A iluminação reaproveita gradientes, motas e o orçamento da 9.22.
+- O mapa, os adversários legados e as ondas permanecem preservados.
+  A [auditoria e o checklist](modernizacao-catalogo.md) registram as
+  capturas, os hashes e a comparação de desempenho.
+
 ## 2026-11-30 — Etapa 9.22, Nave da Catedral de Vigrid
 
 - A Nave recebeu mármore com veios, colunas, bancos, mosaicos, detalhes em

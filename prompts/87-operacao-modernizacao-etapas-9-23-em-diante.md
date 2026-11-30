@@ -8,7 +8,7 @@
 - Esforço: `desconhecido`
 - SPEC: `SPEC/2026-11-30-operacao-modernizacao-catalogo.md`
 - Commit: `pendente`
-- Execução: `pendente`
+- Execução: `9.23 com 53 testes dirigidos e 1.245 testes na suíte completa aprovados; build, gates, validação de Pages, auditoria de segredos, diff e seis amostras WebGL concluídos`
 
 ## Arquivos modificados
 
@@ -17,6 +17,28 @@
 - `docs/modernizacao-catalogo.md`
 - `SPEC/README.md`
 - `prompts/87-operacao-modernizacao-etapas-9-23-em-diante.md`
+- `docs/diario-de-desenvolvimento.md`
+- `docs/evidence/etapa-9-23/antes.png`
+- `src/assets/vigrid/streets.svg`
+- `src/assets/stage-summaries/level-03-vigrid-streets--default.png`
+- `src/data/LevelData.ts`
+- `src/data/VigridEnvironment.ts`
+- `src/devtools/stage-summary-capture/StageSummaryCaptureScene.ts`
+- `src/devtools/world-lab/WorldLabProjector.ts`
+- `src/devtools/world-lab/contracts.ts`
+- `src/devtools/world-lab/ui/StageInspectorView.ts`
+- `src/presentation/stages/StageMapRenderer.ts`
+- `src/presentation/stages/ForegroundOcclusion.ts`
+- `src/scenes/BootScene.ts`
+- `src/scenes/GameScene.ts`
+- `src/stages/compatibility/LegacyStageAdapter.ts`
+- `src/stages/compatibility/VigridPresentation.ts`
+- `src/stages/contracts/StagePresentation.ts`
+- `src/stages/runtime/StageVisualRegistry.ts`
+- `src/tests/naveEnvironment.test.ts`
+- `src/tests/passageEnvironment.test.ts`
+- `src/tests/vestibuleEnvironment.test.ts`
+- `src/tests/vigridEnvironment.test.ts`
 
 ## Prompt efetivamente recebido
 

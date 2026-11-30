@@ -9,6 +9,7 @@ const CAPTURE_FOCUS: Readonly<Record<string, { x: number; y: number; zoom?: numb
   level_01_forgotten_passage: { x: 22.5, y: 8.5 },
   level_01_vestibule: { x: 21, y: 16.5 },
   level_02_nave: { x: 20, y: 12.5, zoom: 0.75 },
+  level_03_vigrid_streets: { x: 20, y: 9, zoom: 0.75 },
 };
 
 function previewMultiplier(options: URLSearchParams, name: string): number {
@@ -124,6 +125,11 @@ export class StageSummaryCaptureScene extends Phaser.Scene {
         presentation,
         this.physics.add.staticGroup(),
         false,
+        inspect ? () => {
+          const pointer = this.input.activePointer;
+          const point = camera.getWorldPoint(pointer.x, pointer.y);
+          return { x: point.x, y: point.y, depth: 5 };
+        } : undefined,
       );
       const renderSetupMs = performance.now() - renderStartedAt;
       const chromiumPerformance: Performance & { memory?: { usedJSHeapSize: number } } = performance;

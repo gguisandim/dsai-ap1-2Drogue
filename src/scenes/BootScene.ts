@@ -46,6 +46,10 @@ export class BootScene extends Phaser.Scene {
       frameWidth: 32,
       frameHeight: 32,
     });
+    this.load.spritesheet('vigrid_streets', new URL('../assets/vigrid/streets.svg', import.meta.url).href, {
+      frameWidth: 32,
+      frameHeight: 32,
+    });
     if (!this.isStageSummaryCaptureRequested()) preloadStageSummaryAssets(this);
   }
 

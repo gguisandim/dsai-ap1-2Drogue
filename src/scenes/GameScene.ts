@@ -1131,6 +1131,7 @@ export class GameScene extends Phaser.Scene {
       this.activeStagePresentation,
       this.wallTiles,
       !this.campaignRouter,
+      () => this.player?.active ? this.player : undefined,
     );
     this.floorImages.push(...rendered.images);
     this.floorImages.push(...rendered.environmentObjects);

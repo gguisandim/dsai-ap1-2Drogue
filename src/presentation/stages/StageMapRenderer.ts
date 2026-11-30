@@ -8,6 +8,7 @@ import type {
   StageLogicalTileId,
 } from '../../stages/contracts';
 import { createGradientLight, manageAmbientEffects, type AmbientObject } from './AmbientEffects';
+import { bindForegroundOcclusion, type OcclusionFocus } from './ForegroundOcclusion';
 
 export interface RenderedStageExitTile {
   readonly x: number;
@@ -195,6 +196,7 @@ export class StageMapRenderer {
     presentation: ResolvedStagePresentation,
     collisionGroup: Phaser.Physics.Arcade.StaticGroup,
     includeLegacyExit: boolean,
+    getFocus?: () => OcclusionFocus | undefined,
   ): StageMapRenderResult {
     this.assertTextures(scene, presentation);
     const images: Phaser.GameObjects.Image[] = [];
@@ -284,6 +286,7 @@ export class StageMapRenderer {
       if (placement.originX !== undefined || placement.originY !== undefined) {
         image.setOrigin(placement.originX ?? 0.5, placement.originY ?? 0.5);
       }
+      if (definition.occlusion && getFocus) bindForegroundOcclusion(scene, image, definition.occlusion, getFocus);
       images.push(image);
       decorationImages.push(image);
       const layer = placement.layer ?? definition.layer;

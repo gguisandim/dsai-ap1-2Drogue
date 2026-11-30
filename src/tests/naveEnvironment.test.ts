@@ -63,7 +63,7 @@ describe('Nave environment', () => {
     expect(level.enemies).toEqual(LEVEL_02_NAVE.enemies);
     expect(level.waves).toEqual(LEVEL_02_NAVE.waves);
     for (const { type } of level.decorations) expect(presentation?.decorations[type]).toBeDefined();
-    expect(service.registry.get('level_03_vigrid_streets')?.manifest.presentation).toBeUndefined();
+    expect(service.registry.get('level_03_vigrid_streets')?.manifest.presentation?.enemySprites).toBeUndefined();
   });
 
   it('rejects undefined gradient semantics and out-of-range budgets', () => {

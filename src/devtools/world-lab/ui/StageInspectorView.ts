@@ -165,6 +165,11 @@ export function renderStageInspector(
         + (effect.radius !== undefined ? ` (${effect.x}, ${effect.y}; raio ${effect.radius}px; opacidade ${effect.alpha}; profundidade ${effect.depth}; ${effect.falloff})` : '')
         + (effect.width !== undefined ? ` (${effect.x}, ${effect.y}; ${effect.width}×${effect.height} tiles)` : '')
       ).join(', ') || 'nenhum'}`,
+      ...(stage.visualPresentation.decorations?.some(item => item.occlusion) ? [
+        `Oclusão: ${stage.visualPresentation.decorations.filter(item => item.occlusion)
+          .map(item => `${item.id} · camada ${item.layer} · opacidade ${item.occlusion?.minimumAlpha} · ${item.occlusion?.fadeMs} ms`)
+          .join(', ')}`,
+      ] : []),
       ...(stage.visualPresentation.ambientBudget !== undefined
         ? [`Limite de VFX ativos: ${stage.visualPresentation.ambientBudget}`] : []),
       `Áudio: ${stage.visualPresentation.audio?.profileId ?? 'silêncio legado'}`,

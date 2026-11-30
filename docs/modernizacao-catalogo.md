@@ -28,7 +28,7 @@ contém 27 capturas, incluindo oito variantes. A ordenação real é por
 
 ## Checklist
 
-- [ ] 9.23 Ruas de Vigrid, oclusão e profundidade
+- [x] 9.23 Ruas de Vigrid, oclusão e profundidade. Implementação validada.
 - [ ] 9.24 Coliseu, composição setorial e ambiência espacial
 - [ ] 9.25 Torre do Relógio, mecanismos ambientais sincronizados
 - [ ] 9.26 Inferno, lava, atmosfera e qualidade
@@ -60,3 +60,28 @@ contém 27 capturas, incluindo oito variantes. A ordenação real é por
 Base após a 9.22, 197.455 linhas de produção, 24.508 de testes e 1.243 testes
 em 104 suítes. A contagem usa fontes TS/JS em `src` e `scripts`; testes em
 `src/tests`. Documentação e assets são contabilizados à parte.
+
+### 9.23 Ruas de Vigrid
+
+- [SPEC](../SPEC/2026-11-30-etapa-9-23-ruas-vigrid.md) · [Antes](evidence/etapa-9-23/antes.png) ·
+  [Depois](../src/assets/stage-summaries/level-03-vigrid-streets--default.png).
+- Produção +186/−9, saldo acumulado +177 (197.632). Testes +37/−3, saldo
+  acumulado +34 (24.542). Incluindo a documentação inicial da operação,
+  10 arquivos novos e 17 modificados. Assets incluem o SVG autoral e as
+  duas capturas comparativas, das quais uma atualiza o seletor.
+- A regra de oclusão é consumida pelo renderer, pelo fluxo jogável da
+  GameScene e pela prévia com ponteiro do World Lab. A composição reaproveita
+  adjacência, reservas, iluminação em gradiente e orçamento ambiental.
+- Três amostras WebGL em repouso por configuração, 45 intervalos de frame
+  por amostra, viewport idêntico. Medianas antes → depois: montagem 17,0 →
+  22,0 ms, FPS médio 56,0 → 56,2, frame mediano 18,0 → 17,9 ms, p95
+  18,2 → 18,3 ms, heap 43,52 → 45,30 MiB. O pior FPS instantâneo foi 53,8
+  em ambas. Objetos montados 1.000 → 1.048, efeitos ativos 0 → 19 de 24.
+  As medições não incluem combate, recursos da GPU ou movimento do jogador.
+- SHA-256 da captura anterior:
+  `7121bf8a7a224a696d31d7007d53e300ba09ab0651edd9f7ed10409a8a2bd2d7`.
+  Captura atual:
+  `7f1fd4c771b243effae87d3728cb40b502fb767ffbdf279d513da05b209c89e5`.
+- Validação: 53 testes dirigidos, 1.245 testes em 105 suítes, build, gates,
+  validador do Pages, auditoria de segredos e verificação de whitespace.
+  Homologação humana pendente.

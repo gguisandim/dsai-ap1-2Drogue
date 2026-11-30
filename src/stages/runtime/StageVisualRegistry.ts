@@ -503,6 +503,7 @@ export class StageVisualRegistry {
           layer: definition.layer,
           depth: definition.depth,
           defaultScale: definition.defaultScale ?? 1,
+          ...(definition.occlusion ? { occlusion: Object.freeze({ ...definition.occlusion }) } : {}),
           ...(definition.tint !== undefined ? { tint: definition.tint } : {}),
           ...(definition.frame !== undefined ? { frame: definition.frame } : {}),
           ...(texture.frameWidth !== undefined ? { frameWidth: texture.frameWidth } : {}),
@@ -745,6 +746,13 @@ export class StageVisualRegistry {
     if (!validAnchor(value.anchor)) diagnostics.push(this.diagnostic(
       'stage.visual.decoration.anchor-invalid', 'Decoration anchor values must be between 0 and 1.',
       [...path, 'anchor'], undefined, value.id,
+    ));
+    if (value.occlusion && (value.layer !== 'foreground' ||
+        !Number.isFinite(value.occlusion.minimumAlpha) || value.occlusion.minimumAlpha < 0 ||
+        value.occlusion.minimumAlpha >= 1 || !Number.isFinite(value.occlusion.fadeMs) ||
+        value.occlusion.fadeMs < 50 || value.occlusion.fadeMs > 2000)) diagnostics.push(this.diagnostic(
+      'stage.visual.decoration.occlusion-invalid', 'Foreground occlusion needs alpha in [0, 1) and a fade from 50 to 2000 ms.',
+      [...path, 'occlusion'], undefined, value.id,
     ));
   }
 

@@ -351,6 +351,7 @@ export interface WorldLabDecorationPresentation {
   readonly layer: string;
   readonly depth: number;
   readonly scale: number;
+  readonly occlusion?: { readonly minimumAlpha: number; readonly fadeMs: number };
 }
 
 export interface WorldLabAssetOrigin {

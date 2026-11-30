@@ -314,6 +314,7 @@ function projectStage(input: WorldLabStageProjectionInput): WorldLabStageView {
         layer: decoration.layer,
         depth: decoration.depth,
         scale: decoration.defaultScale,
+        ...(decoration.occlusion ? { occlusion: decoration.occlusion } : {}),
       }))
       .sort((left, right) => compare(left.id, right.id))
     : [];
