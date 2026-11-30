@@ -94,3 +94,5 @@ Cada arquivo descreve uma parte do sistema antes do código correspondente entra
 | 2026-11-27 | [A Passagem Esquecida — Etapa 9.20](./2026-11-27-etapa-9-20-passagem-esquecida.md) |
 | 2026-11-27 | [Vestíbulo da Catedral de Vigrid — Etapa 9.21](./2026-11-27-etapa-9-21-vestibulo.md) |
 | 2026-11-30 | [Nave da Catedral de Vigrid — Etapa 9.22](./2026-11-30-etapa-9-22-nave-iluminacao.md) |
+| 2026-11-30 | [Operação de modernização do catálogo](./2026-11-30-operacao-modernizacao-catalogo.md) |
+| 2026-11-30 | [Ruas de Vigrid — Etapa 9.23](./2026-11-30-etapa-9-23-ruas-vigrid.md) |
