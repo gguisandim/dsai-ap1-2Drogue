@@ -96,3 +96,4 @@ Cada arquivo descreve uma parte do sistema antes do código correspondente entra
 | 2026-11-30 | [Nave da Catedral de Vigrid — Etapa 9.22](./2026-11-30-etapa-9-22-nave-iluminacao.md) |
 | 2026-11-30 | [Operação de modernização do catálogo](./2026-11-30-operacao-modernizacao-catalogo.md) |
 | 2026-11-30 | [Ruas de Vigrid — Etapa 9.23](./2026-11-30-etapa-9-23-ruas-vigrid.md) |
+| 2026-11-30 | [Ruínas do Coliseu — Etapa 9.24](./2026-11-30-etapa-9-24-coliseu.md) |
