@@ -1,5 +1,42 @@
 # Diário de desenvolvimento
 
+## 2026-11-30 — Etapa 9.24, Ruínas do Coliseu
+
+- O Coliseu recebeu um atlas próprio de arenito queimado, degraus de
+  travertino e ferro envelhecido. As decorações autorais existentes mantêm
+  posição e escala; a composição setorial acrescenta seis troféus e escombros
+  nos anéis superior e inferior, com espaçamento mínimo de três tiles e
+  reserva das posições de atores, patrulhas, ondas e itens.
+- O perfil espacial aditivo sintetiza três fontes no registro de áudio
+  existente. Distância e deslocamento horizontal controlam ganho e panorama
+  estéreo com transição suave; pausa, retomada, desativação e saída liberam
+  osciladores e panners. O World Lab projeta posição, raio e ganho das fontes
+  e desenha as regiões no inspetor. Partículas e luzes reutilizam o orçamento
+  ambiental de 20 efeitos.
+- Os adversários, o mapa lógico, as colisões, as ondas, os itens, a
+  progressão e a trilha original permanecem idênticos à referência legada.
+- A [captura anterior](evidence/etapa-9-24/antes.png) e a
+  [captura atual](evidence/etapa-9-24/depois.png) usam a mesma câmera WebGL,
+  460 × 250, sem atores ou HUD. Somente o resumo do Coliseu foi regenerado.
+  A aprovação visual humana está pendente.
+- Três amostras por configuração, com 45 intervalos de frame por amostra,
+  no mesmo Chromium headless, enquadramento e build de desenvolvimento.
+  O legado foi medido resolvendo a apresentação legada no mesmo mapa.
+  As métricas usam medianas por configuração, exceto o pior FPS instantâneo
+  observado e a contagem de efeitos após a amostragem.
+
+| Configuração | Montagem | FPS médio | Pior FPS | Frame mediano / p95 | Heap JS | Objetos | Efeitos ativos / criados |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Legada | 32,8 ms | 60,0 | 59,5 | 16,7 / 16,8 ms | 44,36 MiB | 1.028 | 0 / 0 |
+| Coliseu modernizado | 43,3 ms | 60,0 | 58,8 | 16,7 / 16,8 ms | 45,67 MiB | 1.079 | 20 / 26 |
+
+As medições incluem todos os objetos de cenário montados e a prévia
+ambiental em repouso. O heap é o da página Chromium. A prévia não mede
+combate, memória de GPU nem chamadas de desenho.
+
+Passaram 5 testes dirigidos, 1.250 testes em 106 suítes, build, gates,
+auditoria de segredos e verificação de whitespace.
+
 ## 2026-11-30 — Etapa 9.23, Ruas de Vigrid
 
 - A praça recebeu passagens de pedra, estuque, telhas, toldos e quatro

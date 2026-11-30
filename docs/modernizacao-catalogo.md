@@ -29,7 +29,7 @@ contém 27 capturas, incluindo oito variantes. A ordenação real é por
 ## Checklist
 
 - [x] 9.23 Ruas de Vigrid, oclusão e profundidade. Implementação validada.
-- [ ] 9.24 Coliseu, composição setorial e ambiência espacial
+- [x] 9.24 Coliseu, composição setorial e ambiência espacial. Implementação validada.
 - [ ] 9.25 Torre do Relógio, mecanismos ambientais sincronizados
 - [ ] 9.26 Inferno, lava, atmosfera e qualidade
 - [ ] 9.27 Cripta das Bruxas, narrativa ambiental
@@ -60,6 +60,32 @@ contém 27 capturas, incluindo oito variantes. A ordenação real é por
 Base após a 9.22, 197.455 linhas de produção, 24.508 de testes e 1.243 testes
 em 104 suítes. A contagem usa fontes TS/JS em `src` e `scripts`; testes em
 `src/tests`. Documentação e assets são contabilizados à parte.
+
+### 9.24 Ruínas do Coliseu
+
+- [SPEC](../SPEC/2026-11-30-etapa-9-24-coliseu.md) · [Antes](evidence/etapa-9-24/antes.png) ·
+  [Depois](evidence/etapa-9-24/depois.png).
+- Produção +270/−10, saldo acumulado +260 (197.892). Testes +269, saldo
+  acumulado +269 (24.811). Quatro arquivos novos de produção, um de teste,
+  um SVG e duas capturas comparativas; 12 arquivos existentes modificados.
+- A composição reaproveita a validação de adjacência, reservas e orçamento
+  ambiental, agora com espaçamento mínimo optativo por região. O áudio
+  espacial consome o registro de fontes do `StageVisualRegistry`, o ciclo
+  do `SoundManager` e a atualização por quadro da `GameScene`. O inspetor
+  e o projetor do World Lab expõem as regiões sonoras.
+- Três amostras WebGL em repouso por configuração, 45 intervalos de frame
+  por amostra, viewport idêntico. Medianas antes → depois: montagem 32,8 →
+  43,3 ms, FPS médio 60,0 → 60,0, frame mediano 16,7 → 16,7 ms, p95
+  16,8 → 16,8 ms, heap 44,36 → 45,67 MiB. Pior FPS instantâneo 59,5 → 58,8.
+  Objetos montados 1.028 → 1.079, efeitos ativos 0 → 20 de 26.
+  As medições não incluem combate, recursos da GPU ou movimento do jogador.
+- SHA-256 da captura anterior:
+  `2db433a16d6a592b8f60ea71350b7b6aa3d42a6928fa6f8fd28179e3b870a730`.
+  Captura atual:
+  `a0c11ba975d8dd93957d3e3907e14afa85163d0983e85f20ed8e42092b170eb4`.
+- Validação: 5 testes dirigidos, 1.250 testes em 106 suítes, build, gates,
+  auditoria de segredos e verificação de whitespace.
+  Homologação humana pendente.
 
 ### 9.23 Ruas de Vigrid
 
