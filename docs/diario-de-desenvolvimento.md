@@ -1,5 +1,22 @@
 # Diário de desenvolvimento
 
+## 2026-11-30 — Etapa 9.21.1, adversários do Vestíbulo
+
+- A avaliação humana aprovou o cenário da 9.21 e reprovou a substituição
+  visual dos adversários. A remoção das substituições do Vestíbulo volta a
+  usar a configuração legada de todos os arquétipos. O Affinity vermelho
+  volta a usar `enemy_melee_anim`, o tint `0xf2cf68`, a escala 1 e os
+  quadros de movimento, ataque e dano registrados pelo Boot original.
+- O cenário aprovado, o resumo do seletor e os dados de gameplay
+  permanecem idênticos. O AGENTS.md passa a exigir autorização humana
+  explícita para alterar a apresentação ou o comportamento de adversários.
+- As duas evidências WebGL usam o cenário aprovado e exibem quadros de
+  movimento, ataque e dano de Affinity na escala e com o tint do jogo.
+  [Apresentação reprovada](evidence/etapa-9-21-1/affinity-reprovado.png) ·
+  [Apresentação restaurada](evidence/etapa-9-21-1/affinity-restaurado.png)
+- A validação aprovou 20 testes dirigidos, 1.238 testes na suíte completa,
+  build, gates, validação do Pages, auditoria de segredos e whitespace.
+
 ## 2026-11-27 — Etapa 9.21, Vestíbulo de Vigrid
 
 - O Vestíbulo recebeu um atlas de mármore, alvenaria, colunas, vitrais e

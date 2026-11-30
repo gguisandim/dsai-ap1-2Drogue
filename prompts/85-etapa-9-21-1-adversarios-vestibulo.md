@@ -8,13 +8,18 @@
 - Esforço: `desconhecido`
 - SPEC: `SPEC/2026-11-27-etapa-9-21-vestibulo.md`
 - Commit: `pendente`
-- Execução: `pendente`
+- Execução: `20 testes dirigidos e 1.238 testes em 103 suítes aprovados; build, gates, validate:pages, auditoria de segredos e git diff --check aprovados; duas evidências inspecionadas em Phaser WebGL; assets e PNG do seletor idênticos aos de 2ff04a7`
 
 ## Arquivos modificados
 
 - `AGENTS.md`
 - `SPEC/2026-11-27-etapa-9-21-vestibulo.md`
 - `prompts/85-etapa-9-21-1-adversarios-vestibulo.md`
+- `docs/diario-de-desenvolvimento.md`
+- `docs/evidence/etapa-9-21-1/affinity-reprovado.png`
+- `docs/evidence/etapa-9-21-1/affinity-restaurado.png`
+- `src/stages/compatibility/VestibulePresentation.ts`
+- `src/tests/vestibuleEnvironment.test.ts`
 
 ## Prompt efetivamente recebido
 

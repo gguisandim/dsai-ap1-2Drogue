@@ -1,4 +1,5 @@
 import { GameSessionService } from '../application/stages';
+import { LEGACY_RESOLVED_STAGE_PRESENTATION } from '../stages';
 import { LEVEL_01_VESTIBULE } from '../data/LevelData';
 import { composeEnvironmentalDecorations } from '../data/composeEnvironmentalDecorations';
 import { composeVestibuleDecorations, VESTIBULE_LANTERN } from '../data/VestibuleEnvironment';
@@ -35,7 +36,7 @@ describe('Vestibule environmental presentation', () => {
     }
   });
 
-  it('resolves the decorative atlas, anchored lighting and Puny animations in the selector loader', () => {
+  it('resolves the decorative atlas, anchored lighting and original enemies in the selector loader', () => {
     const service = new GameSessionService();
     const result = service.startIndividualStage(LEVEL_01_VESTIBULE.id);
     expect(result.ok).toBe(true);
@@ -52,10 +53,7 @@ describe('Vestibule environmental presentation', () => {
     const lamps = level.decorations.filter(({ type }) => type === VESTIBULE_LANTERN);
     const lights = presentation?.effects.filter(({ kind }) => kind === 'local-light');
     expect(lights?.map(({ x, y }) => ({ x, y }))).toEqual(lamps.map(({ x, y }) => ({ x, y })));
-    expect(presentation?.enemySprites.affinity.animations).toEqual({
-      walk: 'puny_warrior_walk', attack: 'puny_warrior_attack',
-      hurt: 'puny_warrior_hurt', death: 'passage_warrior_death',
-    });
+    expect(presentation?.enemySprites).toEqual(LEGACY_RESOLVED_STAGE_PRESENTATION.enemySprites);
     expect(service.registry.get('level_02_nave')?.manifest.presentation).toBeUndefined();
   });
 });

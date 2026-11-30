@@ -6,7 +6,6 @@ import type {
   StageEffectDefinition,
   StagePresentationDefinition,
 } from '../contracts';
-import { legacyPunyEnemy, legacyPunyTexture } from './LegacyPunyAppearance';
 
 const atlas = 'texture.vestibule.cathedral';
 const tileset = 'tileset.vestibule.cathedral';
@@ -33,14 +32,9 @@ const decorations = [
   prop(VESTIBULE_SEAL, 11, 'terrain', 2.3),
 ];
 
-const sentinel = legacyPunyEnemy('vestibule', 'sentinel', 'warrior', 0xe4d0ad);
-const watcher = legacyPunyEnemy('vestibule', 'watcher', 'archer', 0xc8b5e0);
-
 export const VESTIBULE_VISUAL_RESOURCES: ChapterVisualResources = {
   textures: [
     { id: atlas, textureKey: 'vestibule_cathedral', frameWidth: 32, frameHeight: 32, frameCount: 12, sourceWidth: 128, sourceHeight: 96, pixelArt: true },
-    legacyPunyTexture('vestibule', 'warrior'),
-    legacyPunyTexture('vestibule', 'archer'),
   ],
   tilesets: [{
     id: tileset,
@@ -61,7 +55,6 @@ export const VESTIBULE_VISUAL_RESOURCES: ChapterVisualResources = {
   }],
   themes: [{ id: theme, revision: 1, tilesetId: tileset, decorationIds: decorations.map(decoration => decoration.id) }],
   decorations,
-  sprites: [sentinel, watcher],
   environments: [{ id: environment, ambientColor: 0x322741, lightIntensity: 0.78 }],
 };
 
@@ -82,7 +75,6 @@ const lanternLights = LEVEL_01_VESTIBULE.decorations
 export const VESTIBULE_PRESENTATION: StagePresentationDefinition = {
   themeId: theme,
   environmentId: environment,
-  enemySprites: { affinity: sentinel.id, applaud: watcher.id, ranged: watcher.id, miniboss: sentinel.id },
   effects: [
     ...lanternLights,
     { id: 'effect.vestibule.incense', kind: 'spirits', x: 17, y: 13, width: 8, height: 7, count: 8, color: 0xb995d8, alpha: 0.24, depth: 3.6, durationMs: 4400 },
