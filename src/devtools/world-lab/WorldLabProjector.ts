@@ -393,6 +393,10 @@ function projectStage(input: WorldLabStageProjectionInput): WorldLabStageView {
         ...(presentation.audio.ambient ? { ambientSoundId: presentation.audio.ambient.id } : {}),
         eventSoundIds: Object.freeze(Object.fromEntries(Object.entries(presentation.audio.eventSounds)
           .map(([event, sound]) => [event, sound.id]))),
+        ...(presentation.audio.emitters ? { emitters: Object.freeze(presentation.audio.emitters.map(source => Object.freeze({
+          id: source.id, x: source.x, y: source.y, radius: source.radius,
+          volume: source.sound.volume * (presentation.audio?.masterVolume ?? 1),
+        }))) } : {}),
       }) } : {}),
       ...(presentation.environment ? { environment: Object.freeze({
         id: presentation.environment.id,

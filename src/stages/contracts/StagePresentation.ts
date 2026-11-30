@@ -171,12 +171,22 @@ export interface StageSoundDefinition {
   readonly volume: number;
 }
 
+export interface StageAudioEmitterDefinition {
+  readonly id: string;
+  readonly soundId: string;
+  readonly x: number;
+  readonly y: number;
+  readonly radius: number;
+}
+
 export interface StageAudioProfileDefinition {
   readonly id: string;
   readonly musicSoundId?: string;
   readonly ambientSoundId?: string;
   readonly eventSoundIds?: Readonly<Partial<Record<StageAudioEvent, string>>>;
   readonly masterVolume: number;
+  /** Positions and attenuation radius are expressed in tiles. */
+  readonly emitters?: readonly StageAudioEmitterDefinition[];
 }
 
 export interface StageFogDefinition {
@@ -295,6 +305,7 @@ export interface ResolvedStageAudioProfile {
   readonly ambient?: ResolvedStageSound;
   readonly eventSounds: Readonly<Partial<Record<StageAudioEvent, ResolvedStageSound>>>;
   readonly masterVolume: number;
+  readonly emitters?: readonly (Omit<StageAudioEmitterDefinition, 'soundId'> & { readonly sound: ResolvedStageSound })[];
 }
 
 export interface ResolvedStageEnvironment {

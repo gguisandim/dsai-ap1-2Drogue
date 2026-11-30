@@ -8,6 +8,7 @@ export interface EnvironmentalRegion {
   readonly bounds: readonly [left: number, top: number, right: number, bottom: number];
   readonly tiles: readonly number[];
   readonly adjacentTo?: readonly number[];
+  readonly minimumSpacing?: number;
   readonly props: readonly Prop[];
 }
 
@@ -39,9 +40,12 @@ export function composeEnvironmentalDecorations(
   const regionIds = new Set<string>();
   const result: DecorationPlacement[] = [];
 
-  for (const { id, bounds: [left, top, right, bottom], tiles, adjacentTo, props } of regions) {
+  for (const { id, bounds: [left, top, right, bottom], tiles, adjacentTo, minimumSpacing = 1, props } of regions) {
     if (regionIds.has(id)) throw new Error(`Duplicate environmental region: ${id}`);
     regionIds.add(id);
+    if (!Number.isInteger(minimumSpacing) || minimumSpacing < 1) {
+      throw new Error(`Invalid environmental region spacing: ${id}`);
+    }
     if (![left, top, right, bottom].every(Number.isInteger) ||
         left < 0 || top < 0 || right < left || bottom < top ||
         bottom >= map.length || map.slice(top, bottom + 1).some(row => right >= row.length)) {
@@ -62,8 +66,16 @@ export function composeEnvironmentalDecorations(
       throw new Error(`Insufficient eligible decoration tiles: ${id}`);
     }
     candidates.sort((a, b) => a.rank - b.rank || a.point.y - b.point.y || a.point.x - b.point.x);
+    const selected: Point[] = [];
+    for (const { point } of candidates) {
+      if (selected.length === props.length) break;
+      if (selected.every(other => Math.max(Math.abs(point.x - other.x), Math.abs(point.y - other.y)) >= minimumSpacing)) {
+        selected.push(point);
+      }
+    }
+    if (selected.length !== props.length) throw new Error(`Insufficient spaced decoration tiles: ${id}`);
     props.forEach((prop, index) => {
-      const { point } = candidates[index];
+      const point = selected[index];
       occupied.add(key(point));
       result.push({ ...prop, ...point });
     });

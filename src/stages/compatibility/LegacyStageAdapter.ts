@@ -1,5 +1,5 @@
 import { CORRIDOR_LEVEL } from '../../data/CorridorLevelData';
-import { ALL_LEVELS, LEVEL_01_VESTIBULE, LEVEL_02_NAVE, LEVEL_03_VIGRID_STREETS, LevelDefinition } from '../../data/LevelData';
+import { ALL_LEVELS, LEVEL_01_VESTIBULE, LEVEL_02_NAVE, LEVEL_03_VIGRID_STREETS, LEVEL_04_COLOSSEUM, LevelDefinition } from '../../data/LevelData';
 import { VERSE_SECTIONS } from '../../data/VerseLevelData';
 import type { ChapterId, ChapterManifest, StageId, StageModule, StagePresentationDefinition } from '../contracts';
 import { StageRegistry } from '../runtime/StageRegistry';
@@ -7,6 +7,7 @@ import { PASSAGE_PRESENTATION, PASSAGE_VISUAL_RESOURCES } from './PassagePresent
 import { VESTIBULE_PRESENTATION, VESTIBULE_VISUAL_RESOURCES } from './VestibulePresentation';
 import { NAVE_PRESENTATION, NAVE_VISUAL_RESOURCES } from './NavePresentation';
 import { VIGRID_PRESENTATION, VIGRID_VISUAL_RESOURCES } from './VigridPresentation';
+import { COLOSSEUM_PRESENTATION, COLOSSEUM_VISUAL_RESOURCES } from './ColosseumPresentation';
 
 interface LegacyChapterRegistration {
   readonly chapter: ChapterManifest;
@@ -24,13 +25,15 @@ interface LegacyChapterDefinition {
 export const MIGRATED_LEGACY_STAGE_IDS = Object.freeze(['level_08_paradiso']);
 const migratedLegacyStageIds = new Set<string>(MIGRATED_LEGACY_STAGE_IDS);
 const UNMIGRATED_LEGACY_LEVELS = ALL_LEVELS.filter(level => !migratedLegacyStageIds.has(level.id));
-const LEGACY_LEVEL_VISUAL_PACKS = [VESTIBULE_VISUAL_RESOURCES, NAVE_VISUAL_RESOURCES, VIGRID_VISUAL_RESOURCES];
+const LEGACY_LEVEL_VISUAL_PACKS = [VESTIBULE_VISUAL_RESOURCES, NAVE_VISUAL_RESOURCES, VIGRID_VISUAL_RESOURCES, COLOSSEUM_VISUAL_RESOURCES];
 const LEGACY_LEVEL_VISUAL_RESOURCES = {
   textures: LEGACY_LEVEL_VISUAL_PACKS.flatMap(pack => pack.textures),
   tilesets: LEGACY_LEVEL_VISUAL_PACKS.flatMap(pack => pack.tilesets),
   themes: LEGACY_LEVEL_VISUAL_PACKS.flatMap(pack => pack.themes),
   decorations: LEGACY_LEVEL_VISUAL_PACKS.flatMap(pack => pack.decorations ?? []),
   environments: LEGACY_LEVEL_VISUAL_PACKS.flatMap(pack => pack.environments ?? []),
+  sounds: LEGACY_LEVEL_VISUAL_PACKS.flatMap(pack => pack.sounds ?? []),
+  audioProfiles: LEGACY_LEVEL_VISUAL_PACKS.flatMap(pack => pack.audioProfiles ?? []),
 };
 
 const LEGACY_CHAPTER_DEFINITIONS: readonly LegacyChapterDefinition[] = [
@@ -44,6 +47,7 @@ const LEGACY_PRESENTATIONS = new Map<string, StagePresentationDefinition>([
   [LEVEL_01_VESTIBULE.id, VESTIBULE_PRESENTATION],
   [LEVEL_02_NAVE.id, NAVE_PRESENTATION],
   [LEVEL_03_VIGRID_STREETS.id, VIGRID_PRESENTATION],
+  [LEVEL_04_COLOSSEUM.id, COLOSSEUM_PRESENTATION],
 ]);
 
 export function createLegacyStageModule(

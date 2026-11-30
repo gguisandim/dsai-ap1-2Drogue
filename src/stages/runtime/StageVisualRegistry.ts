@@ -826,7 +826,21 @@ export class StageVisualRegistry {
       ...Object.entries(value.eventSoundIds ?? {}).map(
         ([event, id]): [string, string | undefined] => [`eventSoundIds.${event}`, id],
       ),
+      ...(value.emitters ?? []).map(({ soundId }, index): [string, string] => [`emitters.${index}.soundId`, soundId]),
     ];
+    const emitterIds = new Set<string>();
+    (value.emitters ?? []).forEach((emitter, index) => {
+      if (index >= 6 || !STABLE_ID.test(emitter.id) || emitterIds.has(emitter.id) ||
+          !Number.isFinite(emitter.x) || emitter.x < 0 || !Number.isFinite(emitter.y) || emitter.y < 0 ||
+          !Number.isFinite(emitter.radius) || emitter.radius <= 0 || emitter.radius > 40) {
+        diagnostics.push(this.diagnostic(
+          'stage.visual.audio-profile.emitter-invalid',
+          'Audio emitters require unique IDs, nonnegative positions and a radius of up to 40 tiles. Limit: six.',
+          [...path, 'emitters', index], undefined, emitter.id,
+        ));
+      }
+      emitterIds.add(emitter.id);
+    });
     references.forEach(([field, soundId]) => {
       if (soundId && !this.sounds.has(soundId)) diagnostics.push(this.diagnostic(
         'stage.visual.audio-profile.sound-missing', `Audio sound is not registered: ${soundId}.`,
@@ -931,6 +945,10 @@ export class StageVisualRegistry {
       ...(this.resolveSound(profile.ambientSoundId) ? { ambient: this.resolveSound(profile.ambientSoundId) } : {}),
       eventSounds: Object.freeze(eventSounds),
       masterVolume: profile.masterVolume,
+      ...(profile.emitters ? { emitters: Object.freeze(profile.emitters.flatMap(({ soundId, ...position }) => {
+        const sound = this.resolveSound(soundId);
+        return sound ? [Object.freeze({ ...position, sound })] : [];
+      })) } : {}),
     });
   }
 

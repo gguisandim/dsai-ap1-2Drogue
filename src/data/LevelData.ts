@@ -3,6 +3,7 @@ import { createVeiledGardensLevelDefinition } from '../stages/chapters/flores-ve
 import { composeVestibuleDecorations } from './VestibuleEnvironment';
 import { composeNaveDecorations } from './NaveEnvironment';
 import { composeVigridDecorations } from './VigridEnvironment';
+import { composeColosseumDecorations } from './ColosseumEnvironment';
 // Hand-crafted level definitions for the Bayonetta-inspired roguelike.
 // Each level has a tile map (40 wide × 25 tall), enemy placements, item placements,
 // decorations, and metadata.
@@ -424,7 +425,7 @@ export const LEVEL_03_VIGRID_STREETS: LevelDefinition = {
 // ═══════════════════════════════════════════════════════════════════
 // LEVEL 4 — THE COLOSSEUM RUINS
 // ═══════════════════════════════════════════════════════════════════
-export const LEVEL_04_COLOSSEUM: LevelDefinition = {
+const legacyColosseum: LevelDefinition = {
   id: 'level_04_colosseum',
   name: 'The Colosseum Ruins',
   description: 'An ancient Roman arena consumed by time and demonic energy. The sand still thirsts for blood.',
@@ -531,6 +532,11 @@ export const LEVEL_04_COLOSSEUM: LevelDefinition = {
   ],
   parTime: 240,
   difficulty: 4,
+};
+
+export const LEVEL_04_COLOSSEUM: LevelDefinition = {
+  ...legacyColosseum,
+  decorations: composeColosseumDecorations(legacyColosseum),
 };
 
 // ═══════════════════════════════════════════════════════════════════

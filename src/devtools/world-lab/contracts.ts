@@ -267,6 +267,13 @@ export interface WorldLabStageVisualPresentation {
     readonly musicSoundId?: string;
     readonly ambientSoundId?: string;
     readonly eventSoundIds: Readonly<Record<string, string>>;
+    readonly emitters?: readonly {
+      readonly id: string;
+      readonly x: number;
+      readonly y: number;
+      readonly radius: number;
+      readonly volume: number;
+    }[];
   };
   readonly environment?: {
     readonly id: string;

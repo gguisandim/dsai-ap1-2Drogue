@@ -50,6 +50,10 @@ export class BootScene extends Phaser.Scene {
       frameWidth: 32,
       frameHeight: 32,
     });
+    this.load.spritesheet('colosseum_sandstone', new URL('../assets/colosseum/sandstone.svg', import.meta.url).href, {
+      frameWidth: 32,
+      frameHeight: 32,
+    });
     if (!this.isStageSummaryCaptureRequested()) preloadStageSummaryAssets(this);
   }
 

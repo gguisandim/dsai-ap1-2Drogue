@@ -510,7 +510,13 @@ export class GameScene extends Phaser.Scene {
       mana: this.player.magic,
       maximumMana: this.player.maxMagic,
     });
+    const pauseSpatialAudio = () => SoundManager.updateStageListener(this.player.x / 32 - 0.5, this.player.y / 32 - 0.5, true);
+    const resumeSpatialAudio = () => SoundManager.updateStageListener(this.player.x / 32 - 0.5, this.player.y / 32 - 0.5, false);
+    this.events.on(Phaser.Scenes.Events.PAUSE, pauseSpatialAudio);
+    this.events.on(Phaser.Scenes.Events.RESUME, resumeSpatialAudio);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      this.events.off(Phaser.Scenes.Events.PAUSE, pauseSpatialAudio);
+      this.events.off(Phaser.Scenes.Events.RESUME, resumeSpatialAudio);
       this.simulationBridge.dispose();
       this.combatBridge.dispose();
       SoundManager.stopStageAudio();
@@ -1775,6 +1781,9 @@ export class GameScene extends Phaser.Scene {
   }
 
   public override update(time: number, delta: number): void {
+    if (this.activeStagePresentation?.audio?.emitters && this.player?.active) {
+      SoundManager.updateStageListener(this.player.x / 32 - 0.5, this.player.y / 32 - 0.5, this.physics.world.isPaused);
+    }
     // Early returns for menus, death and transitions must also hide the charge UI.
     this.arrowChargeBar.setVisible(false);
     this.comboManager.update();
