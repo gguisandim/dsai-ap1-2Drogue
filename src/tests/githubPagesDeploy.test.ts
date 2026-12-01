@@ -19,6 +19,14 @@ describe('GitHub Pages deployment contract', () => {
     expect(workflow).not.toMatch(/github\.actor|if:\s*.*actor/);
   });
 
+  it('identifies the exact source revision compiled by the Pages workflow', () => {
+    expect(workflow).toMatch(/- name: Validar e compilar\s+run: npm run build\s+env:\s+VITE_BUILD_SHA: \$\{\{\s*github\.sha\s*\}\}/);
+    expect(viteConfig).toContain('__UMBRA_BUILD_SHA__: JSON.stringify(buildSha)');
+    expect(viteConfig).toContain("execFileSync('git', ['rev-parse', '--short=7', 'HEAD']");
+    expect(fs.readFileSync('src/scenes/MenuScene.ts', 'utf8'))
+      .toContain('`BUILD ${__UMBRA_BUILD_SHA__}`');
+  });
+
   it('serializes deployments and deploys only after an approved build artifact', () => {
     expect(workflow).toMatch(/concurrency:[\s\S]*group: pages[\s\S]*cancel-in-progress: true/);
     expect(workflow).toMatch(/compilar:[\s\S]*npm ci[\s\S]*npm run check:gates[\s\S]*npm test -- --runInBand[\s\S]*npm run build[\s\S]*npm run validate:pages[\s\S]*upload-pages-artifact@v4/);

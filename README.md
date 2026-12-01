@@ -160,6 +160,8 @@ A URL de publicação do fork é:
 
 A publicação é feita pelo workflow [Publicar jogo no GitHub Pages](./.github/workflows/publicar-pages.yml) a cada push na `main`, independentemente do autor do commit. O workflow instala o lockfile com `npm ci`, executa gates, testes, build e validação dos assets, envia somente `dist` e publica o artefato aprovado. Se qualquer validação falhar, a última versão publicada permanece ativa; o grupo `pages` impede deploys simultâneos e cancela execuções obsoletas.
 
+O menu mostra discretamente o SHA curto do build no canto inferior esquerdo. O HTML do GitHub Pages pode permanecer em cache por até dez minutos; após uma publicação, confira esse identificador antes de concluir que o navegador ainda está na versão anterior.
+
 Para uma execução manual, abra **Actions → Publicar jogo no GitHub Pages → Run workflow** e selecione a branch `main`. O repositório deve manter **Settings → Pages → Build and deployment → Source** configurado como **GitHub Actions**. Ao renomear o repositório, atualize também `GITHUB_PAGES_BASE` em `vite.config.ts`, a URL acima e a SPEC de entrega.
 
 ### Localmente

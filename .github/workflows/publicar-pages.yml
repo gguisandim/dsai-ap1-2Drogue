@@ -41,6 +41,8 @@ jobs:
 
       - name: Validar e compilar
         run: npm run build
+        env:
+          VITE_BUILD_SHA: ${{ github.sha }}
 
       - name: Validar artefato e caminhos do Pages
         run: npm run validate:pages

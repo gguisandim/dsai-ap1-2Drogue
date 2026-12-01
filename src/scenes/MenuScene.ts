@@ -130,6 +130,11 @@ export class MenuScene extends Phaser.Scene {
       color: '#9b9c84',
       letterSpacing: 1,
     }).setOrigin(0.5);
+    this.add.text(18, 704, `BUILD ${__UMBRA_BUILD_SHA__}`, {
+      fontFamily: 'monospace',
+      fontSize: '10px',
+      color: '#9b9c84',
+    }).setOrigin(0, 1).setAlpha(0.65);
 
     this.cameras.main.fadeIn(320, 3, 7, 6);
     this.input.keyboard?.on('keydown', this.handleKey, this);
