@@ -104,3 +104,4 @@ Cada arquivo descreve uma parte do sistema antes do código correspondente entra
 | 2026-11-30 | [Torre de Ithavoll — Etapa 9.29](./2026-11-30-etapa-9-29-ithavoll.md) |
 | 2026-11-30 | [Átrio dos Ecos — Etapa 9.30](./2026-11-30-etapa-9-30-atrio-ecos.md) |
 | 2026-11-30 | [Galeria Sombria — Etapa 9.31](./2026-11-30-etapa-9-31-galeria-sombria.md) |
+| 2026-11-30 | [Santuário Proibido — Etapa 9.32](./2026-11-30-etapa-9-32-santuario-proibido.md) |
