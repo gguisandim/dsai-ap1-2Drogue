@@ -1,4 +1,6 @@
 import Phaser from 'phaser';
+import { createForestMenuBackdrop } from '../presentation/ForestMenuBackdrop';
+import { MENU_PANEL } from '../presentation/PanelButton';
 import {
   BRANCHING_CAMPAIGN_REQUIRED_INSTANCE_COUNT,
   COMPOSED_CAMPAIGN_REQUIRED_STAGE_COUNT,
@@ -84,8 +86,9 @@ export class GameModesScene extends Phaser.Scene {
     savedCampaign?.assignments.forEach(assignment => {
       this.customSelections.set(assignment.slotId, assignment.stageId);
     });
-    this.cameras.main.setBackgroundColor('#100b18');
-    this.add.rectangle(640, 360, 1280, 720, 0x1b1226, 1);
+    createForestMenuBackdrop(this);
+    this.add.rectangle(640, 360, 1208, 666, MENU_PANEL.fill, 0.72)
+      .setStrokeStyle(2, MENU_PANEL.border);
     this.add.text(640, 54, 'MODOS DE JOGO', {
       fontFamily: 'Courier New, monospace', fontSize: '40px', color: '#f6d77a', fontStyle: 'bold',
       stroke: '#3e214f', strokeThickness: 6,

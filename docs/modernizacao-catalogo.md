@@ -39,6 +39,7 @@ contém 27 capturas, incluindo oito variantes. A ordenação real é por
 - [x] 9.31 Galeria Sombria. Implementação validada.
 - [x] 9.32 Santuário Proibido. Implementação validada.
 - [x] 9.33 Consolidação. Implementação validada.
+- [x] 9.34 Interface responsiva e catálogo. Implementação, testes e publicação registrados abaixo.
 
 ## Componentes e limites
 
@@ -60,6 +61,38 @@ contém 27 capturas, incluindo oito variantes. A ordenação real é por
 Base após a 9.22, 197.455 linhas de produção, 24.508 de testes e 1.243 testes
 em 104 suítes. A contagem usa fontes TS/JS em `src` e `scripts`; testes em
 `src/tests`. Documentação e assets são contabilizados à parte.
+
+### 9.34 Interface, responsividade e catálogo
+
+- [SPEC](../SPEC/2026-11-30-etapa-9-34-interface-catalogo.md) ·
+  capturas comparativas em
+  [before](screenshots/evidence/etapa-9-34/before/forja.png) e
+  [after](screenshots/evidence/etapa-9-34/after/forja-1280x720.png).
+- A retomada preservou as alterações válidas que já estavam no worktree da
+  `main` e corrigiu o ponto de interrupção: o encounter opcional agora é
+  tratado como ausente sem bloquear a montagem do catálogo. O layout
+  compartilhado mede pilhas e fileiras; tutorial, diálogo, HUD, loja,
+  catálogo e Forja passaram a acomodar conteúdo em seus painéis.
+- O catálogo separa criaturas, personagens jogáveis, NPCs das fases
+  carregáveis e armas. As criaturas usam identidades de gameplay e entradas
+  nomeadas para encontros próprios; variações visuais de Afinidade/Aplauso
+  não geram duplicatas sem nome. O inventário inclui Sevido e chefes
+  carregáveis, sem referências não encontradas como Jubileus.
+- A introdução usa o botão COMEÇAR, confirmado por teclado, ponteiro e toque.
+  Abas e submenus usam o fundo florestal comum. Não houve alteração nos
+  adversários originais nem nas mecânicas de combate.
+- Chromium verificou a Forja em 1920×1080, 1366×768, 1280×720, 1024×768,
+  390×844 e 844×390; também verificou conteúdo contido, todas as abas,
+  paginação de NPCs, criação de personagem, modos de jogo, início do jogo,
+  diálogo de fase e abertura da loja. As capturas antes / depois estão
+  preservadas em
+  [screenshots/evidence/etapa-9-34](screenshots/evidence/etapa-9-34).
+- Fechamento validado: gates, build (inclui typecheck), 116 suítes / 1.279
+  testes, validador do Pages (95 arquivos, 94 assets, 92 URLs), auditoria dos
+  registros e `git diff --check`. Não há script de lint configurado. Jest
+  terminou com código 0, mas avisou que forçou a saída de um worker.
+- Publicação no GitHub Pages: pendente do commit e push desta implementação;
+  verificar a execução do workflow e a URL publicada após o push.
 
 ### 9.33 Consolidação
 

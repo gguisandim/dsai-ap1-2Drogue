@@ -1,4 +1,6 @@
 import Phaser from 'phaser';
+import { createForestMenuBackdrop } from '../presentation/ForestMenuBackdrop';
+import { MENU_PANEL } from '../presentation/PanelButton';
 import {
   CharacterAppearance,
   EYE_COLORS,
@@ -25,8 +27,9 @@ export class CharacterCreatorScene extends Phaser.Scene {
 
   public create(): void {
     this.appearance = { ...loadAppearance() };
-    this.cameras.main.setBackgroundColor('#15101e');
-    this.add.rectangle(640, 360, 1160, 640, 0x20152b, 1).setStrokeStyle(4, 0x6f4b7d);
+    createForestMenuBackdrop(this);
+    this.add.rectangle(640, 360, 1160, 640, MENU_PANEL.fill, 0.84)
+      .setStrokeStyle(2, MENU_PANEL.border);
     this.add.text(640, 65, 'CONSTRUA SEU PERSONAGEM', {
       fontFamily: 'Courier New, monospace', fontSize: '36px', color: '#f6d77a', fontStyle: 'bold',
     }).setOrigin(0.5);

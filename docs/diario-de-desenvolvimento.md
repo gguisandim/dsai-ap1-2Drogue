@@ -1,5 +1,29 @@
 # Diário de desenvolvimento
 
+## 2026-11-30 — Retomada da Etapa 9.34, interface responsiva e catálogo
+
+- Retomada na `main` preservando alterações locais válidas. A interrupção
+  ocorreu durante a compilação, quando o catálogo novo lia `encounter` como
+  obrigatório; o encounter opcional agora é tratado corretamente.
+- O layout compartilhado mede pilhas e fileiras de ações. Tutorial, diálogo,
+  HUD, loja, catálogo e Forja foram ajustados; abas e submenus usam o fundo
+  florestal comum. O catálogo inclui NPCs de fases carregáveis, encontros
+  únicos nomeados e os personagens e armas já registrados, sem variantes
+  visuais genéricas duplicadas.
+- O tutorial apresenta COMEÇAR, testado por teclado e toque. A checagem real
+  no Chromium cobre seis viewports, abas/paginação, diálogo de fase
+  e loja, além dos modos e criação de personagem. As capturas comparativas
+  estão em
+  [etapa-9-34](screenshots/evidence/etapa-9-34).
+- O conteúdo dos adversários e as regras de combate foram preservados.
+  Os gates e o build (com typecheck) passaram; a suíte completa aprovou 1.279
+  testes em 116 suítes. O Pages validou 95 arquivos, 94 assets e 92 URLs; a
+  auditoria de segredos e `git diff --check` também passaram. Jest registrou
+  aviso de encerramento forçado de um worker, apesar do código de saída 0. Não
+  há script de lint configurado. A publicação e a verificação do workflow
+  remoto ficam pendentes do commit/push; veja o
+  [checkpoint](modernizacao-catalogo.md).
+
 ## 2026-11-30 — Etapa 9.33, consolidação do catálogo
 
 - O seletor usa as capturas finais da Torre do Relógio e do Inferno.

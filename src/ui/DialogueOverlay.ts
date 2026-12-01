@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { layoutStack } from '../presentation/PanelLayout';
 import type { GameNarrativeSession } from '../application/stages/GameStageCompositionRoot';
 import type { DialogueChoiceView, DialogueSession, DialogueTurn } from '../narrative';
 
@@ -17,6 +18,8 @@ export interface DialogueOverlayHooks {
  */
 export class DialogueOverlay {
   private readonly container: Phaser.GameObjects.Container;
+  private readonly panel: Phaser.GameObjects.Rectangle;
+  private readonly panelWidth: number;
   private readonly speakerText: Phaser.GameObjects.Text;
   private readonly bodyText: Phaser.GameObjects.Text;
   private readonly hintText: Phaser.GameObjects.Text;
@@ -36,29 +39,33 @@ export class DialogueOverlay {
     private readonly hooks: DialogueOverlayHooks,
   ) {
     const width = scene.cameras.main.width;
-    const height = scene.cameras.main.height;
     this.container = scene.add.container(0, 0).setScrollFactor(0).setDepth(1100).setVisible(false);
-    const panel = scene.add.rectangle(width / 2, height - 160, Math.min(width - 80, 960), 240, 0x0b0a14, 0.96)
-      .setStrokeStyle(3, 0xd9b45a);
-    this.speakerText = scene.add.text(120, height - 262, '', {
+    this.panelWidth = Math.min(width - 48, 960);
+    const wrap = { width: this.panelWidth - 48, useAdvancedWrap: true };
+    this.panel = scene.add.rectangle(0, 0, this.panelWidth, 1, 0x0b0a14, 0.96)
+      .setOrigin(0, 0).setStrokeStyle(3, 0xd9b45a);
+    this.speakerText = scene.add.text(24, 0, '', {
       fontFamily: 'Courier New, monospace',
       fontSize: '17px',
       color: '#f2cf72',
       fontStyle: 'bold',
+      wordWrap: wrap,
     });
-    this.bodyText = scene.add.text(120, height - 232, '', {
+    this.bodyText = scene.add.text(24, 0, '', {
       fontFamily: 'Georgia, serif',
       fontSize: '19px',
       color: '#f1e9f7',
       lineSpacing: 6,
-      wordWrap: { width: Math.min(width - 200, 880) },
+      wordWrap: wrap,
     });
-    this.hintText = scene.add.text(width - 70, height - 62, '', {
+    this.hintText = scene.add.text(24, 0, '', {
       fontFamily: 'Courier New, monospace',
       fontSize: '13px',
       color: '#a68fb8',
-    }).setOrigin(1, 1);
-    this.container.add([panel, this.speakerText, this.bodyText, this.hintText]);
+      wordWrap: wrap,
+    });
+    this.hintText.setInteractive({ useHandCursor: true }).on('pointerup', () => this.confirm());
+    this.container.add([this.panel, this.speakerText, this.bodyText, this.hintText]);
   }
 
   public isOpen(): boolean {
@@ -185,16 +192,16 @@ export class DialogueOverlay {
 
   private renderChoices(): void {
     this.clearChoices();
-    const width = this.scene.cameras.main.width;
-    const height = this.scene.cameras.main.height;
-    const startY = height - 178;
     this.choices.forEach((choice, index) => {
       const selected = index === this.choiceIndex;
-      const text = this.scene.add.text(140, startY + index * 24, `${selected ? '▶ ' : '  '}${choice.text}`, {
+      const text = this.scene.add.text(24, 0, `${selected ? '▶ ' : '  '}${choice.text}`, {
         fontFamily: 'Georgia, serif',
         fontSize: '17px',
         color: selected ? '#fff2b0' : '#cbb8d4',
-        wordWrap: { width: Math.min(width - 240, 820) },
+        wordWrap: { width: this.panelWidth - 48, useAdvancedWrap: true },
+      });
+      text.setInteractive({ useHandCursor: true }).on('pointerup', () => {
+        if (!this.pendingTurn) this.selectChoice(choice.id);
       });
       this.container.add(text);
       this.choiceTexts.push(text);
@@ -214,6 +221,13 @@ export class DialogueOverlay {
         : 'E — continuar   •   ESC — fechar');
     this.hintText.setText(hint);
     this.hintText.setColor(this.errorHint ? '#ff8a9a' : '#a68fb8');
+    const blocks = [this.speakerText, this.bodyText, ...this.choiceTexts, this.hintText];
+    const layout = layoutStack(blocks.map(block => block.height), 24, 12);
+    const { width, height } = this.scene.cameras.main;
+    const scale = Math.min(1, Math.max(1, height - 48) / layout.height);
+    this.container.setScale(scale).setPosition((width - this.panelWidth * scale) / 2, height - 24 - layout.height * scale);
+    this.panel.setSize(this.panelWidth, layout.height).setOrigin(0, 0);
+    blocks.forEach((block, index) => block.setY(layout.tops[index]));
   }
 
   private showError(message: string): void {
