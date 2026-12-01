@@ -102,3 +102,4 @@ Cada arquivo descreve uma parte do sistema antes do código correspondente entra
 | 2026-11-30 | [Cripta das Bruxas, narrativa ambiental — Etapa 9.27](./2026-11-30-etapa-9-27-cripta-bruxas.md) |
 | 2026-11-30 | [Travessia do Limbo — Etapa 9.28](./2026-11-30-etapa-9-28-limbo.md) |
 | 2026-11-30 | [Torre de Ithavoll — Etapa 9.29](./2026-11-30-etapa-9-29-ithavoll.md) |
+| 2026-11-30 | [Átrio dos Ecos — Etapa 9.30](./2026-11-30-etapa-9-30-atrio-ecos.md) |
