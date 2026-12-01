@@ -8,14 +8,24 @@
 - Esforço: `desconhecido`
 - SPEC: `SPEC/2026-11-30-etapa-9-31-galeria-sombria.md`
 - Commit: `pendente`
-- Execução: `pendente`
+- Execução: `9 testes dirigidos; 1266 testes em 113 suites em serie; gates, build, Pages, captura Phaser, auditoria e diff.`
 
 ## Arquivos modificados
 
 - `SPEC/2026-11-30-etapa-9-31-galeria-sombria.md`
 - `SPEC/README.md`
 - `prompts/98-etapa-9-31-galeria-sombria.md`
-
+- `docs/diario-de-desenvolvimento.md`
+- `docs/modernizacao-catalogo.md`
+- `docs/evidence/etapa-9-31/antes.png`
+- `src/assets/verse/gallery.svg`
+- `src/assets/stage-summaries/verse-02-galeria--default.png`
+- `src/data/VerseLevelData.ts`
+- `src/devtools/stage-summary-capture/StageSummaryCaptureScene.ts`
+- `src/scenes/BootScene.ts`
+- `src/stages/compatibility/GalleryPresentation.ts`
+- `src/stages/compatibility/LegacyStageAdapter.ts`
+- `src/tests/galleryEnvironment.test.ts`
 
 ## Prompt efetivamente recebido
 

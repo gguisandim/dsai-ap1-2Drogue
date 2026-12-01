@@ -9,6 +9,7 @@ import type { ChapterId, ChapterManifest, StageId, StageModule, StagePresentatio
 import { StageRegistry } from '../runtime/StageRegistry';
 import { StageVisualRegistry } from '../runtime/StageVisualRegistry';
 import { ATRIUM_VISUALS } from './AtriumPresentation';
+import { GALLERY_VISUALS } from './GalleryPresentation';
 import { PASSAGE_PRESENTATION, PASSAGE_VISUAL_RESOURCES } from './PassagePresentation';
 import { VESTIBULE_PRESENTATION, VESTIBULE_VISUAL_RESOURCES } from './VestibulePresentation';
 import { NAVE_PRESENTATION, NAVE_VISUAL_RESOURCES } from './NavePresentation';
@@ -51,8 +52,17 @@ const LEGACY_LEVEL_VISUAL_RESOURCES = {
   audioProfiles: LEGACY_LEVEL_VISUAL_PACKS.flatMap(pack => pack.audioProfiles ?? []),
 };
 
+const VERSE_VISUAL_PACKS = [ATRIUM_VISUALS.resources, GALLERY_VISUALS.resources];
+const VERSE_VISUAL_RESOURCES = {
+  textures: VERSE_VISUAL_PACKS.flatMap(pack => pack.textures),
+  tilesets: VERSE_VISUAL_PACKS.flatMap(pack => pack.tilesets),
+  themes: VERSE_VISUAL_PACKS.flatMap(pack => pack.themes),
+  decorations: VERSE_VISUAL_PACKS.flatMap(pack => pack.decorations ?? []),
+  environments: VERSE_VISUAL_PACKS.flatMap(pack => pack.environments ?? []),
+};
+
 const LEGACY_CHAPTER_DEFINITIONS: readonly LegacyChapterDefinition[] = [
-  { id: 'legacy.verse', title: 'Legacy Verse Sections', levels: VERSE_SECTIONS, visualResources: ATRIUM_VISUALS.resources },
+  { id: 'legacy.verse', title: 'Legacy Verse Sections', levels: VERSE_SECTIONS, visualResources: VERSE_VISUAL_RESOURCES },
   { id: 'legacy.levels', title: 'Legacy Authored Levels', levels: UNMIGRATED_LEGACY_LEVELS, visualResources: LEGACY_LEVEL_VISUAL_RESOURCES },
   { id: 'legacy.corridor', title: 'Legacy Forgotten Passage', levels: [CORRIDOR_LEVEL], visualResources: PASSAGE_VISUAL_RESOURCES },
 ];
@@ -69,6 +79,7 @@ const LEGACY_PRESENTATIONS = new Map<string, StagePresentationDefinition>([
   [LEVEL_09_LIMBO.id, LIMBO_PRESENTATION],
   [LEVEL_10_ITHAVOLL.id, ITHAVOLL_PRESENTATION],
   ['verse_01_atrium', ATRIUM_VISUALS.presentation],
+  ['verse_02_galeria', GALLERY_VISUALS.presentation],
 ]);
 
 export function createLegacyStageModule(

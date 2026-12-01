@@ -158,6 +158,14 @@ const verseRegions: Readonly<Record<string, readonly EnvironmentalRegion[]>> = {
     { id: 'verse.atrium.far-wall', bounds: [21, 12, 29, 12], tiles: [0], adjacentTo: [1], minimumSpacing: 2,
       props: [{ type: 'verse.atrium.monument', flipX: true }, { type: 'verse.atrium.lamp' }] },
   ],
+  verse_02_galeria: [
+    { id: 'verse.gallery.west-arch', bounds: [4, 3, 13, 3], tiles: [0], adjacentTo: [1], minimumSpacing: 2,
+      props: [{ type: 'verse.gallery.monument' }, { type: 'verse.gallery.lamp' }, { type: 'verse.gallery.inscription' }] },
+    { id: 'verse.gallery.east-arch', bounds: [25, 4, 36, 4], tiles: [0], adjacentTo: [1], minimumSpacing: 2,
+      props: [{ type: 'verse.gallery.monument' }, { type: 'verse.gallery.lamp' }, { type: 'verse.gallery.inscription' }] },
+    { id: 'verse.gallery.corridor', bounds: [15, 8, 23, 8], tiles: [0], adjacentTo: [1], minimumSpacing: 3,
+      props: [{ type: 'verse.gallery.lamp' }, { type: 'verse.gallery.inscription' }] },
+  ],
 };
 
 export const VERSE_SECTIONS = legacyVerseSections.map(level => {

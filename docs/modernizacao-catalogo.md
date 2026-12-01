@@ -36,7 +36,7 @@ contém 27 capturas, incluindo oito variantes. A ordenação real é por
 - [x] 9.28 Limbo. Implementação validada.
 - [x] 9.29 Ithavoll. Implementação validada.
 - [x] 9.30 Átrio dos Ecos. Implementação validada.
-- [ ] 9.31 Galeria Sombria
+- [x] 9.31 Galeria Sombria. Implementação validada.
 - [ ] 9.32 Santuário Proibido
 - [ ] 9.33 Consolidação
 
@@ -131,6 +131,21 @@ em 104 suítes. A contagem usa fontes TS/JS em `src` e `scripts`; testes em
   entre amostras de FPS. Sem medição em combate.
 - 9 testes dirigidos e 1.265 testes em 112 suítes. Build, gates, Pages,
   auditoria de segredos e whitespace aprovados.
+
+### 9.31 Galeria Sombria
+
+- [SPEC](../SPEC/2026-11-30-etapa-9-31-galeria-sombria.md) ·
+  [Antes](evidence/etapa-9-31/antes.png) ·
+  [Depois](../src/assets/stage-summaries/verse-02-galeria--default.png).
+- Ardósia, arcos e lanternas frias acompanham a névoa do corredor.
+  O pacote do Átrio foi reutilizado. Duas portas e cinco adversários
+  da emboscada preservados.
+- Em três amostras WebGL por configuração, montagem mediana 33,4 → 52,5 ms,
+  heap JS 47,03 → 48,16 MiB, frame mediano 16,7 ms em ambas e
+  FPS médio mediano 60 em ambas. Uma amostra moderna teve uma pausa
+  de inicialização. 1.028 objetos finais, 18 de 19 efeitos ativos.
+- Validação: 9 testes dirigidos, 1.266 testes em 113 suítes, gates, build,
+  validador do Pages, auditoria de segredos e verificação de whitespace.
 
 ### 9.26 Inferno, lava e atmosfera
 

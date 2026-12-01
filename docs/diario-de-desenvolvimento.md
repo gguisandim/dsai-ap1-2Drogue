@@ -1,5 +1,12 @@
 # Diário de desenvolvimento
 
+## 2026-11-30 — Etapa 9.31, Galeria Sombria
+
+- Ardósia violeta, arcos e lanternas frias delimitam as câmaras.
+  A névoa segue o corredor com iluminação em gradiente. O seletor e
+  a travessia direta preservam a amboscada e as duas portas. O
+  [relatório](modernizacao-catalogo.md) reúne capturas e amostras.
+
 ## 2026-11-30 — Etapa 9.30, Átrio dos Ecos
 
 - Pedra verde, bronze e placas memoriais marcam a primeira câmara. O
