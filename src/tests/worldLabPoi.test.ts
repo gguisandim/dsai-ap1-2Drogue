@@ -40,7 +40,7 @@ describe('World Lab POI projection', () => {
       diagnostics: [],
     });
     expect(igapo?.visualPresentation?.textureKeys).toEqual(expect.arrayContaining([
-      'puny_world', 'puny_mage', 'puny_warrior_128', 'puny_archer_128',
+      'puny_world', 'puny_mage', 'creature_igapo_afogado', 'creature_igapo_lanternario',
     ]));
     expect(igapo?.visualPresentation?.npcSprites).toContainEqual(expect.objectContaining({
       logicalId: 'environment.memory-vestige',

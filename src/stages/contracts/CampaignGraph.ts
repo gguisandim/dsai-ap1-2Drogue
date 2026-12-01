@@ -15,6 +15,7 @@ export type NarrativeBeatId = string;
 export type CampaignBranchId = 'main' | 'route-a' | 'route-b';
 export type CampaignEdgeKind = 'forward' | 'branch' | 'rejoin' | 'return';
 export type CampaignNodeKind = 'intermediate' | 'milestone';
+export const CAMPAIGN_MAIN_SIX_TOPOLOGY_ID = 'campaign.topology.main-six.v1' as const;
 
 export interface RegionTemplate {
   readonly id: RegionTemplateId;
@@ -112,6 +113,7 @@ export interface CampaignAct {
 export interface CampaignGraph {
   readonly schemaVersion: 1;
   readonly generatorVersion: 1;
+  readonly topologyId?: typeof CAMPAIGN_MAIN_SIX_TOPOLOGY_ID;
   readonly id: CampaignGraphId;
   readonly campaignId: string;
   readonly campaignRevision: number;

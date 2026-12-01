@@ -40,6 +40,7 @@ import {
   createBrowserCampaignSaveStorage,
 } from '../application/stages';
 import type {
+  CampaignPlayerResourcesSnapshot,
   CampaignNavigationView,
   GameCampaignNavigationPort,
   GameSceneStageResolution,
@@ -221,6 +222,8 @@ export class GameScene extends Phaser.Scene {
   private campaignRouter?: GameCampaignNavigationPort;
   private campaignNavigation?: CampaignNavigationView;
   private campaignPersistenceUncertain = false;
+  private campaignResourceCheckpointAt = 0;
+  private campaignResourceCheckpointKey?: string;
   private campaignRecoveryAttempt = 0;
   private injectedCampaignRuntime?: GameSceneCampaignRuntime;
   private individualRuntime?: GameSceneIndividualRuntime;
@@ -496,6 +499,7 @@ export class GameScene extends Phaser.Scene {
     const heroClass = getPlayerClass(appearance.classId);
     this.player = new Player(this, spawn.x, spawn.y, getCharacterAnimationKey(appearance), heroClass);
     this.player.halos = this.startingHalos;
+    this.restoreCampaignPlayerResources();
     this.player.bulletGroup = this.bullets;
     this.simulationBridge = new GameSimulationBridge({
       classId: appearance.classId,
@@ -1087,6 +1091,10 @@ export class GameScene extends Phaser.Scene {
           modularRunSeed: this.modularRunSeed,
           ...(this.modularPersistenceEnabled ? { modularRunId: this.modularRunId } : {}),
         } : {}),
+        ...(this.injectedCampaignRuntime ? {
+          campaignRuntime: this.injectedCampaignRuntime,
+          campaignRecoveryAttempt: this.campaignRecoveryAttempt,
+        } : {}),
         ...(this.branchingCampaign ? {
           branchingCampaign: true,
           branchingRunId: this.branchingRunId,
@@ -1411,6 +1419,7 @@ export class GameScene extends Phaser.Scene {
       this.player.setVisible(true);
       this.player.setAlpha(1);
       this.player.resetResourcesForNextStage();
+      this.campaignResourceCheckpointKey = undefined;
 
       // Rebuild camera/world bounds for the new section
       const worldWidth = this.currentLevel.tileMap[0].length * 32;
@@ -1483,6 +1492,7 @@ export class GameScene extends Phaser.Scene {
       destination.stageExitId,
       `${this.narrativeOccurrenceScope()}.exit.${destination.stageExitId}`,
     )) return;
+    if (!this.persistCampaignPlayerResourcesNow()) return;
     const prepared = this.campaignRouter.prepare(physicalExitId);
     if (!prepared.ok) {
       this.showCampaignTransitionFailure(`SAÍDA INDISPONÍVEL: ${prepared.error.code}`);
@@ -1506,10 +1516,8 @@ export class GameScene extends Phaser.Scene {
     this.settleCampaignReward(prepared.value.transitionId);
 
     if (prepared.value.targetNodeId === 'campaign.complete' || !prepared.value.destinationStage) {
-      this.levelBannerText.setText('CAMPANHA PILOTO CONCLUÍDA!');
-      this.levelBannerText.setVisible(true);
       this.cameras.main.flash(700, 246, 215, 122);
-      this.time.delayedCall(1800, () => this.scene.start('MenuScene'));
+      this.time.delayedCall(350, () => this.scene.start('CampaignCompletionScene'));
       return;
     }
 
@@ -1712,6 +1720,43 @@ export class GameScene extends Phaser.Scene {
     });
   }
 
+  private restoreCampaignPlayerResources(): void {
+    const router = this.campaignRouter;
+    const resources = router?.state().playerResources;
+    if (!router || !resources || resources.stageInstanceId !== router.state().currentNodeId) return;
+    this.player.hp = Math.min(this.player.maxHp, resources.hp);
+    this.player.magic = Math.min(this.player.maxMagic, resources.magic);
+    this.player.halos = resources.halos;
+    this.campaignResourceCheckpointKey = JSON.stringify(resources);
+  }
+
+  private checkpointCampaignPlayerResources(time: number): void {
+    if (!this.campaignRouter?.persistPlayerResources || time - this.campaignResourceCheckpointAt < 250) return;
+    this.campaignResourceCheckpointAt = time;
+    this.persistCampaignPlayerResourcesNow();
+  }
+
+  private persistCampaignPlayerResourcesNow(): boolean {
+    const router = this.campaignRouter;
+    if (!router?.persistPlayerResources || this.player.hp <= 0) return true;
+    const resources: CampaignPlayerResourcesSnapshot = Object.freeze({
+      stageInstanceId: router.state().currentNodeId,
+      hp: this.player.hp,
+      magic: this.player.magic,
+      halos: this.player.halos,
+    });
+    const key = JSON.stringify(resources);
+    if (key === this.campaignResourceCheckpointKey) return true;
+    const saved = router.persistPlayerResources(resources);
+    if (!saved.ok) {
+      this.campaignPersistenceUncertain = saved.error.recovery === 'storage-state-unknown';
+      this.showCampaignTransitionFailure(`RECURSOS NÃO SALVOS: ${saved.error.code}`);
+      return false;
+    }
+    this.campaignResourceCheckpointKey = key;
+    return true;
+  }
+
   private itemIdentityScope(): string {
     return this.campaignRouter?.state().currentNodeId ?? String(this.currentLevelIndex);
   }
@@ -1829,6 +1874,7 @@ export class GameScene extends Phaser.Scene {
     }
 
     if (this.keyMenu && Phaser.Input.Keyboard.JustDown(this.keyMenu)) {
+      this.persistCampaignPlayerResourcesNow();
       this.physics.world.resume();
       this.scene.start('MenuScene');
       return;
@@ -1855,6 +1901,7 @@ export class GameScene extends Phaser.Scene {
 
     // Update Player
     this.player.updatePlayer(time, delta);
+    this.checkpointCampaignPlayerResources(time);
     this.simulationBridge.synchronizePlayer({
       x: this.player.x,
       y: this.player.y,
@@ -2096,7 +2143,10 @@ export class GameScene extends Phaser.Scene {
     const panelWidth = Math.min(760, width - 48);
     const bodyWidth = panelWidth - 56;
     const panel = this.add.container(width / 2, height / 2).setScrollFactor(0).setDepth(990);
-    const bg = this.add.rectangle(0, 0, panelWidth, 1, 0x100b18, 0.96).setStrokeStyle(4, this.player.heroClass.accentColor);
+    const bg = this.add.rectangle(width / 2, height / 2, panelWidth, 1, 0x100b18, 0.96)
+      .setStrokeStyle(4, this.player.heroClass.accentColor)
+      .setScrollFactor(0)
+      .setDepth(989);
     const title = this.add.text(0, 0, `${this.player.heroClass.name} — ${this.player.heroClass.title}`, {
       fontFamily: 'Courier New, monospace', fontSize: '28px', color: '#f6d77a', fontStyle: 'bold',
       align: 'center', wordWrap: { width: bodyWidth, useAdvancedWrap: true },
@@ -2116,18 +2166,34 @@ export class GameScene extends Phaser.Scene {
     const layout = layoutStack([...blocks.map(block => block.height), buttonHeight], 24, 15);
     bg.setSize(panelWidth, layout.height);
     blocks.forEach((block, index) => block.setY(layout.tops[index] - layout.height / 2));
-    const start = createPanelButton(this, 0, layout.tops[3] - layout.height / 2 + buttonHeight / 2,
-      220, buttonHeight, 'COMEÇAR', () => {
-        if (!this.controlsGuideOpen || panel.getData('starting')) return;
-        panel.setData('starting', true);
-        this.tweens.add({ targets: panel, alpha: 0, duration: 120, onComplete: () => {
+    const startGuide = () => {
+      if (!this.controlsGuideOpen || panel.getData('starting')) return;
+      panel.setData('starting', true);
+      this.tweens.add({
+        targets: [panel, bg],
+        alpha: 0,
+        duration: 120,
+        onComplete: () => {
+          bg.destroy();
           panel.destroy(true);
           this.controlsGuideOpen = false;
           this.player.combatInputEnabled = true;
           this.physics.world.resume();
           this.simulationBridge.setPaused(false);
-        } });
-      }, true);
-    panel.add([bg, ...blocks, start.background, start.text]);
+        },
+      });
+    };
+    const start = createPanelButton(
+      this,
+      0,
+      layout.tops[3] - layout.height / 2 + buttonHeight / 2,
+      220,
+      buttonHeight,
+      'COMEÇAR',
+      startGuide,
+      true,
+    );
+    panel.add([...blocks, start.background, start.text]);
+    bg.setInteractive({ useHandCursor: true }).once('pointerdown', startGuide);
   }
 }

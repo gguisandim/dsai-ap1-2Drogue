@@ -93,6 +93,7 @@ Cada arquivo descreve uma parte do sistema antes do código correspondente entra
 | 2026-11-25 | [Padronização das imagens de resumo do seletor de fases — Etapa 9.19](./2026-11-25-etapa-9-19-capturas-resumo-fases.md) |
 | 2026-11-27 | [A Passagem Esquecida — Etapa 9.20](./2026-11-27-etapa-9-20-passagem-esquecida.md) |
 | 2026-11-27 | [Vestíbulo da Catedral de Vigrid — Etapa 9.21](./2026-11-27-etapa-9-21-vestibulo.md) |
+| 2026-11-28 | [Identidade visual de criaturas — Etapa 1](./2026-11-28-identidade-visual-criaturas-etapa-1.md) |
 | 2026-11-30 | [Nave da Catedral de Vigrid — Etapa 9.22](./2026-11-30-etapa-9-22-nave-iluminacao.md) |
 | 2026-11-30 | [Operação de modernização do catálogo](./2026-11-30-operacao-modernizacao-catalogo.md) |
 | 2026-11-30 | [Ruas de Vigrid — Etapa 9.23](./2026-11-30-etapa-9-23-ruas-vigrid.md) |
@@ -107,3 +108,4 @@ Cada arquivo descreve uma parte do sistema antes do código correspondente entra
 | 2026-11-30 | [Santuário Proibido — Etapa 9.32](./2026-11-30-etapa-9-32-santuario-proibido.md) |
 | 2026-11-30 | [Consolidação do catálogo — Etapa 9.33](./2026-11-30-etapa-9-33-consolidacao-catalogo.md) |
 | 2026-11-30 | [Interface, responsividade e catálogo — Etapa 9.34](./2026-11-30-etapa-9-34-interface-catalogo.md) |
+| 2026-11-30 | [Campanha principal reduzida de seis fases](./2026-11-30-campanha-principal-seis-fases.md) |

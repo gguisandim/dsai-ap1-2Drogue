@@ -21,12 +21,18 @@ import {
 import { ProgressionService } from '../progression';
 import type { GameSceneCampaignRuntime } from './GameScene';
 
-type GameMode = 'campaign-random' | 'campaign-custom' | 'campaign-classic' | 'stage-individual';
+type GameMode =
+  | 'campaign-random'
+  | 'campaign-custom'
+  | 'campaign-classic'
+  | 'campaign-main'
+  | 'stage-individual';
 
 const MODE_LABELS: Readonly<Record<GameMode, string>> = Object.freeze({
   'campaign-random': 'CAMPANHA ALEATÓRIA',
   'campaign-custom': 'CAMPANHA PERSONALIZADA',
   'campaign-classic': 'CAMPANHA CLÁSSICA',
+  'campaign-main': 'CAMPANHA PRINCIPAL',
   'stage-individual': 'JOGAR FASE',
 });
 
@@ -73,9 +79,13 @@ export class GameModesScene extends Phaser.Scene {
     super('GameModesScene');
   }
 
-  public create(data?: { readonly continueSavedCampaign?: boolean }): void {
+  public create(data?: {
+    readonly continueSavedCampaign?: boolean;
+    readonly continueSavedMainCampaign?: boolean;
+  }): void {
     this.service = new GameSessionService({ storage: createBrowserCampaignSaveStorage() });
     this.menuState = this.service.menuState();
+    if (data?.continueSavedMainCampaign) this.mode = 'campaign-main';
     const savedCampaign = this.menuState.savedCampaign;
     if (savedCampaign?.status === 'active') {
       this.policy = savedCampaign.policyId;
@@ -130,6 +140,9 @@ export class GameModesScene extends Phaser.Scene {
       this.seed = savedCampaign.seed;
       this.startSelectedCampaign();
     }
+    if (data?.continueSavedMainCampaign && this.menuState.savedMainCampaign?.status === 'active') {
+      this.startMainCampaign();
+    }
   }
 
   private syncModeButtons(): void {
@@ -143,6 +156,10 @@ export class GameModesScene extends Phaser.Scene {
   }
 
   private handleKey(event: KeyboardEvent): void {
+    if (this.mode === 'campaign-main' && event.key === 'Enter') {
+      this.startMainCampaign();
+      return;
+    }
     if (this.mode !== 'campaign-random') return;
     if (event.key === 'Backspace') {
       this.seed = this.seed.slice(0, -1);
@@ -176,6 +193,7 @@ export class GameModesScene extends Phaser.Scene {
     if (this.mode === 'campaign-random') this.renderRandom();
     else if (this.mode === 'campaign-custom') this.renderCustom();
     else if (this.mode === 'campaign-classic') this.renderClassic();
+    else if (this.mode === 'campaign-main') this.renderMainCampaign();
     else this.renderIndividual();
   }
 
@@ -308,6 +326,59 @@ export class GameModesScene extends Phaser.Scene {
   }
 
   private startComposed(session: GameComposedSession): void {
+    const runtime: GameSceneCampaignRuntime = Object.freeze({
+      campaignId: session.campaignId,
+      runId: session.runId,
+      runSeed: session.runSeed,
+      composition: session.composition,
+      router: session.router,
+      navigation: session.navigation,
+      progression: new ProgressionService(),
+    });
+    this.scene.start('GameScene', { campaignRuntime: runtime });
+  }
+
+  private renderMainCampaign(): void {
+    this.panelTitle('CAMPANHA PRINCIPAL');
+    const saved = this.menuState.savedMainCampaign;
+    const error = this.menuState.savedMainCampaignError;
+    const enabled = this.menuState.mainCampaignAvailable && !error;
+    const description = [
+      'RAÍZES → IGAPÓ → CORAÇÃO CORROMPIDO',
+      'JARDINS → MINAS → PALÁCIO DO CREDOR',
+      saved?.status === 'active'
+        ? `RETOMADA DISPONÍVEL · FASE ${saved.currentStageNumber}/6 · ${saved.currentStageId}`
+        : saved?.status === 'completed'
+          ? 'ÚLTIMA RUN CONCLUÍDA · UMA NOVA RUN ESTÁ DISPONÍVEL'
+          : 'SEIS FASES AUTORAIS · PROGRESSO SALVO ENTRE CAPÍTULOS',
+      error ? `SAVE PRINCIPAL INVÁLIDO: ${error}` : '',
+      !enabled && !error
+        ? `INDISPONÍVEL: ${this.menuState.mainCampaignUnavailableReason ?? 'Catálogo incompatível.'}`
+        : '',
+    ].filter(Boolean).join('\n');
+    this.track(this.add.text(760, 174, description, {
+      fontFamily: 'Courier New, monospace',
+      fontSize: '14px',
+      color: error ? '#e0a4a4' : '#b89dc7',
+      wordWrap: { width: 460 },
+      lineSpacing: 7,
+      align: 'center',
+    }).setOrigin(0.5, 0));
+    const label = saved?.status === 'active' ? 'CONTINUAR CAMPANHA PRINCIPAL' : 'INICIAR CAMPANHA PRINCIPAL';
+    this.button(760, 362, label, () => this.startMainCampaign(), enabled);
+    this.renderFeedback(760, 430);
+  }
+
+  private startMainCampaign(): void {
+    const completed = this.menuState.savedMainCampaign?.status === 'completed';
+    const started = this.service.startMainCampaign(completed
+      ? { newRun: true, replaceExistingRun: true }
+      : {});
+    if (!started.ok) {
+      this.feedback?.setText(failureMessage(started.error));
+      return;
+    }
+    const session = started.value;
     const runtime: GameSceneCampaignRuntime = Object.freeze({
       campaignId: session.campaignId,
       runId: session.runId,

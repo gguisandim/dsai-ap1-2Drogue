@@ -34,8 +34,17 @@ import type {
 } from './CampaignNavigation';
 import { CAMPAIGN_RUN_SAVE_STORAGE_KEY } from './CampaignNavigation';
 import { CampaignRouter, createCampaignRunState } from './CampaignRouter';
-import { CampaignRunSaveService } from './CampaignRunSaveService';
+import {
+  CampaignRunSaveService,
+  canonicalCampaignRunState,
+} from './CampaignRunSaveService';
 import { GameStageCompositionRoot } from './GameStageCompositionRoot';
+import {
+  MAIN_CAMPAIGN_ID,
+  MAIN_CAMPAIGN_REVISION,
+  MAIN_CAMPAIGN_RUN_STORAGE_KEY,
+  createMainCampaignGraph,
+} from './MainCampaign';
 
 export const COMPOSED_CAMPAIGN_ID = 'campaign.umbra-trail.composed';
 export const COMPOSED_CAMPAIGN_REVISION = 1;
@@ -48,6 +57,7 @@ export type GameModeId =
   | 'campaign-random'
   | 'campaign-custom'
   | 'campaign-classic'
+  | 'campaign-main'
   | 'stage-individual';
 
 export interface GameModeAvailability {
@@ -88,6 +98,14 @@ export interface GameSavedClassicCampaignView {
   readonly status: 'active' | 'completed';
 }
 
+export interface GameSavedMainCampaignView {
+  readonly runId: string;
+  readonly currentNodeId: string;
+  readonly currentStageId: string;
+  readonly currentStageNumber: number;
+  readonly status: 'active' | 'completed';
+}
+
 export interface GameCompositionPolicyView {
   readonly policyId: CampaignCompositionPolicyId;
   readonly enabled: boolean;
@@ -117,6 +135,10 @@ export interface GameSessionMenuState {
   readonly savedCampaignError?: string;
   readonly savedClassicCampaign?: GameSavedClassicCampaignView;
   readonly savedClassicCampaignError?: string;
+  readonly mainCampaignAvailable: boolean;
+  readonly mainCampaignUnavailableReason?: string;
+  readonly savedMainCampaign?: GameSavedMainCampaignView;
+  readonly savedMainCampaignError?: string;
 }
 
 export interface GameComposedSession {
@@ -125,6 +147,17 @@ export interface GameComposedSession {
   readonly runSeed: string;
   readonly graph: CampaignGraph;
   readonly snapshot: CampaignCompositionSnapshot;
+  readonly router: CampaignRouter;
+  readonly navigation: CampaignNavigationView;
+  readonly composition: GameStageCompositionRoot;
+  readonly persistence: 'created' | 'restored' | 'volatile';
+}
+
+export interface GameMainCampaignSession {
+  readonly campaignId: string;
+  readonly runId: string;
+  readonly runSeed: string;
+  readonly graph: CampaignGraph;
   readonly router: CampaignRouter;
   readonly navigation: CampaignNavigationView;
   readonly composition: GameStageCompositionRoot;
@@ -152,7 +185,9 @@ export type GameSessionFailureCode =
   | 'policy-mismatch'
   | 'stage-not-found'
   | 'stage-incompatible'
-  | 'stage-load-failed';
+  | 'stage-load-failed'
+  | 'main-campaign-unavailable'
+  | 'run-active';
 
 export interface GameSessionFailure {
   readonly code: GameSessionFailureCode;
@@ -308,6 +343,7 @@ export class GameSessionService {
   private readonly loader: StageLoader;
   private readonly campaignStorage?: SaveStoragePort;
   private readonly saves?: CampaignRunSaveService;
+  private readonly mainCampaignSaves?: CampaignRunSaveService;
 
   public constructor(options: GameSessionServiceOptions = {}) {
     this.registry = options.registry ?? createRegistry();
@@ -325,6 +361,12 @@ export class GameSessionService {
       ? new CampaignRunSaveService({
           storage: options.storage,
           storageKey: options.storageKey ?? COMPOSED_CAMPAIGN_RUN_STORAGE_KEY,
+        })
+      : undefined;
+    this.mainCampaignSaves = options.storage
+      ? new CampaignRunSaveService({
+          storage: options.storage,
+          storageKey: MAIN_CAMPAIGN_RUN_STORAGE_KEY,
         })
       : undefined;
   }
@@ -382,6 +424,8 @@ export class GameSessionService {
     const individualStages = this.individualStages();
     const saved = this.savedCampaign();
     const savedClassic = this.savedClassicCampaign();
+    const savedMain = this.savedMainCampaign();
+    const mainPreview = this.previewMainCampaignGraph();
     return Object.freeze({
       catalogReady: this.catalog !== undefined,
       catalogDiagnostics: Object.freeze([...this.catalogDiagnostics]),
@@ -400,6 +444,11 @@ export class GameSessionService {
           ...(fixedReason ? { reason: fixedReason } : {}),
         }),
         Object.freeze({ mode: 'campaign-classic' as const, enabled: true }),
+        Object.freeze({
+          mode: 'campaign-main' as const,
+          enabled: mainPreview.ok,
+          ...(!mainPreview.ok ? { reason: mainPreview.message } : {}),
+        }),
         Object.freeze({
           mode: 'stage-individual' as const,
           enabled: individualStages.some(item => item.enabled),
@@ -420,6 +469,10 @@ export class GameSessionService {
       ...(saved.error ? { savedCampaignError: saved.error } : {}),
       ...(savedClassic.view ? { savedClassicCampaign: savedClassic.view } : {}),
       ...(savedClassic.error ? { savedClassicCampaignError: savedClassic.error } : {}),
+      mainCampaignAvailable: mainPreview.ok,
+      ...(!mainPreview.ok ? { mainCampaignUnavailableReason: mainPreview.message } : {}),
+      ...(savedMain.view ? { savedMainCampaign: savedMain.view } : {}),
+      ...(savedMain.error ? { savedMainCampaignError: savedMain.error } : {}),
     });
   }
 
@@ -466,6 +519,58 @@ export class GameSessionService {
     return policyId === BRANCHING_NINE_COMPOSITION_POLICY_ID
       ? this.startBranchingCampaign(seed)
       : this.startRandomCampaign(seed);
+  }
+
+  public startMainCampaign(options: {
+    readonly newRun?: boolean;
+    readonly replaceExistingRun?: boolean;
+    readonly runId?: string;
+    readonly runSeed?: string;
+  } = {}): GameSessionResult<GameMainCampaignSession> {
+    if (!this.catalog) return failure('catalog-invalid', 'Stage catalog is invalid.');
+    let previous: CampaignRunState | undefined;
+    if (this.mainCampaignSaves) {
+      const loaded = this.mainCampaignSaves.load();
+      if (!loaded.ok) return failure('save-failed', loaded.error.message, { save: loaded.error });
+      if (loaded.value.status === 'loaded') {
+        previous = loaded.value.envelope.state;
+        const compatible = this.compatibleMainCampaignState(previous);
+        if (!compatible.ok) return failure(
+          'restore-failed', compatible.message,
+        );
+        if (!options.newRun) {
+          if (previous.status === 'completed') return failure(
+            'run-completed', 'A campanha principal já foi concluída. Inicie uma nova run.',
+          );
+          return this.createMainCampaignSession(previous, 'restored');
+        }
+        if (previous.status === 'active' && !options.replaceExistingRun) return failure(
+          'run-active', 'A campanha principal ativa precisa ser retomada ou substituída explicitamente.',
+        );
+      }
+    }
+
+    const runId = options.runId ?? this.newMainCampaignRunId();
+    const runSeed = options.runSeed ?? `seed.${runId}`;
+    const created = createMainCampaignGraph(this.registry, this.catalog, runId, runSeed);
+    if (!created.ok) return failure('main-campaign-unavailable', created.message);
+    for (const node of created.value.nodes) {
+      const loaded = this.loader.load({
+        stageId: node.stageId,
+        runId,
+        runSeed: node.stageSeed,
+      });
+      if (!loaded.ok) return failure('stage-load-failed',
+        `Main campaign stage could not be loaded: ${node.stageId}.`, { stage: loaded.error });
+    }
+    const state = createCampaignRunState(created.value);
+    const session = this.createMainCampaignSession(state, 'created');
+    if (!session.ok) return session;
+    if (this.mainCampaignSaves) {
+      const saved = this.mainCampaignSaves.save(state, previous);
+      if (!saved.ok) return failure('save-failed', saved.error.message, { save: saved.error });
+    }
+    return session;
   }
 
   public startCustomCampaign(
@@ -687,12 +792,112 @@ export class GameSessionService {
   }
 
   private router(state: CampaignRunState): CampaignRouter {
+    return this.createRouter(state, this.saves);
+  }
+
+  private createRouter(
+    state: CampaignRunState,
+    saves?: CampaignRunSaveService,
+  ): CampaignRouter {
     return new CampaignRouter(state, {
       loader: this.loader,
       resolver: new PhysicalExitResolver(),
       binder: new CampaignExitBinder(),
-      ...(this.saves ? { saves: this.saves } : {}),
+      ...(saves ? { saves } : {}),
     });
+  }
+
+  private createMainCampaignSession(
+    state: CampaignRunState,
+    persistence: GameMainCampaignSession['persistence'],
+  ): GameSessionResult<GameMainCampaignSession> {
+    const router = this.createRouter(state, this.mainCampaignSaves);
+    const navigation = router.inspect();
+    if (!navigation.ok) return failure('navigation-failed',
+      `Main campaign navigation inspection failed: ${navigation.error.code}.`,
+      { router: navigation.error });
+    return success(Object.freeze({
+      campaignId: MAIN_CAMPAIGN_ID,
+      runId: state.graph.runId,
+      runSeed: state.graph.runSeed,
+      graph: state.graph,
+      router,
+      navigation: navigation.value,
+      composition: this.compositionRoot(),
+      persistence: this.mainCampaignSaves ? persistence : 'volatile',
+    }));
+  }
+
+  private previewMainCampaignGraph(): ReturnType<typeof createMainCampaignGraph> {
+    if (!this.catalog) return {
+      ok: false,
+      code: 'stage-catalog-missing',
+      message: 'Stage catalog is invalid.',
+    };
+    return createMainCampaignGraph(
+      this.registry,
+      this.catalog,
+      'run.main-six.menu-preview',
+      'seed.main-six.menu-preview',
+    );
+  }
+
+  private compatibleMainCampaignState(
+    state: CampaignRunState,
+  ): { readonly ok: true } | { readonly ok: false; readonly message: string } {
+    if (state.graph.campaignId !== MAIN_CAMPAIGN_ID ||
+      state.graph.campaignRevision !== MAIN_CAMPAIGN_REVISION) return {
+      ok: false,
+      message: 'The stored save belongs to an unsupported main campaign revision.',
+    };
+    if (!this.catalog) return { ok: false, message: 'Stage catalog is invalid.' };
+    const expected = createMainCampaignGraph(
+      this.registry,
+      this.catalog,
+      state.graph.runId,
+      state.graph.runSeed,
+    );
+    if (!expected.ok) return { ok: false, message: expected.message };
+    const actualCanonical = canonicalCampaignRunState(state).graph;
+    const expectedCanonical = canonicalCampaignRunState({
+      ...state,
+      graph: expected.value,
+    }).graph;
+    if (JSON.stringify(actualCanonical) !== JSON.stringify(expectedCanonical)) return {
+      ok: false,
+      message: 'The stored main campaign graph no longer matches current stage manifests.',
+    };
+    return { ok: true };
+  }
+
+  private savedMainCampaign(): {
+    readonly view?: GameSavedMainCampaignView;
+    readonly error?: string;
+  } {
+    if (!this.mainCampaignSaves) return Object.freeze({});
+    const loaded = this.mainCampaignSaves.load();
+    if (!loaded.ok) return Object.freeze({ error: `${loaded.error.code}: ${loaded.error.message}` });
+    if (loaded.value.status === 'empty') return Object.freeze({});
+    const state = loaded.value.envelope.state;
+    const compatible = this.compatibleMainCampaignState(state);
+    if (!compatible.ok) return Object.freeze({ error: compatible.message });
+    const node = state.graph.nodes.find(item => item.id === state.currentNodeId);
+    if (!node) return Object.freeze({ error: 'The saved campaign current node is missing.' });
+    return Object.freeze({
+      view: Object.freeze({
+        runId: state.graph.runId,
+        currentNodeId: state.currentNodeId,
+        currentStageId: node.stageId,
+        currentStageNumber: node.depth + 1,
+        status: state.status,
+      }),
+    });
+  }
+
+  private newMainCampaignRunId(): string {
+    const randomId = globalThis.crypto?.randomUUID?.() ??
+      `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
+    return `run.main-six.${randomId}`;
   }
 
   private compositionRoot(): GameStageCompositionRoot {

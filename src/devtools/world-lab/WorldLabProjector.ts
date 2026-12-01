@@ -27,6 +27,10 @@ import {
   floresAssetByTextureKey,
   floresAssetOriginById,
 } from '../../presentation/assets/floresAssetCatalog';
+import {
+  CREATURE_ASSET_ORIGIN,
+  creatureAssetByTextureKey,
+} from '../../presentation/assets/creatureAssetCatalog';
 
 export interface WorldLabStageProjectionInput {
   readonly node: CampaignNode;
@@ -274,6 +278,22 @@ function projectStage(input: WorldLabStageProjectionInput): WorldLabStageView {
     : [];
   const assetOriginEntries: Array<readonly [string, WorldLabAssetOrigin]> = [];
   if (presentation) allTexturePresentations.forEach(tile => {
+    const creature = creatureAssetByTextureKey(tile.textureKey);
+    if (creature) {
+      assetOriginEntries.push([creature.textureKey, Object.freeze({
+        assetId: creature.id,
+        textureKey: creature.textureKey,
+        pack: CREATURE_ASSET_ORIGIN.pack,
+        author: CREATURE_ASSET_ORIGIN.author,
+        license: CREATURE_ASSET_ORIGIN.license,
+        sourceUrl: CREATURE_ASSET_ORIGIN.sourceUrl,
+        modifications: Object.freeze([
+          'Gerado com OpenAI ImageGen usando a grade legada como referência de pose.',
+          'Reduzido para 512×342 com alpha preservado e vizinho mais próximo.',
+        ]),
+      })]);
+      return;
+    }
     const puny = punyTextureByKey(tile.textureKey);
     if (puny) {
       const origin = PUNY_ASSET_ORIGINS[puny.originId];

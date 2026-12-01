@@ -24,6 +24,8 @@ export const CORACAO_CORROMPIDO_EXIT_ID =
   'exit.aguas.coracao-corrompido.conclude';
 export const CORACAO_CORROMPIDO_RETURN_EXIT_ID =
   'exit.aguas.coracao-corrompido.a-return-waters';
+export const CORACAO_CORROMPIDO_MAIN_EXIT_ID =
+  'exit.aguas.coracao-corrompido.to-veiled-gardens';
 export const CORACAO_CORROMPIDO_CLEANSED_FLAG =
   'flag.aguas.coracao-corrompido.cleansed';
 export const CORACAO_CORROMPIDO_EXIT_ANCHOR = Object.freeze({ x: 84, y: 16 });
@@ -293,6 +295,16 @@ export const CORACAO_CORROMPIDO_STAGE: StageModule = Object.freeze({
           value: true,
         }),
       }),
+      Object.freeze({
+        id: CORACAO_CORROMPIDO_MAIN_EXIT_ID,
+        anchor: Object.freeze({ kind: 'tile' as const, ...CORACAO_CORROMPIDO_EXIT_ANCHOR }),
+        targetStageId: 'level_08_paradiso',
+        condition: Object.freeze({
+          type: 'flag.equals' as const,
+          flag: CORACAO_CORROMPIDO_CLEANSED_FLAG,
+          value: true,
+        }),
+      }),
     ]),
     entryDialogueId: CORACAO_CORROMPIDO_ENTRY_DIALOGUE_ID,
     completionMissionId: CORACAO_CORROMPIDO_MISSION_ID,
@@ -457,7 +469,25 @@ export const CORACAO_CORROMPIDO_STAGE: StageModule = Object.freeze({
           type: 'exit.unlock' as const,
           exitId: CORACAO_CORROMPIDO_RETURN_EXIT_ID,
         }),
+        Object.freeze({
+          type: 'exit.unlock' as const,
+          exitId: CORACAO_CORROMPIDO_MAIN_EXIT_ID,
+        }),
         Object.freeze({ type: 'stage.complete' as const, exitId: CORACAO_CORROMPIDO_EXIT_ID }),
+      ]),
+    }),
+    Object.freeze({
+      id: 'event.aguas.coracao-corrompido.main-exit',
+      once: true,
+      when: 'stage.exit.requested' as const,
+      filter: Object.freeze({ field: 'exitId' as const, equals: CORACAO_CORROMPIDO_MAIN_EXIT_ID }),
+      condition: Object.freeze({
+        type: 'flag.equals' as const,
+        flag: CORACAO_CORROMPIDO_CLEANSED_FLAG,
+        value: true,
+      }),
+      commands: Object.freeze([
+        Object.freeze({ type: 'stage.complete' as const, exitId: CORACAO_CORROMPIDO_MAIN_EXIT_ID }),
       ]),
     }),
   ]),

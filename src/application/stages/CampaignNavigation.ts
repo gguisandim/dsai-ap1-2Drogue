@@ -42,6 +42,8 @@ export interface CampaignRunState {
    * canonicalized to an empty record.
    */
   readonly rewards: Readonly<Record<string, CampaignRewardRecord>>;
+  /** Optional v1 resource checkpoint for resuming the current stage occurrence. */
+  readonly playerResources?: CampaignPlayerResourcesSnapshot;
   /** Optional 9.6B snapshot. Legacy run saves omit it. */
   readonly composition?: CampaignCompositionSnapshot;
   /** Optional additive macro campaign progress. Legacy and pilot saves omit it. */
@@ -50,6 +52,13 @@ export interface CampaignRunState {
   readonly activeGraphContextId?: string;
   /** Inactive route contexts. Macro progress is intentionally not copied here. */
   readonly parkedGraphContexts?: Readonly<Record<string, CampaignGraphContextState>>;
+}
+
+export interface CampaignPlayerResourcesSnapshot {
+  readonly stageInstanceId: CampaignNodeId;
+  readonly hp: number;
+  readonly magic: number;
+  readonly halos: number;
 }
 
 export interface CampaignGraphContextState {
@@ -229,7 +238,8 @@ export type CampaignRouterFailureCode =
   | 'reward-not-found'
   | 'reward-not-claimable'
   | 'reward-already-claimed'
-  | 'reward-already-applied';
+  | 'reward-already-applied'
+  | 'player-resources-invalid';
 
 export interface CampaignRouterFailure {
   readonly code: CampaignRouterFailureCode;

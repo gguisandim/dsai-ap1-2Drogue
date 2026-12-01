@@ -97,6 +97,50 @@ function grantNarrativeAccess(state: SceneState): void {
 describe('GameScene macro campaign vertical slice', () => {
   afterEach(() => jest.restoreAllMocks());
 
+  it('restarts a player defeat within the same injected campaign occurrence', () => {
+    const { scene, state } = sceneShell();
+    const runtime = { campaignId: 'campaign.test', runId: 'run.test' };
+    const restart = jest.fn();
+    let restartScene: (() => void) | undefined;
+    Object.assign(state, {
+      injectedCampaignRuntime: runtime,
+      campaignRecoveryAttempt: 0,
+      isTransitioning: false,
+      playerDamageCooldown: 0,
+      currentLevelIndex: 6,
+      proceduralSeed: 'seed.test',
+      proceduralPresets: ['cathedral-intro'],
+      player: {
+        hp: 6,
+        halos: 321,
+        takeDamage: jest.fn(() => { state.player.hp = 0; }),
+        setVelocity: jest.fn(),
+        setActive: jest.fn(),
+      },
+      simulationBridge: { recordDamage: jest.fn() },
+      progression: { recordDamageTaken: jest.fn() },
+      levelBannerText: { setText: jest.fn(), setVisible: jest.fn() },
+      modularNarrativeSession: { save: jest.fn() },
+      time: {
+        delayedCall: jest.fn((_delay: number, callback: () => void) => {
+          restartScene = callback;
+        }),
+      },
+      scene: { restart },
+    });
+
+    state.damagePlayer(6);
+    restartScene?.();
+
+    expect(restart).toHaveBeenCalledWith(expect.objectContaining({
+      campaignRuntime: runtime,
+      campaignRecoveryAttempt: 0,
+      skipControls: true,
+      levelIndex: 6,
+      halos: 321,
+    }));
+  });
+
   it('keeps the new mode off by default and gives macro precedence over branching', () => {
     const legacy = sceneShell();
     legacy.scene.init();

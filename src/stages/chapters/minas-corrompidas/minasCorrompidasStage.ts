@@ -14,6 +14,7 @@ import { MINAS_PRESENTATION, MINAS_PRESENTATION_VARIANTS } from './visuals';
 export const MINAS_CORROMPIDAS_CHAPTER_ID = 'chapter.corrupted.minas';
 export const MINAS_CORROMPIDAS_REGION_ID = 'region.corrupted.minas';
 export const MINAS_CORROMPIDAS_EXIT_ID = 'exit.corrupted.minas.to-surface';
+export const MINAS_CORROMPIDAS_MAIN_EXIT_ID = 'exit.corrupted.minas.to-palacio';
 export const MINAS_CORROMPIDAS_MISSION_ID = 'mission.corrupted.minas.subsolo-da-divida';
 export const MINAS_CORROMPIDAS_ENCOUNTER_ID = 'encounter.corrupted.minas.core';
 export const MINAS_CORROMPIDAS_ENTRY_DIALOGUE_ID = 'dialogue.corrupted.minas.descent';
@@ -46,12 +47,20 @@ export const MINAS_CORROMPIDAS_STAGE: StageModule = Object.freeze({
     layout: Object.freeze({ kind: 'authored' as const }),
     presentation: MINAS_PRESENTATION,
     presentationVariants: MINAS_PRESENTATION_VARIANTS,
-    exits: Object.freeze([Object.freeze({
-      id: MINAS_CORROMPIDAS_EXIT_ID,
-      anchor: anchor(MINAS_CORROMPIDAS_EXIT),
-      targetStageId: 'campaign.complete' as const,
-      condition: Object.freeze({ type: 'flag.equals' as const, flag: MINAS_CORROMPIDAS_CORE_FLAG, value: true }),
-    })]),
+    exits: Object.freeze([
+      Object.freeze({
+        id: MINAS_CORROMPIDAS_EXIT_ID,
+        anchor: anchor(MINAS_CORROMPIDAS_EXIT),
+        targetStageId: 'campaign.complete' as const,
+        condition: Object.freeze({ type: 'flag.equals' as const, flag: MINAS_CORROMPIDAS_CORE_FLAG, value: true }),
+      }),
+      Object.freeze({
+        id: MINAS_CORROMPIDAS_MAIN_EXIT_ID,
+        anchor: anchor(MINAS_CORROMPIDAS_EXIT),
+        targetStageId: 'stage.final.palacio-do-credor',
+        condition: Object.freeze({ type: 'flag.equals' as const, flag: MINAS_CORROMPIDAS_CORE_FLAG, value: true }),
+      }),
+    ]),
     entryDialogueId: MINAS_CORROMPIDAS_ENTRY_DIALOGUE_ID,
     completionMissionId: MINAS_CORROMPIDAS_MISSION_ID,
     campaignCatalog: Object.freeze({
@@ -62,7 +71,7 @@ export const MINAS_CORROMPIDAS_STAGE: StageModule = Object.freeze({
       biomeIds: Object.freeze(['crypt']),
       difficulty: Object.freeze({ minimum: 6, maximum: 9 }),
       allowedActIds: Object.freeze(['act-3']),
-      maximumPhysicalExits: 1 as const,
+      maximumPhysicalExits: 2 as const,
       revisit: 'checkpoint' as const,
       requiredEventIds: Object.freeze([]),
       requiredBeatIds: Object.freeze([]),
@@ -178,11 +187,26 @@ export const MINAS_CORROMPIDAS_STAGE: StageModule = Object.freeze({
     Object.freeze({ id: MINAS_CORROMPIDAS_COMPLETION_EVENT_ID, once: true, when: 'mission.completed' as const, filter: Object.freeze({ field: 'missionId' as const, equals: MINAS_CORROMPIDAS_MISSION_ID }), commands: Object.freeze([
       Object.freeze({ type: 'flag.set' as const, flag: MINAS_CORROMPIDAS_CORE_FLAG, value: true }),
       Object.freeze({ type: 'exit.unlock' as const, exitId: MINAS_CORROMPIDAS_EXIT_ID }),
+      Object.freeze({ type: 'exit.unlock' as const, exitId: MINAS_CORROMPIDAS_MAIN_EXIT_ID }),
       Object.freeze({ type: 'reward.grant' as const, reward: Object.freeze({ type: 'progression.unlock' as const, contentId: MINAS_CORROMPIDAS_DISCOVERY_BEAT }), operationId: 'operation.corrupted.minas.creditor-ledger.v1' }),
     ]) }),
     Object.freeze({ id: MINAS_CORROMPIDAS_EXIT_EVENT_ID, once: true, when: 'stage.exit.requested' as const, filter: Object.freeze({ field: 'exitId' as const, equals: MINAS_CORROMPIDAS_EXIT_ID }), condition: Object.freeze({ type: 'flag.equals' as const, flag: MINAS_CORROMPIDAS_CORE_FLAG, value: true }), commands: Object.freeze([
       Object.freeze({ type: 'stage.complete' as const, exitId: MINAS_CORROMPIDAS_EXIT_ID }),
     ]) }),
+    Object.freeze({
+      id: 'event.corrupted.minas.main-exit',
+      once: true,
+      when: 'stage.exit.requested' as const,
+      filter: Object.freeze({ field: 'exitId' as const, equals: MINAS_CORROMPIDAS_MAIN_EXIT_ID }),
+      condition: Object.freeze({
+        type: 'flag.equals' as const,
+        flag: MINAS_CORROMPIDAS_CORE_FLAG,
+        value: true,
+      }),
+      commands: Object.freeze([
+        Object.freeze({ type: 'stage.complete' as const, exitId: MINAS_CORROMPIDAS_MAIN_EXIT_ID }),
+      ]),
+    }),
   ]),
 });
 

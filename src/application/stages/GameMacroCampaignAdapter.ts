@@ -2,6 +2,7 @@ import type { CampaignMacroDefinition, CampaignMacroLocation } from '../../stage
 import type {
   CampaignConfirmedTransition,
   CampaignNavigationView,
+  CampaignPlayerResourcesSnapshot,
   CampaignPreparedTransition,
   CampaignRewardClaim,
   CampaignRewardRecord,
@@ -37,6 +38,9 @@ export interface GameCampaignNavigationPort {
   reward(transitionId: string): CampaignRewardRecord | undefined;
   claimReward(transitionId: string): GameCampaignNavigationResult<CampaignRewardClaim>;
   acknowledgeReward(transitionId: string): GameCampaignNavigationResult<CampaignRewardClaim>;
+  persistPlayerResources?(
+    resources: CampaignPlayerResourcesSnapshot,
+  ): GameCampaignNavigationResult<void>;
 }
 
 export interface GameMacroCampaignLocationView {

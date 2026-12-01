@@ -20,6 +20,10 @@ export const MINAS_CORROMPIDAS_CHAPTER_MANIFEST: ChapterManifest = Object.freeze
   stageIds: Object.freeze([MINAS_CORROMPIDAS_STAGE_ID]),
   entryStageId: MINAS_CORROMPIDAS_STAGE_ID,
   visualResources: MINAS_VISUAL_RESOURCES,
+  dependencies: Object.freeze([Object.freeze({
+    chapterId: 'chapter.final.palacio-do-credor',
+    minimumRevision: 1,
+  })]),
   tags: Object.freeze(['region.corrupted.minas', 'amazon', 'authored', 'individual-only']),
 });
 

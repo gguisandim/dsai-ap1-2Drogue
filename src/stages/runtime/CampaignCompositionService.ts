@@ -281,9 +281,10 @@ function declaredExitsMatch(
   assignment: CampaignCompositionAssignment,
   entry: StageCatalogEntry,
 ): boolean {
-  if (assignment.declaredExits.length !== entry.exits.length) return false;
-  return assignment.declaredExits.every((exit, index) =>
-    exit.id === entry.exits[index].id && exit.targetStageId === entry.exits[index].targetStageId);
+  if (assignment.declaredExits.length > entry.exits.length) return false;
+  return assignment.declaredExits.every(exit =>
+    entry.exits.some(current => current.id === exit.id &&
+      current.targetStageId === exit.targetStageId));
 }
 
 function combinedAllowed(

@@ -23,6 +23,7 @@ import {
   MINAS_CORROMPIDAS_ENCOUNTER_ID,
   MINAS_CORROMPIDAS_EXIT,
   MINAS_CORROMPIDAS_EXIT_ID,
+  MINAS_CORROMPIDAS_MAIN_EXIT_ID,
   MINAS_CORROMPIDAS_HEIGHT,
   MINAS_CORROMPIDAS_LEDGER,
   MINAS_CORROMPIDAS_LEDGER_ID,
@@ -132,12 +133,20 @@ describe('Minas Corrompidas', () => {
   it('validates manifest, IDs, exits, NPCs and narrative through the real validator', () => {
     const diagnostics = new StageValidator().validateModule(MINAS_CORROMPIDAS_STAGE);
     expect(diagnostics.filter(item => item.severity === 'error')).toEqual([]);
-    expect(MINAS_CORROMPIDAS_STAGE.manifest.exits).toEqual([expect.objectContaining({
-      id: MINAS_CORROMPIDAS_EXIT_ID,
-      anchor: { kind: 'tile', x: MINAS_CORROMPIDAS_EXIT.x, y: MINAS_CORROMPIDAS_EXIT.y },
-      targetStageId: 'campaign.complete',
-      condition: { type: 'flag.equals', flag: MINAS_CORROMPIDAS_CORE_FLAG, value: true },
-    })]);
+    expect(MINAS_CORROMPIDAS_STAGE.manifest.exits).toEqual(expect.arrayContaining([
+      expect.objectContaining({
+        id: MINAS_CORROMPIDAS_EXIT_ID,
+        anchor: { kind: 'tile', x: MINAS_CORROMPIDAS_EXIT.x, y: MINAS_CORROMPIDAS_EXIT.y },
+        targetStageId: 'campaign.complete',
+        condition: { type: 'flag.equals', flag: MINAS_CORROMPIDAS_CORE_FLAG, value: true },
+      }),
+      expect.objectContaining({
+        id: MINAS_CORROMPIDAS_MAIN_EXIT_ID,
+        anchor: { kind: 'tile', x: MINAS_CORROMPIDAS_EXIT.x, y: MINAS_CORROMPIDAS_EXIT.y },
+        targetStageId: 'stage.final.palacio-do-credor',
+        condition: { type: 'flag.equals', flag: MINAS_CORROMPIDAS_CORE_FLAG, value: true },
+      }),
+    ]));
     expect(MINAS_CORROMPIDAS_STAGE.manifest.completionMissionId).toBe(MINAS_CORROMPIDAS_MISSION_ID);
     expect(MINAS_CORROMPIDAS_STAGE.manifest.entryDialogueId).toBeTruthy();
 

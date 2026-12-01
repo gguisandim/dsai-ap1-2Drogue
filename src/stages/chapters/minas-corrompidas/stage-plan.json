@@ -24,10 +24,11 @@
     { "id": "objective.corrupted.minas.find-nilo", "title": "Encontrar o vestígio de Nilo", "regionId": "region.corrupted.minas.galerias", "missionId": "mission.corrupted.minas.subsolo-da-divida", "dependsOn": ["objective.corrupted.minas.hear-maira"] },
     { "id": "objective.corrupted.minas.read-aquifer", "title": "Examinar o aquífero alterado", "regionId": "region.corrupted.minas.cavernas", "missionId": "mission.corrupted.minas.subsolo-da-divida", "dependsOn": ["objective.corrupted.minas.find-nilo"] },
     { "id": "objective.corrupted.minas.still-core", "title": "Interromper o Coração de Lastro", "regionId": "region.corrupted.minas.nucleo", "missionId": "mission.corrupted.minas.subsolo-da-divida", "dependsOn": ["objective.corrupted.minas.read-aquifer"] },
-    { "id": "objective.corrupted.minas.read-ledger", "title": "Registrar a prova sobre o Credor", "regionId": "region.corrupted.minas.revelacao", "missionId": "mission.corrupted.minas.subsolo-da-divida", "dependsOn": ["objective.corrupted.minas.still-core"], "unlocksExitIds": ["exit.corrupted.minas.to-surface"] }
+    { "id": "objective.corrupted.minas.read-ledger", "title": "Registrar a prova sobre o Credor", "regionId": "region.corrupted.minas.revelacao", "missionId": "mission.corrupted.minas.subsolo-da-divida", "dependsOn": ["objective.corrupted.minas.still-core"], "unlocksExitIds": ["exit.corrupted.minas.to-surface", "exit.corrupted.minas.to-palacio"] }
   ],
   "exitConditions": [
-    { "exitId": "exit.corrupted.minas.to-surface", "regionId": "region.corrupted.minas.revelacao", "requiresObjectiveIds": ["objective.corrupted.minas.read-ledger"] }
+    { "exitId": "exit.corrupted.minas.to-surface", "regionId": "region.corrupted.minas.revelacao", "requiresObjectiveIds": ["objective.corrupted.minas.read-ledger"] },
+    { "exitId": "exit.corrupted.minas.to-palacio", "regionId": "region.corrupted.minas.revelacao", "requiresObjectiveIds": ["objective.corrupted.minas.read-ledger"] }
   ],
   "encounters": [
     { "id": "encounter.corrupted.minas.core", "regionId": "region.corrupted.minas.nucleo", "archetypes": ["affinity", "applaud", "ranged", "miniboss", "boss"], "waveCount": 4 }

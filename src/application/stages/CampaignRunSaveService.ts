@@ -115,6 +115,9 @@ export function canonicalCampaignRunState(state: CampaignRunState): CampaignRunS
     nodeResumes: sortedRecord(state.nodeResumes),
     confirmedTransitionIds: [...state.confirmedTransitionIds],
     rewards: sortedRecord(state.rewards ?? {}),
+    ...(state.playerResources
+      ? { playerResources: cloneFrozen(state.playerResources) }
+      : {}),
     ...(state.composition
       ? { composition: canonicalCampaignCompositionSnapshot(state.composition) }
       : {}),
@@ -380,6 +383,17 @@ export function validateCampaignRunState(value: unknown): readonly CampaignRunDi
       ['state', 'nodeResumes', nodeId], nodeId);
     else validateResume(resume, node, graph, diagnostics, ['state', 'nodeResumes', nodeId]);
   });
+  if (value.playerResources !== undefined) {
+    const resources = value.playerResources;
+    if (!isRecord(resources) || resources.stageInstanceId !== value.currentNodeId ||
+      !integer(resources.hp) || resources.hp < 0 ||
+      typeof resources.magic !== 'number' || !Number.isFinite(resources.magic) || resources.magic < 0 ||
+      !integer(resources.halos) || resources.halos < 0) {
+      push(diagnostics, 'run.player-resources.invalid',
+        'Player resources must be non-negative integers for the current stage occurrence.',
+        ['state', 'playerResources']);
+    }
+  }
   if (value.status === 'completed') {
     const lastEdge = traversedValid
       ? edges.get(traversedEdgeIds[traversedEdgeIds.length - 1]) : undefined;

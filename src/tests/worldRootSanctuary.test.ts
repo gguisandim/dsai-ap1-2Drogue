@@ -82,6 +82,16 @@ class FakeVisual {
 }
 
 describe('Raiz do Mundo', () => {
+  it('registers the ground atlas as a four-frame spritesheet', () => {
+    const preload = readFileSync(join(
+      __dirname, '..', 'presentation', 'assets', 'bootWorldRootAssets.ts',
+    ), 'utf8');
+    expect(preload).toContain('scene.load.spritesheet(');
+    expect(preload).toContain('WORLD_ROOT_GROUND_ASSET.frameWidth');
+    expect(preload).toContain('WORLD_ROOT_GROUND_ASSET.frameHeight');
+    expect(preload).not.toContain("scene.load.image('world_root_ground'");
+  });
+
   it('keeps the generated monumental asset local, transparent-sized and traceable', () => {
     const path = join(__dirname, '..', 'assets', 'world-root', WORLD_ROOT_TEXTURE_ASSET.fileName);
     const bytes = readFileSync(path);

@@ -4,6 +4,7 @@ import {
   WORLD_ROOT_CANOPY_ASSET,
   WORLD_ROOT_ENTRANCE_ASSET,
   WORLD_ROOT_GROVE_ASSET,
+  WORLD_ROOT_GROUND_ASSET,
   WORLD_ROOT_PASSAGE_ASSET,
   WORLD_ROOT_STONE_ASSET,
   WORLD_ROOT_STREAM_ASSET,
@@ -44,7 +45,14 @@ const WORLD_ROOT_PASSAGE_URL = new URL(
 
 export function preloadWorldRootAssets(scene: Phaser.Scene): void {
   scene.load.image(WORLD_ROOT_TEXTURE_ASSET.textureKey, WORLD_ROOT_SANCTUARY_URL);
-  scene.load.image('world_root_ground', WORLD_ROOT_GROUND_URL);
+  scene.load.spritesheet(
+    WORLD_ROOT_GROUND_ASSET.textureKey,
+    WORLD_ROOT_GROUND_URL,
+    {
+      frameWidth: WORLD_ROOT_GROUND_ASSET.frameWidth,
+      frameHeight: WORLD_ROOT_GROUND_ASSET.frameHeight,
+    },
+  );
   scene.load.image(WORLD_ROOT_STONE_ASSET.textureKey, WORLD_ROOT_STONE_URL);
   scene.load.image(WORLD_ROOT_CANOPY_ASSET.textureKey, WORLD_ROOT_CANOPY_URL);
   scene.load.image(WORLD_ROOT_TRAIL_ASSET.textureKey, WORLD_ROOT_TRAIL_URL);
