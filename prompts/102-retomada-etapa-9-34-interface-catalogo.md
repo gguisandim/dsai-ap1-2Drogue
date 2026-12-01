@@ -61,7 +61,8 @@
   que encerrou forçadamente um worker, mas retornou código 0.
 - Auditoria dos registros e `git diff --check`: aprovados. Não há script de
   lint configurado.
-- Commit, push e verificação remota do Pages: pendentes.
+- Commit de implementação enviado à `main`; workflow 15 concluído com sucesso.
+  Página publicada e bundle responderam HTTP 200.
 
 ## Prompt efetivamente recebido
 

@@ -91,8 +91,11 @@ em 104 suítes. A contagem usa fontes TS/JS em `src` e `scripts`; testes em
   testes, validador do Pages (95 arquivos, 94 assets, 92 URLs), auditoria dos
   registros e `git diff --check`. Não há script de lint configurado. Jest
   terminou com código 0, mas avisou que forçou a saída de um worker.
-- Publicação no GitHub Pages: pendente do commit e push desta implementação;
-  verificar a execução do workflow e a URL publicada após o push.
+- Publicado no Pages a partir do commit `5c0c706`. O
+  [workflow 15](https://github.com/gguisandim/dsai-ap1-2Drogue/actions/runs/46565796974)
+  passou nos dois jobs (regressão, build/validação e deploy). A URL
+  [GitHub Pages](https://gguisandim.github.io/dsai-ap1-2Drogue/) retornou HTTP
+  200 e o bundle da aplicação também retornou HTTP 200 após a publicação.
 
 ### 9.33 Consolidação
 

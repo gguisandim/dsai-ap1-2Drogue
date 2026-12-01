@@ -20,8 +20,10 @@
   testes em 116 suítes. O Pages validou 95 arquivos, 94 assets e 92 URLs; a
   auditoria de segredos e `git diff --check` também passaram. Jest registrou
   aviso de encerramento forçado de um worker, apesar do código de saída 0. Não
-  há script de lint configurado. A publicação e a verificação do workflow
-  remoto ficam pendentes do commit/push; veja o
+  há script de lint configurado. O commit `5c0c706` foi enviado à `main`;
+  o [workflow 15](https://github.com/gguisandim/dsai-ap1-2Drogue/actions/runs/46565796974)
+  passou nos dois jobs. A [página publicada](https://gguisandim.github.io/dsai-ap1-2Drogue/)
+  e seu bundle responderam HTTP 200. Veja o
   [checkpoint](modernizacao-catalogo.md).
 
 ## 2026-11-30 — Etapa 9.33, consolidação do catálogo
