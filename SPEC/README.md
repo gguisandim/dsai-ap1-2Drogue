@@ -16,6 +16,7 @@ Cada arquivo descreve uma parte do sistema antes do código correspondente entra
 
 | Data | Parte |
 |---|---|
+| 2026-12-01 | [Identificação do build publicado no Pages](./2026-12-01-pages-build-identification.md) |
 | 2026-09-29 | [Visão geral](./2026-09-29-visao-geral.md) |
 | 2026-09-30 | [Combate de jogabilidade](./2026-09-30-combate-jogabilidade.md) |
 | 2026-10-01 | [Fases, loja e áudio](./2026-10-01-fases-loja-audio.md) |
