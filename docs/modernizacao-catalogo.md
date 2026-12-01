@@ -38,7 +38,7 @@ contém 27 capturas, incluindo oito variantes. A ordenação real é por
 - [x] 9.30 Átrio dos Ecos. Implementação validada.
 - [x] 9.31 Galeria Sombria. Implementação validada.
 - [x] 9.32 Santuário Proibido. Implementação validada.
-- [ ] 9.33 Consolidação
+- [x] 9.33 Consolidação. Implementação validada.
 
 ## Componentes e limites
 
@@ -60,6 +60,32 @@ contém 27 capturas, incluindo oito variantes. A ordenação real é por
 Base após a 9.22, 197.455 linhas de produção, 24.508 de testes e 1.243 testes
 em 104 suítes. A contagem usa fontes TS/JS em `src` e `scripts`; testes em
 `src/tests`. Documentação e assets são contabilizados à parte.
+
+### 9.33 Consolidação
+
+- As 19 fases carregam pelo fluxo de jogo individual. O mesmo fluxo carrega
+  as oito variantes explícitas. As 27 imagens do seletor são PNG de 460 × 250.
+  Dez resumos padrão mudaram; Torre do Relógio e Inferno passaram a usar as
+  capturas finais já versionadas nas evidências. As oito variantes seguem
+  com suas imagens anteriores.
+- Os dados legados das dez fases foram comparados com `f10163b`. As
+  diferenças ficam nas decorações. O teste fixa a assinatura de mapa,
+  adversários, emboscadas, itens, saídas e música, verifica a resolução de
+  dez atlas distintos e compara o mapa de sprites inimigos com a referência.
+  A operação não modificou os arquivos de entidades, combate, IA, simulação
+  ou progressão.
+- Os dez atlas SVG são arte original da operação. Os PNG foram renderizados
+  no jogo, usando também recursos existentes, cuja procedência continua no
+  [README](../README.md#créditos-e-licenças). O projeto não inclui licença
+  própria para sua arte original.
+- Fechamento com 199.173 linhas de produção (+1.718) e 25.479 de testes
+  (+971). As ampliações são usadas pelo jogo, World Lab e captura.
+- Validação final: 17 testes dirigidos, 1.268 testes em 115 suítes,
+  gates, build, validador do Pages, auditoria de segredos e diff.
+- Os resultados por fase medem a prévia WebGL estática. O custo de montagem
+  aumentou em várias composições e a Cripta apresentou variação entre
+  amostras. Combate, movimento, memória de GPU e homologação visual humana
+  continuam sem medição ou confirmação nesta operação.
 
 ### 9.27 Cripta das Bruxas
 
@@ -166,6 +192,9 @@ em 104 suítes. A contagem usa fontes TS/JS em `src` e `scripts`; testes em
 - Validação: 9 testes dirigidos na integração e 5 após o ajuste visual,
   1.267 testes em 114 suítes, gates, build, validador do Pages, auditoria
   de segredos e verificação de whitespace.
+- GitHub Pages confirmou `a6ba77e` por [execução manual do workflow
+  existente](https://github.com/gguisandim/dsai-ap1-2Drogue/actions/runs/46552021906).
+  O SHA-256 do PNG público coincidiu com o da captura final.
 
 ### 9.26 Inferno, lava e atmosfera
 

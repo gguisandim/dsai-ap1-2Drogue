@@ -1,5 +1,13 @@
 # Diário de desenvolvimento
 
+## 2026-11-30 — Etapa 9.33, consolidação do catálogo
+
+- O seletor usa as capturas finais da Torre do Relógio e do Inferno.
+  A regressão carrega as 19 fases e as oito variantes, valida os 27
+  PNG e verifica o gameplay e os sprites das dez fases contra a base.
+  O [checkpoint](modernizacao-catalogo.md) reúne as evidências,
+  a contagem de código e os limites das medições visuais.
+
 ## 2026-11-30 — Etapa 9.32, Santuário Proibido
 
 - A câmara da chave recebe inscrições em bronze, alvenaria com relevo e

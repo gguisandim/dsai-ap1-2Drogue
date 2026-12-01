@@ -8,14 +8,19 @@
 - Esforço: `desconhecido`
 - SPEC: `SPEC/2026-11-30-etapa-9-33-consolidacao-catalogo.md`
 - Commit: `pendente`
-- Execução: `pendente`
+- Execução: `17 testes dirigidos; 1268 testes em 115 suites em série; gates, build, Pages, inspeção dos PNG, auditoria e diff.`
 
 ## Arquivos modificados
 
 - `SPEC/2026-11-30-etapa-9-33-consolidacao-catalogo.md`
 - `SPEC/README.md`
 - `prompts/100-etapa-9-33-consolidacao-catalogo.md`
-
+- `docs/diario-de-desenvolvimento.md`
+- `docs/modernizacao-catalogo.md`
+- `src/assets/stage-summaries/level-05-clocktower--default.png`
+- `src/assets/stage-summaries/level-06-inferno--default.png`
+- `src/tests/stageSelectionPresentation.test.ts`
+- `src/tests/modernizedCatalog.test.ts`
 
 ## Prompt efetivamente recebido
 
