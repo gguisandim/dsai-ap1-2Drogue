@@ -1,5 +1,16 @@
 # Diário de desenvolvimento
 
+## 2026-11-30 — Retomada da Etapa 9.27, Cripta das Bruxas
+
+- O OpenCode deixou a SPEC, o ajuste de viewport e a implementação local
+  de cinco conjuntos decorativos. O Codex preservou os arquivos e concluiu
+  as capturas, a inspeção visual e a validação da retomada.
+- O teste de integração confirma os adversários legados e a preservação do
+  mapa, ondas e itens. A imagem final não apresenta as faixas retangulares
+  que motivaram a correção. A prévia que veio da sessão anterior foi guardada.
+- O [checkpoint](modernizacao-catalogo.md) registra a comparação de
+  desempenho. A aprovação visual humana permanece pendente.
+
 ## 2026-11-30 — Etapa 9.26, Inferno, lava e atmosfera
 
 - O Inferno recebeu um atlas próprio de obsidiana, basalto e magma, com piso,

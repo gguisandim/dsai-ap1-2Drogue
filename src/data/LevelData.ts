@@ -6,6 +6,7 @@ import { composeVigridDecorations } from './VigridEnvironment';
 import { composeColosseumDecorations } from './ColosseumEnvironment';
 import { composeClocktowerDecorations } from './ClocktowerEnvironment';
 import { composeInfernoDecorations } from './InfernoEnvironment';
+import { composeCryptDecorations } from './CryptEnvironment';
 // Hand-crafted level definitions for the Bayonetta-inspired roguelike.
 // Each level has a tile map (40 wide × 25 tall), enemy placements, item placements,
 // decorations, and metadata.
@@ -772,7 +773,7 @@ export const LEVEL_06_INFERNO: LevelDefinition = {
 // ═══════════════════════════════════════════════════════════════════
 // LEVEL 7 — THE WITCHES' CRYPT
 // ═══════════════════════════════════════════════════════════════════
-export const LEVEL_07_WITCHES_CRYPT: LevelDefinition = {
+const legacyWitchesCrypt: LevelDefinition = {
   id: 'level_07_witches_crypt',
   name: "The Witches' Crypt",
   description: 'A hidden underground mausoleum where the Umbra Witches once laid their dead. Dark magic still pulses through the stone.',
@@ -876,6 +877,11 @@ export const LEVEL_07_WITCHES_CRYPT: LevelDefinition = {
   ],
   parTime: 360,
   difficulty: 7,
+};
+
+export const LEVEL_07_WITCHES_CRYPT: LevelDefinition = {
+  ...legacyWitchesCrypt,
+  decorations: composeCryptDecorations(legacyWitchesCrypt),
 };
 
 // ═══════════════════════════════════════════════════════════════════

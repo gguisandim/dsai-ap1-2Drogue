@@ -32,7 +32,7 @@ contém 27 capturas, incluindo oito variantes. A ordenação real é por
 - [x] 9.24 Coliseu, composição setorial e ambiência espacial. Implementação validada.
 - [x] 9.25 Torre do Relógio, mecanismos ambientais sincronizados. Implementação validada.
 - [x] 9.26 Inferno, lava, atmosfera e qualidade. Implementação validada.
-- [ ] 9.27 Cripta das Bruxas, narrativa ambiental
+- [x] 9.27 Cripta das Bruxas, narrativa ambiental. Implementação validada.
 - [ ] 9.28 Limbo
 - [ ] 9.29 Ithavoll
 - [ ] 9.30 Átrio dos Ecos
@@ -60,6 +60,28 @@ contém 27 capturas, incluindo oito variantes. A ordenação real é por
 Base após a 9.22, 197.455 linhas de produção, 24.508 de testes e 1.243 testes
 em 104 suítes. A contagem usa fontes TS/JS em `src` e `scripts`; testes em
 `src/tests`. Documentação e assets são contabilizados à parte.
+
+### 9.27 Cripta das Bruxas
+
+- Checkpoint de retomada. A implementação de Inferno em `0a41e0a` já
+  estava na main remota. As SPECs locais `13b65e6` e `a6349a2` antecediam
+  a implementação não commitada da Cripta, incluindo renderização,
+  atlas, composição e testes. O diretório de evidências tinha uma
+  prévia. O PNG oficial da etapa ainda precisava ser atualizado.
+- O cenário usa cinco conjuntos narrativos decorativos, com 18 adereços
+  adicionais, 11 grupos de animação e 12 descritores de efeitos. A
+  apresentação dos adversários resolve para a referência legada integral.
+- [Antes](evidence/etapa-9-27/antes.png) ·
+  [Depois](../src/assets/stage-summaries/level-07-witches-crypt--default.png).
+  Três amostras WebGL por configuração. Montagem mediana 12,9 → 100,5 ms,
+  heap JS 45,90 → 45,43 MiB e frame mediano 16,7 ms em ambas. A amostra
+  moderna variou de 14,9 a 60,0 FPS médios, com p95 entre 17,0 e 400,2 ms.
+  O legado também teve um outlier (36,5 FPS médios). A dispersão impede
+  uma conclusão sobre FPS sustentado. A versão moderna montou 1.083
+  objetos, com 34 de 43 efeitos ativos, sem medição de combate ou GPU.
+- 20 testes dirigidos e 1.262 testes em 109 suítes. Build, gates e
+  validação do Pages aprovados. A prévia anterior foi preservada em
+  [previa-opencode.png](evidence/etapa-9-27/previa-opencode.png).
 
 ### 9.26 Inferno, lava e atmosfera
 

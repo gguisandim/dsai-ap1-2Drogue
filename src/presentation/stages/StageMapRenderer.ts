@@ -307,17 +307,21 @@ export class StageMapRenderer {
 
     if (presentation.environment) {
       const environment = presentation.environment;
-      const width = scene.cameras.main.width;
-      const height = scene.cameras.main.height;
+      const camera = scene.cameras.main;
+      const zoom = camera.zoom > 0 ? camera.zoom : 1;
+      const width = camera.width / zoom;
+      const height = camera.height / zoom;
       const ambientOpacity = Math.min(0.3, Math.max(0, (1 - environment.lightIntensity) * 0.35));
       if (ambientOpacity > 0) {
         environmentObjects.push(scene.add.rectangle(
-          width / 2, height / 2, width, height, environment.ambientColor, ambientOpacity,
+          camera.width / 2, camera.height / 2, width, height,
+          environment.ambientColor, ambientOpacity,
         ).setScrollFactor(0).setDepth(3));
       }
       if (environment.fog && environment.fog.opacity > 0) {
         environmentObjects.push(scene.add.rectangle(
-          width / 2, height / 2, width, height, environment.fog.color, environment.fog.opacity,
+          camera.width / 2, camera.height / 2, width, height,
+          environment.fog.color, environment.fog.opacity,
         ).setScrollFactor(0).setDepth(environment.fog.depth));
       }
     }

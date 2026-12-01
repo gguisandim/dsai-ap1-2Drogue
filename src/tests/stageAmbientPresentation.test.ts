@@ -188,7 +188,9 @@ describe('stage audio and environment presentation', () => {
 
   it('renders ambient light and fog below entities without adding collision bodies', () => {
     const loaded = loadIgapo();
-    const rectangles: Array<{ depth?: number; alpha: number; color: number }> = [];
+    const rectangles: Array<{
+      width: number; height: number; depth?: number; alpha: number; color: number;
+    }> = [];
     const makeVisual = () => ({
       x: 0, y: 0,
       setTint() { return this; }, setAlpha() { return this; }, setDepth() { return this; },
@@ -199,12 +201,12 @@ describe('stage audio and environment presentation', () => {
     });
     const scene = {
       textures: { exists: () => true, getFrame: () => ({}) }, anims: { exists: () => true },
-      cameras: { main: { width: 1280, height: 720 } },
+      cameras: { main: { width: 1280, height: 720, zoom: 0.5 } },
       add: {
         image: jest.fn(makeVisual),
-        rectangle: jest.fn((_x: number, _y: number, _w: number, _h: number, color: number, alpha: number) => {
+        rectangle: jest.fn((_x: number, _y: number, width: number, height: number, color: number, alpha: number) => {
           const rectangle = {
-            color, alpha, depth: undefined as number | undefined,
+            width, height, color, alpha, depth: undefined as number | undefined,
             setScrollFactor() { return this; },
             setDepth(value: number) { this.depth = value; return this; },
             setRotation() { return this; }, once() { return this; },
@@ -223,8 +225,8 @@ describe('stage audio and environment presentation', () => {
     );
     expect(result.environmentObjects.length).toBeGreaterThan(150);
     expect(rectangles.slice(0, 2)).toEqual([
-      expect.objectContaining({ color: 0x1d4a3f, depth: 3 }),
-      expect.objectContaining({ color: 0x173f3c, alpha: 0.14, depth: 4 }),
+      expect.objectContaining({ width: 2560, height: 1440, color: 0x1d4a3f, depth: 3 }),
+      expect.objectContaining({ width: 2560, height: 1440, color: 0x173f3c, alpha: 0.14, depth: 4 }),
     ]);
     expect(rectangles.slice(0, 2).every(rectangle => (rectangle.depth ?? 0) < 5)).toBe(true);
     expect(scene.tweens.add).toHaveBeenCalled();
