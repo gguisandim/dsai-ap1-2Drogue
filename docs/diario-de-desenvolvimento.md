@@ -1,5 +1,12 @@
 # Diário de desenvolvimento
 
+## 2026-11-30 — Etapa 9.29, Torre de Ithavoll
+
+- Piso e alvenaria dourados, feixes pulsantes, estrelas e selo animado
+  organizam a composição da sala. A definição legada de gameplay
+  permanece integral. A captura e as amostras estão vinculadas no
+  [checkpoint](modernizacao-catalogo.md).
+
 ## 2026-11-30 — Etapa 9.28, Travessia do Limbo
 
 - Mármore lascado e balizas ciano marcam as pontes. O vazio ganhou textura

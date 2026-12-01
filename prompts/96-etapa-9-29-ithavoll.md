@@ -8,13 +8,23 @@
 - Esforço: `desconhecido`
 - SPEC: `SPEC/2026-11-30-etapa-9-29-ithavoll.md`
 - Commit: `pendente`
-- Execução: `pendente`
+- Execução: `9 testes dirigidos, 1.264 testes em 111 suítes, build, gates, validação Pages, auditoria de segredos, git diff --check e seis amostras WebGL aprovados`
 
 ## Arquivos modificados
 
 - `SPEC/2026-11-30-etapa-9-29-ithavoll.md`
 - `SPEC/README.md`
 - `prompts/96-etapa-9-29-ithavoll.md`
+- `docs/diario-de-desenvolvimento.md`
+- `docs/modernizacao-catalogo.md`
+- `docs/evidence/etapa-9-29/antes.png`
+- `src/assets/ithavoll/celestial.svg`
+- `src/assets/stage-summaries/level-10-ithavoll--default.png`
+- `src/devtools/stage-summary-capture/StageSummaryCaptureScene.ts`
+- `src/scenes/BootScene.ts`
+- `src/stages/compatibility/LegacyStageAdapter.ts`
+- `src/stages/compatibility/IthavollPresentation.ts`
+- `src/tests/ithavollEnvironment.test.ts`
 
 
 ## Prompt efetivamente recebido

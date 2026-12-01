@@ -1,7 +1,8 @@
 import { CORRIDOR_LEVEL } from '../../data/CorridorLevelData';
 import {
   ALL_LEVELS, LEVEL_01_VESTIBULE, LEVEL_02_NAVE, LEVEL_03_VIGRID_STREETS, LEVEL_04_COLOSSEUM,
-  LEVEL_05_CLOCKTOWER, LEVEL_06_INFERNO, LEVEL_07_WITCHES_CRYPT, LEVEL_09_LIMBO, LevelDefinition,
+  LEVEL_05_CLOCKTOWER, LEVEL_06_INFERNO, LEVEL_07_WITCHES_CRYPT, LEVEL_09_LIMBO,
+  LEVEL_10_ITHAVOLL, LevelDefinition,
 } from '../../data/LevelData';
 import { VERSE_SECTIONS } from '../../data/VerseLevelData';
 import type { ChapterId, ChapterManifest, StageId, StageModule, StagePresentationDefinition } from '../contracts';
@@ -15,6 +16,7 @@ import { CLOCKTOWER_PRESENTATION, CLOCKTOWER_VISUAL_RESOURCES } from './Clocktow
 import { INFERNO_PRESENTATION, INFERNO_VISUAL_RESOURCES } from './InfernoPresentation';
 import { CRYPT_PRESENTATION, CRYPT_VISUAL_RESOURCES } from './CryptPresentation';
 import { LIMBO_PRESENTATION, LIMBO_VISUAL_RESOURCES } from './LimboPresentation';
+import { ITHAVOLL_PRESENTATION, ITHAVOLL_VISUAL_RESOURCES } from './IthavollPresentation';
 
 interface LegacyChapterRegistration {
   readonly chapter: ChapterManifest;
@@ -35,7 +37,7 @@ const UNMIGRATED_LEGACY_LEVELS = ALL_LEVELS.filter(level => !migratedLegacyStage
 const LEGACY_LEVEL_VISUAL_PACKS = [
   VESTIBULE_VISUAL_RESOURCES, NAVE_VISUAL_RESOURCES, VIGRID_VISUAL_RESOURCES,
   COLOSSEUM_VISUAL_RESOURCES, CLOCKTOWER_VISUAL_RESOURCES, INFERNO_VISUAL_RESOURCES,
-  CRYPT_VISUAL_RESOURCES, LIMBO_VISUAL_RESOURCES,
+  CRYPT_VISUAL_RESOURCES, LIMBO_VISUAL_RESOURCES, ITHAVOLL_VISUAL_RESOURCES,
 ];
 const LEGACY_LEVEL_VISUAL_RESOURCES = {
   textures: LEGACY_LEVEL_VISUAL_PACKS.flatMap(pack => pack.textures),
@@ -63,6 +65,7 @@ const LEGACY_PRESENTATIONS = new Map<string, StagePresentationDefinition>([
   [LEVEL_06_INFERNO.id, INFERNO_PRESENTATION],
   [LEVEL_07_WITCHES_CRYPT.id, CRYPT_PRESENTATION],
   [LEVEL_09_LIMBO.id, LIMBO_PRESENTATION],
+  [LEVEL_10_ITHAVOLL.id, ITHAVOLL_PRESENTATION],
 ]);
 
 export function createLegacyStageModule(

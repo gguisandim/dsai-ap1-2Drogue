@@ -34,7 +34,7 @@ contém 27 capturas, incluindo oito variantes. A ordenação real é por
 - [x] 9.26 Inferno, lava, atmosfera e qualidade. Implementação validada.
 - [x] 9.27 Cripta das Bruxas, narrativa ambiental. Implementação validada.
 - [x] 9.28 Limbo. Implementação validada.
-- [ ] 9.29 Ithavoll
+- [x] 9.29 Ithavoll. Implementação validada.
 - [ ] 9.30 Átrio dos Ecos
 - [ ] 9.31 Galeria Sombria
 - [ ] 9.32 Santuário Proibido
@@ -100,6 +100,22 @@ em 104 suítes. A contagem usa fontes TS/JS em `src` e `scripts`; testes em
   25 de 29 efeitos ativos e três grupos de animação. Sem medição em combate.
 - 9 testes dirigidos e 1.263 testes em 110 suítes. Build, gates, validação
   do Pages, auditoria de segredos e whitespace aprovados.
+- Publicada em `dc7f736`. [Deploy do Limbo](https://github.com/gguisandim/dsai-ap1-2Drogue/actions/runs/46545017236).
+
+### 9.29 Torre de Ithavoll
+
+- [SPEC](../SPEC/2026-11-30-etapa-9-29-ithavoll.md) ·
+  [Antes](evidence/etapa-9-29/antes.png) ·
+  [Depois](../src/assets/stage-summaries/level-10-ithavoll--default.png).
+- O atlas dourado, os feixes e a rotação do selo preservam
+  integralmente o `LevelDefinition` original. O registro de adversários
+  continua legado e a cena não introduz encontros.
+- Três amostras WebGL por configuração. Montagem mediana 13,0 → 20,1 ms,
+  heap JS 45,24 → 45,86 MiB, frame mediano 16,7 ms, p95 16,9 ms e
+  FPS médio mediano perto de 60 nas duas apresentações. A configuração
+  final montou 1.040 objetos, 20 de 22 efeitos ativos e três animações.
+- 9 testes dirigidos e 1.264 testes em 111 suítes. Build, gates, validação
+  Pages, auditoria de segredos e whitespace aprovados.
 
 ### 9.26 Inferno, lava e atmosfera
 
