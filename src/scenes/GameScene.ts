@@ -45,6 +45,7 @@ import type {
 import {
   LEGACY_RESOLVED_NPC_SPRITE,
   LEGACY_RESOLVED_STAGE_PRESENTATION,
+  resolveLegacyVersePresentation,
   StageEncounterResolver,
 } from '../stages';
 import type {
@@ -1129,7 +1130,8 @@ export class GameScene extends Phaser.Scene {
   private buildMapFromDefinition(level: LevelDefinition): void {
     const loaded = [this.modularLoadedStage, this.macroLoadedStage]
       .find(stage => stage?.level.id === level.id);
-    this.activeStagePresentation = loaded?.presentation ?? LEGACY_RESOLVED_STAGE_PRESENTATION;
+    this.activeStagePresentation = loaded?.presentation ?? resolveLegacyVersePresentation(level) ??
+      LEGACY_RESOLVED_STAGE_PRESENTATION;
     void SoundManager.applyStageAudio(this.activeStagePresentation.audio);
     const rendered = (this.stageMapRenderer ?? new StageMapRenderer()).render(
       this,

@@ -7,6 +7,8 @@ import {
 import { VERSE_SECTIONS } from '../../data/VerseLevelData';
 import type { ChapterId, ChapterManifest, StageId, StageModule, StagePresentationDefinition } from '../contracts';
 import { StageRegistry } from '../runtime/StageRegistry';
+import { StageVisualRegistry } from '../runtime/StageVisualRegistry';
+import { ATRIUM_VISUALS } from './AtriumPresentation';
 import { PASSAGE_PRESENTATION, PASSAGE_VISUAL_RESOURCES } from './PassagePresentation';
 import { VESTIBULE_PRESENTATION, VESTIBULE_VISUAL_RESOURCES } from './VestibulePresentation';
 import { NAVE_PRESENTATION, NAVE_VISUAL_RESOURCES } from './NavePresentation';
@@ -50,7 +52,7 @@ const LEGACY_LEVEL_VISUAL_RESOURCES = {
 };
 
 const LEGACY_CHAPTER_DEFINITIONS: readonly LegacyChapterDefinition[] = [
-  { id: 'legacy.verse', title: 'Legacy Verse Sections', levels: VERSE_SECTIONS },
+  { id: 'legacy.verse', title: 'Legacy Verse Sections', levels: VERSE_SECTIONS, visualResources: ATRIUM_VISUALS.resources },
   { id: 'legacy.levels', title: 'Legacy Authored Levels', levels: UNMIGRATED_LEGACY_LEVELS, visualResources: LEGACY_LEVEL_VISUAL_RESOURCES },
   { id: 'legacy.corridor', title: 'Legacy Forgotten Passage', levels: [CORRIDOR_LEVEL], visualResources: PASSAGE_VISUAL_RESOURCES },
 ];
@@ -66,6 +68,7 @@ const LEGACY_PRESENTATIONS = new Map<string, StagePresentationDefinition>([
   [LEVEL_07_WITCHES_CRYPT.id, CRYPT_PRESENTATION],
   [LEVEL_09_LIMBO.id, LIMBO_PRESENTATION],
   [LEVEL_10_ITHAVOLL.id, ITHAVOLL_PRESENTATION],
+  ['verse_01_atrium', ATRIUM_VISUALS.presentation],
 ]);
 
 export function createLegacyStageModule(
@@ -123,4 +126,16 @@ export function registerLegacyStages(registry: StageRegistry): void {
   LEGACY_CHAPTER_DEFINITIONS
     .map(createLegacyChapterRegistration)
     .forEach(({ chapter, stages }) => registry.registerChapter(chapter, stages));
+}
+
+export function resolveLegacyVersePresentation(level: LevelDefinition) {
+  const verse = LEGACY_CHAPTER_DEFINITIONS.find(definition => definition.id === 'legacy.verse');
+  if (!verse || !LEGACY_PRESENTATIONS.has(level.id)) return undefined;
+  const registration = createLegacyChapterRegistration(verse);
+  const module = registration.stages.find(stage => stage.manifest.id === level.id);
+  if (!module) return undefined;
+  const visuals = new StageVisualRegistry();
+  visuals.registerChapter(registration.chapter);
+  const result = visuals.resolve(module.manifest, level, []);
+  return result.ok ? result.value : undefined;
 }

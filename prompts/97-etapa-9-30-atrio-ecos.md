@@ -8,13 +8,28 @@
 - Esforço: `desconhecido`
 - SPEC: `SPEC/2026-11-30-etapa-9-30-atrio-ecos.md`
 - Commit: `pendente`
-- Execução: `pendente`
+- Execução: `9 testes dirigidos, 1.265 testes em 112 suítes, build, gates, validação Pages, auditoria de segredos, git diff --check e seis amostras WebGL`
 
 ## Arquivos modificados
 
 - `SPEC/2026-11-30-etapa-9-30-atrio-ecos.md`
 - `SPEC/README.md`
 - `prompts/97-etapa-9-30-atrio-ecos.md`
+- `docs/diario-de-desenvolvimento.md`
+- `docs/modernizacao-catalogo.md`
+- `docs/evidence/etapa-9-30/antes.png`
+- `src/assets/verse/atrium.svg`
+- `src/assets/stage-summaries/verse-01-atrium--default.png`
+- `src/data/VerseEnvironment.ts`
+- `src/data/VerseLevelData.ts`
+- `src/devtools/stage-summary-capture/StageSummaryCaptureScene.ts`
+- `src/scenes/BootScene.ts`
+- `src/scenes/GameScene.ts`
+- `src/stages/compatibility/AtriumPresentation.ts`
+- `src/stages/compatibility/LegacyStageAdapter.ts`
+- `src/stages/compatibility/VerseVisualPack.ts`
+- `src/stages/index.ts`
+- `src/tests/atriumEnvironment.test.ts`
 
 
 ## Prompt efetivamente recebido

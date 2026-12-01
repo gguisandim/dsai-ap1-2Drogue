@@ -35,7 +35,7 @@ contém 27 capturas, incluindo oito variantes. A ordenação real é por
 - [x] 9.27 Cripta das Bruxas, narrativa ambiental. Implementação validada.
 - [x] 9.28 Limbo. Implementação validada.
 - [x] 9.29 Ithavoll. Implementação validada.
-- [ ] 9.30 Átrio dos Ecos
+- [x] 9.30 Átrio dos Ecos. Implementação validada.
 - [ ] 9.31 Galeria Sombria
 - [ ] 9.32 Santuário Proibido
 - [ ] 9.33 Consolidação
@@ -116,6 +116,21 @@ em 104 suítes. A contagem usa fontes TS/JS em `src` e `scripts`; testes em
   final montou 1.040 objetos, 20 de 22 efeitos ativos e três animações.
 - 9 testes dirigidos e 1.264 testes em 111 suítes. Build, gates, validação
   Pages, auditoria de segredos e whitespace aprovados.
+
+### 9.30 Átrio dos Ecos
+
+- [SPEC](../SPEC/2026-11-30-etapa-9-30-atrio-ecos.md) ·
+  [Antes](evidence/etapa-9-30/antes.png) ·
+  [Depois](../src/assets/stage-summaries/verse-01-atrium--default.png).
+- O pacote de apresentação e a composição com reservas atendem a primeira
+  seção. O fluxo legado direto usa a mesma resolução visual do seletor.
+  A porta leste e os adversários mantêm os dados de origem.
+- Em três amostras WebGL por configuração, montagem mediana 29,8 → 47,9 ms,
+  heap JS 46,89 → 45,37 MiB, frame mediano 16,7 ms em ambas. A versão
+  atual montou 1.023 objetos e 15 efeitos ativos, com atividade variável
+  entre amostras de FPS. Sem medição em combate.
+- 9 testes dirigidos e 1.265 testes em 112 suítes. Build, gates, Pages,
+  auditoria de segredos e whitespace aprovados.
 
 ### 9.26 Inferno, lava e atmosfera
 

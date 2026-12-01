@@ -1,5 +1,12 @@
 # Diário de desenvolvimento
 
+## 2026-11-30 — Etapa 9.30, Átrio dos Ecos
+
+- Pedra verde, bronze e placas memoriais marcam a primeira câmara. O
+  adaptador resolve as mesmas texturas e efeitos no seletor e na travessia
+  direta, preservando as portas, adversários e itens. O pacote e o
+  compositor ficam disponíveis para Galeria e Santuário.
+
 ## 2026-11-30 — Etapa 9.29, Torre de Ithavoll
 
 - Piso e alvenaria dourados, feixes pulsantes, estrelas e selo animado

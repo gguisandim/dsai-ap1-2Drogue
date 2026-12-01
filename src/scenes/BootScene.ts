@@ -72,6 +72,9 @@ export class BootScene extends Phaser.Scene {
     this.load.spritesheet('ithavoll_celestial', new URL('../assets/ithavoll/celestial.svg', import.meta.url).href, {
       frameWidth: 32, frameHeight: 32,
     });
+    this.load.spritesheet('verse_atrium_stone', new URL('../assets/verse/atrium.svg', import.meta.url).href, {
+      frameWidth: 32, frameHeight: 32,
+    });
     if (!this.isStageSummaryCaptureRequested()) preloadStageSummaryAssets(this);
   }
 

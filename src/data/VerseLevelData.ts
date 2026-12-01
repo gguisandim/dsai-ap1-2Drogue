@@ -4,6 +4,8 @@
 // ambush waves.
 
 import { LevelDefinition } from './LevelData';
+import { applyVerseEnvironment } from './VerseEnvironment';
+import type { EnvironmentalRegion } from './composeEnvironmentalDecorations';
 
 function baseMap(width = 40, height = 25): number[][] {
   return Array.from({ length: height }, () => Array<number>(width).fill(1));
@@ -43,7 +45,7 @@ function sectionC(): number[][] {
   return map;
 }
 
-export const VERSE_SECTIONS: LevelDefinition[] = [
+const legacyVerseSections: LevelDefinition[] = [
   {
     id: 'verse_01_atrium',
     name: 'Átrio dos Ecos',
@@ -146,3 +148,19 @@ export const VERSE_SECTIONS: LevelDefinition[] = [
     difficulty: 4,
   },
 ];
+
+const verseRegions: Readonly<Record<string, readonly EnvironmentalRegion[]>> = {
+  verse_01_atrium: [
+    { id: 'verse.atrium.entry', bounds: [3, 3, 11, 3], tiles: [0], adjacentTo: [1], minimumSpacing: 2,
+      props: [{ type: 'verse.atrium.lamp' }, { type: 'verse.atrium.inscription' }] },
+    { id: 'verse.atrium.memorial', bounds: [21, 4, 29, 4], tiles: [0], adjacentTo: [1], minimumSpacing: 2,
+      props: [{ type: 'verse.atrium.monument' }, { type: 'verse.atrium.lamp' }, { type: 'verse.atrium.inscription' }] },
+    { id: 'verse.atrium.far-wall', bounds: [21, 12, 29, 12], tiles: [0], adjacentTo: [1], minimumSpacing: 2,
+      props: [{ type: 'verse.atrium.monument', flipX: true }, { type: 'verse.atrium.lamp' }] },
+  ],
+};
+
+export const VERSE_SECTIONS = legacyVerseSections.map(level => {
+  const regions = verseRegions[level.id];
+  return regions ? applyVerseEnvironment(level, regions) : level;
+});
