@@ -14,6 +14,7 @@ import type {
   CampaignNavigationResult,
   CampaignNavigationSnapshot,
   CampaignNavigationView,
+  CampaignPlayerResourcesSnapshot,
   CampaignPreparedTransition,
   CampaignRewardClaim,
   CampaignRewardRecord,
@@ -135,6 +136,38 @@ export class CampaignRouter {
 
   public state(): CampaignRunState {
     return this.stateValue;
+  }
+
+  public persistPlayerResources(
+    resources: CampaignPlayerResourcesSnapshot,
+  ): CampaignNavigationResult<void> {
+    if (this.busy || this.preparation) return this.failure(
+      'transition-in-progress', 'Player resources cannot be saved during a transition.',
+      resources.stageInstanceId, 'unchanged',
+    );
+    if (this.stateValue.status !== 'active' ||
+      resources.stageInstanceId !== this.stateValue.currentNodeId ||
+      !Number.isInteger(resources.hp) || resources.hp < 0 ||
+      !Number.isFinite(resources.magic) || resources.magic < 0 ||
+      !Number.isInteger(resources.halos) || resources.halos < 0) {
+      return this.failure(
+        'player-resources-invalid', 'Player resource checkpoint does not match the active stage.',
+        resources.stageInstanceId, 'unchanged',
+      );
+    }
+    const candidate = canonicalCampaignRunState({
+      ...this.stateValue,
+      playerResources: Object.freeze({ ...resources }),
+    });
+    const persisted = this.persist(
+      candidate,
+      this.stateValue,
+      'Player resource checkpoint was rolled back after run persistence failed.',
+      resources.stageInstanceId,
+    );
+    if (!persisted.ok) return Object.freeze({ ok: false as const, error: persisted.error });
+    this.stateValue = candidate;
+    return this.success(undefined);
   }
 
   public setAccess(access: CampaignRouteAccess): void {
@@ -611,6 +644,9 @@ export class CampaignRouter {
           status: 'pending',
         },
       },
+      playerResources: targetId || edge.targetNodeId === 'campaign.complete'
+        ? undefined
+        : this.stateValue.playerResources,
     });
   }
 

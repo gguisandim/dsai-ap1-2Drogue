@@ -9,6 +9,8 @@ import { CharacterCreatorScene } from './scenes/CharacterCreatorScene';
 import { SettingsScene } from './scenes/SettingsScene';
 import { CatalogScene } from './scenes/CatalogScene';
 import { EditorScene } from './scenes/EditorScene';
+import { CampaignCompletionScene } from './scenes/CampaignCompletionScene';
+import { CreditsScene } from './scenes/CreditsScene';
 
 const config: Phaser.Types.Core.GameConfig = {
   type: Phaser.AUTO,
@@ -31,6 +33,8 @@ const config: Phaser.Types.Core.GameConfig = {
     SettingsScene,
     CatalogScene,
     EditorScene,
+    CampaignCompletionScene,
+    CreditsScene,
     GameScene,
   ],
   physics: {
