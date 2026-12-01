@@ -43,7 +43,7 @@ function prepareTransitionScene(state: SceneState): void {
       })),
     },
     player: {
-      halos: 100,
+      hp: 5, magic: 50, halos: 100,
       addHalos: jest.fn(), setPosition: jest.fn(), setVelocity: jest.fn(),
       setVisible: jest.fn(), setActive: jest.fn(), setAlpha: jest.fn(),
       resetResourcesForNextStage: jest.fn(),

@@ -20,6 +20,10 @@ export const VEILED_GARDENS_CHAPTER_MANIFEST: ChapterManifest = Object.freeze({
   stageIds: Object.freeze([VEILED_GARDENS_STAGE_ID]),
   entryStageId: VEILED_GARDENS_STAGE_ID,
   visualResources: VEILED_GARDENS_VISUAL_RESOURCES,
+  dependencies: Object.freeze([Object.freeze({
+    chapterId: 'chapter.corrupted.minas',
+    minimumRevision: 1,
+  })]),
   tags: Object.freeze(['route.floresta', 'region.floresta.flores', 'amazon', 'authored']),
 });
 

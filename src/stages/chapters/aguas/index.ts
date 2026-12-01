@@ -25,10 +25,16 @@ export const AGUAS_CHAPTER_MANIFEST: ChapterManifest = Object.freeze({
   ]),
   entryStageId: IGAPO_DAS_MEMORIAS_STAGE_ID,
   visualResources: AGUAS_VISUAL_RESOURCES,
-  dependencies: Object.freeze([Object.freeze({
-    chapterId: 'legacy.verse',
-    minimumRevision: 1,
-  })]),
+  dependencies: Object.freeze([
+    Object.freeze({
+      chapterId: 'legacy.verse',
+      minimumRevision: 1,
+    }),
+    Object.freeze({
+      chapterId: 'chapter.floresta.flores-veladas',
+      minimumRevision: 2,
+    }),
+  ]),
   capabilities: Object.freeze([
     Object.freeze({
       id: 'navigation.physical-exit', category: 'navigation' as const,

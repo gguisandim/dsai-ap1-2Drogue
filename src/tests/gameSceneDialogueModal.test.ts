@@ -111,4 +111,64 @@ describe('GameScene dialogue modal integration', () => {
     expect(updateWorldInteraction).not.toHaveBeenCalled();
     expect(state.simulationBridge.advance).not.toHaveBeenCalled();
   });
+
+  it('lets the real controls guide dismiss its top-level interactive backdrop', () => {
+    const { scene, state } = sceneShell();
+    let dismiss: (() => void) | undefined;
+    const background: SceneState = {
+      setStrokeStyle: jest.fn(function (this: SceneState) { return this; }),
+      setScrollFactor: jest.fn(function (this: SceneState) { return this; }),
+      setDepth: jest.fn(function (this: SceneState) { return this; }),
+      setInteractive: jest.fn(function (this: SceneState) { return this; }),
+      once: jest.fn((_event: string, callback: () => void) => {
+        dismiss = callback;
+        return background;
+      }),
+      destroy: jest.fn(),
+    };
+    const panel = {
+      setScrollFactor: jest.fn(function (this: SceneState) { return this; }),
+      setDepth: jest.fn(function (this: SceneState) { return this; }),
+      add: jest.fn(),
+      destroy: jest.fn(),
+    };
+    const text = { setOrigin: jest.fn(function (this: SceneState) { return this; }) };
+    Object.assign(state, {
+      add: {
+        rectangle: jest.fn(() => background),
+        container: jest.fn(() => panel),
+        text: jest.fn(() => text),
+      },
+      player: {
+        combatInputEnabled: true,
+        heroClass: {
+          accentColor: 0xffcc88,
+          name: 'Guardião',
+          title: 'Guardião do Cerne',
+          weaponName: 'Lâmina',
+          specialName: 'Invocação',
+          specialDescription: 'Protege a floresta.',
+        },
+      },
+      physics: { world: { pause: jest.fn(), resume: jest.fn() } },
+      simulationBridge: { setPaused: jest.fn() },
+    });
+
+    state.showControlsGuide();
+
+    expect(state.add.rectangle).toHaveBeenCalledWith(640, 390, 680, 330, 0x100b18, 0.96);
+    expect(background.setInteractive).toHaveBeenCalledWith({ useHandCursor: true });
+    expect(panel.add).toHaveBeenCalledWith(expect.not.arrayContaining([background]));
+    expect(state.physics.world.pause).toHaveBeenCalledTimes(1);
+    expect(dismiss).toBeDefined();
+
+    dismiss?.();
+
+    expect(background.destroy).toHaveBeenCalledTimes(1);
+    expect(panel.destroy).toHaveBeenCalledWith(true);
+    expect(state.controlsGuideOpen).toBe(false);
+    expect(state.player.combatInputEnabled).toBe(true);
+    expect(state.physics.world.resume).toHaveBeenCalledTimes(1);
+    expect(state.simulationBridge.setPaused).toHaveBeenLastCalledWith(false);
+  });
 });

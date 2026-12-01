@@ -6,6 +6,7 @@ import type {
   CampaignGraphDiagnosticCode,
   CampaignNode,
 } from '../contracts';
+import { CAMPAIGN_MAIN_SIX_TOPOLOGY_ID } from '../contracts';
 
 const COMPLETE = 'campaign.complete';
 const STABLE_ID = /^[a-z0-9]+(?:[._-][a-z0-9]+)*$/;
@@ -13,6 +14,8 @@ const ACT_DEPTH_RANGES: readonly (readonly [number, number])[] = [[0, 2], [3, 5]
 const MILESTONE_DEPTHS = new Set([2, 5, 8]);
 const MINIMUM_NODES = 9;
 const MAXIMUM_NODES = 12;
+const MAIN_SIX_DEPTH_RANGES: readonly (readonly [number, number])[] = [[0, 1], [2, 3], [4, 5]];
+const MAIN_SIX_MILESTONE_DEPTHS = new Set([1, 3, 5]);
 
 type Path = readonly (string | number)[];
 
@@ -126,17 +129,21 @@ export class CampaignGraphValidator {
       return sortDiagnostics(diagnostics);
     }
 
+    const mainSix = graph.topologyId === CAMPAIGN_MAIN_SIX_TOPOLOGY_ID;
+    const depthRanges = mainSix ? MAIN_SIX_DEPTH_RANGES : ACT_DEPTH_RANGES;
+    const milestoneDepths = mainSix ? MAIN_SIX_MILESTONE_DEPTHS : MILESTONE_DEPTHS;
+    const finalDepth = mainSix ? 5 : 8;
     this.validateHeader(graph, diagnostics);
-    const acts = this.validateActs(graph, diagnostics);
+    const acts = this.validateActs(graph, diagnostics, depthRanges);
     const actById = new Map(acts.map(act => [act.id, act]));
-    const nodes = this.validateNodes(graph, actById, diagnostics);
+    const nodes = this.validateNodes(graph, actById, diagnostics, milestoneDepths);
     const nodeById = new Map(nodes.map(node => [node.id, node]));
     this.validateMilestones(acts, nodeById, diagnostics);
     this.validateMandatoryBeats(graph, nodes, diagnostics);
     const lastAct = acts.find(act => act.ordinal === 3);
     const lastMilestoneId = lastAct?.milestoneNodeId;
-    const edges = this.validateEdges(graph, nodeById, lastMilestoneId, diagnostics);
-    this.validateTopology(graph, acts, nodes, nodeById, edges, diagnostics);
+    const edges = this.validateEdges(graph, nodeById, lastMilestoneId, finalDepth, diagnostics);
+    this.validateTopology(graph, acts, nodes, nodeById, edges, finalDepth, milestoneDepths, mainSix, diagnostics);
     return sortDiagnostics(diagnostics);
   }
 
@@ -151,6 +158,10 @@ export class CampaignGraphValidator {
     if (graph.generatorVersion !== 1) {
       add(diagnostics, 'campaign.graph.header-invalid',
         'Campaign graph generatorVersion must be 1.', ['generatorVersion']);
+    }
+    if (graph.topologyId !== undefined && graph.topologyId !== CAMPAIGN_MAIN_SIX_TOPOLOGY_ID) {
+      add(diagnostics, 'campaign.graph.header-invalid',
+        'topologyId must identify a supported versioned campaign topology.', ['topologyId']);
     }
     for (const field of ['id', 'campaignId', 'runId', 'entryNodeId'] as const) {
       if (!isStableId(graph[field])) {
@@ -180,6 +191,7 @@ export class CampaignGraphValidator {
   private validateActs(
     graph: CampaignGraph,
     diagnostics: CampaignGraphDiagnostic[],
+    depthRanges: readonly (readonly [number, number])[],
   ): readonly CampaignAct[] {
     if (!Array.isArray(graph.acts)) {
       add(diagnostics, 'campaign.graph.act-set-invalid',
@@ -232,7 +244,7 @@ export class CampaignGraphValidator {
         seenOrdinals.add(ordinal);
       }
 
-      const expectedRange = ordinal >= 1 && ordinal <= 3 ? ACT_DEPTH_RANGES[ordinal - 1] : undefined;
+      const expectedRange = ordinal >= 1 && ordinal <= 3 ? depthRanges[ordinal - 1] : undefined;
       const range = act.depthRange;
       const rangeValid = expectedRange !== undefined && Array.isArray(range) && range.length === 2 &&
         isDepth(range[0]) && isDepth(range[1]) &&
@@ -274,6 +286,7 @@ export class CampaignGraphValidator {
     graph: CampaignGraph,
     actById: ReadonlyMap<string, CampaignAct>,
     diagnostics: CampaignGraphDiagnostic[],
+    milestoneDepths: ReadonlySet<number>,
   ): readonly CampaignNode[] {
     if (!Array.isArray(graph.nodes)) {
       add(diagnostics, 'campaign.graph.node-invalid',
@@ -359,13 +372,13 @@ export class CampaignGraphValidator {
           'depth must be an integer from 0 to 8.', path('depth'),
           { nodeId: node.id });
       } else if (isNodeKind(node.kind)) {
-        const expectedKind = MILESTONE_DEPTHS.has(node.depth) ? 'milestone' : 'intermediate';
+        const expectedKind = milestoneDepths.has(node.depth) ? 'milestone' : 'intermediate';
         if (node.kind !== expectedKind) {
           add(diagnostics, 'campaign.graph.node-milestone',
             `Depth ${node.depth} must hold a ${expectedKind} node.`, path('kind'),
             { nodeId: node.id });
         }
-        if ((node.depth === 0 || MILESTONE_DEPTHS.has(node.depth)) && node.branchId !== 'main') {
+        if ((node.depth === 0 || milestoneDepths.has(node.depth)) && node.branchId !== 'main') {
           add(diagnostics, 'campaign.graph.node-branch',
             `Depth ${node.depth} must use the main branch.`, path('branchId'),
             { nodeId: node.id });
@@ -453,6 +466,7 @@ export class CampaignGraphValidator {
     graph: CampaignGraph,
     nodeById: ReadonlyMap<string, CampaignNode>,
     lastMilestoneId: string | undefined,
+    finalDepth: number,
     diagnostics: CampaignGraphDiagnostic[],
   ): readonly CampaignEdge[] {
     if (!Array.isArray(graph.edges)) {
@@ -570,7 +584,7 @@ export class CampaignGraphValidator {
             'Only forward edges may reach campaign.complete.', path('kind'),
             { edgeId: edge.id });
         }
-        if (source && (source.depth !== 8 || source.kind !== 'milestone')) {
+        if (source && (source.depth !== finalDepth || source.kind !== 'milestone')) {
           add(diagnostics, 'campaign.graph.edge-completion',
             'Only the last milestone may precede campaign.complete.', path('sourceNodeId'),
             { edgeId: edge.id, nodeId: source.id });
@@ -639,6 +653,9 @@ export class CampaignGraphValidator {
     nodes: readonly CampaignNode[],
     nodeById: ReadonlyMap<string, CampaignNode>,
     edges: readonly CampaignEdge[],
+    finalDepth: number,
+    milestoneDepths: ReadonlySet<number>,
+    mainSix: boolean,
     diagnostics: CampaignGraphDiagnostic[],
   ): void {
     const entry = nodeById.get(graph.entryNodeId);
@@ -653,17 +670,19 @@ export class CampaignGraphValidator {
         'Entry node must be a main intermediate node at depth 0.', ['entryNodeId'],
         { nodeId: entry.id });
     }
-    if (nodes.length < MINIMUM_NODES || nodes.length > MAXIMUM_NODES) {
+    const minimumNodes = mainSix ? 6 : MINIMUM_NODES;
+    const maximumNodes = mainSix ? 6 : MAXIMUM_NODES;
+    if (nodes.length < minimumNodes || nodes.length > maximumNodes) {
       add(diagnostics, 'campaign.graph.topology-invalid',
-        `Campaign graph must declare ${MINIMUM_NODES} to ${MAXIMUM_NODES} nodes.`,
+        `Campaign graph must declare ${minimumNodes} to ${maximumNodes} nodes.`,
         ['nodes'], { referenceId: String(nodes.length) });
     }
 
     const byDepth = new Map<number, CampaignNode[]>();
-    for (let depth = 0; depth <= 8; depth += 1) byDepth.set(depth, []);
+    for (let depth = 0; depth <= finalDepth; depth += 1) byDepth.set(depth, []);
     for (const node of nodes) byDepth.get(node.depth)?.push(node);
 
-    for (let depth = 0; depth <= 8; depth += 1) {
+    for (let depth = 0; depth <= finalDepth; depth += 1) {
       const group = (byDepth.get(depth) ?? []).sort((left, right) => compareIds(left.id, right.id));
       if (group.length === 0) {
         add(diagnostics, 'campaign.graph.topology-invalid',
@@ -676,7 +695,7 @@ export class CampaignGraphValidator {
           `Depth ${depth} has ${group.length} nodes; maximum fork width is 2.`,
           ['nodes'], { referenceId: `depth.${depth}` });
       }
-      if (MILESTONE_DEPTHS.has(depth) && group.length !== 1) {
+      if (milestoneDepths.has(depth) && group.length !== 1) {
         add(diagnostics, 'campaign.graph.milestone-invalid',
           `Depth ${depth} must hold exactly one milestone node.`, ['nodes'],
           { referenceId: `depth.${depth}` });
@@ -747,7 +766,7 @@ export class CampaignGraphValidator {
       }
     }
 
-    for (let depth = 0; depth <= 8; depth += 1) {
+    for (let depth = 0; depth <= finalDepth; depth += 1) {
       const group = byDepth.get(depth) ?? [];
       if (group.length !== 2) continue;
       const successors = group.map(node =>
@@ -762,7 +781,41 @@ export class CampaignGraphValidator {
 
     this.validateReachability(entry, nodes, nodeById, forwardEdges, diagnostics);
     this.validateCycles(nodes, outgoing, diagnostics);
-    this.validateCompletion(acts, nodeById, edges, diagnostics);
+    if (mainSix) this.validateMainSixEdges(nodes, edges, finalDepth, diagnostics);
+    this.validateCompletion(acts, nodeById, edges, finalDepth, diagnostics);
+  }
+
+  private validateMainSixEdges(
+    nodes: readonly CampaignNode[],
+    edges: readonly CampaignEdge[],
+    finalDepth: number,
+    diagnostics: CampaignGraphDiagnostic[],
+  ): void {
+    const forward = edges.filter(edge => edge.kind === 'forward' && edge.targetNodeId !== COMPLETE);
+    const completion = edges.filter(edge => edge.targetNodeId === COMPLETE);
+    if (edges.length !== 6 || forward.length !== finalDepth || completion.length !== 1 ||
+      edges.some(edge => edge.kind !== 'forward')) {
+      add(diagnostics, 'campaign.graph.topology-invalid',
+        'The versioned six-stage route requires five forward edges and one completion edge.',
+        ['edges'], { referenceId: String(edges.length) });
+      return;
+    }
+    const byId = new Map(nodes.map(node => [node.id, node]));
+    for (const edge of forward) {
+      const source = byId.get(edge.sourceNodeId);
+      const target = byId.get(edge.targetNodeId);
+      if (!source || !target || target.depth !== source.depth + 1) {
+        add(diagnostics, 'campaign.graph.topology-invalid',
+          'Each six-stage route edge must connect the next stage occurrence.',
+          ['edges'], { edgeId: edge.id });
+      }
+    }
+    const last = byId.get(completion[0].sourceNodeId);
+    if (last?.depth !== finalDepth) {
+      add(diagnostics, 'campaign.graph.topology-invalid',
+        'The six-stage route must complete after its sixth stage.',
+        ['edges'], { edgeId: completion[0].id });
+    }
   }
 
   private validateReachability(
@@ -854,6 +907,7 @@ export class CampaignGraphValidator {
     acts: readonly CampaignAct[],
     nodeById: ReadonlyMap<string, CampaignNode>,
     edges: readonly CampaignEdge[],
+    finalDepth: number,
     diagnostics: CampaignGraphDiagnostic[],
   ): void {
     const lastAct = acts.find(act => act.ordinal === 3);
@@ -867,9 +921,9 @@ export class CampaignGraphValidator {
     }
     for (const edge of completionEdges) {
       const source = nodeById.get(edge.sourceNodeId);
-      if (!lastMilestone || !source || source.id !== lastMilestone.id || source.depth !== 8) {
+      if (!lastMilestone || !source || source.id !== lastMilestone.id || source.depth !== finalDepth) {
         add(diagnostics, 'campaign.graph.edge-completion',
-          `Campaign completion must follow the depth 8 milestone ${lastMilestone?.id ?? '<missing>'}.`,
+          `Campaign completion must follow the depth ${finalDepth} milestone ${lastMilestone?.id ?? '<missing>'}.`,
           ['edges'], { edgeId: edge.id, referenceId: COMPLETE });
       }
     }

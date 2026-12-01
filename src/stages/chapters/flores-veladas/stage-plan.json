@@ -22,10 +22,11 @@
   "objectives": [
     { "id": "objective.floresta.flores-veladas.ouvir-iarai", "title": "Ouvir Iaraí", "regionId": "region.floresta.flores.alameda-bromelias", "missionId": "mission.floresta.flores-veladas.reacender-coro" },
     { "id": "objective.floresta.flores-veladas.encontrar-tucum", "title": "Encontrar Tucum", "regionId": "region.floresta.flores.arco-heliconias", "missionId": "mission.floresta.flores-veladas.reacender-coro", "dependsOn": ["objective.floresta.flores-veladas.ouvir-iarai"] },
-    { "id": "objective.floresta.flores-veladas.acalmar-jardim", "title": "Restaurar o ritmo do jardim", "regionId": "region.floresta.flores.clareira-sem-voz", "missionId": "mission.floresta.flores-veladas.reacender-coro", "dependsOn": ["objective.floresta.flores-veladas.encontrar-tucum"], "unlocksExitIds": ["exit.floresta.flores-veladas.complete"] }
+    { "id": "objective.floresta.flores-veladas.acalmar-jardim", "title": "Restaurar o ritmo do jardim", "regionId": "region.floresta.flores.clareira-sem-voz", "missionId": "mission.floresta.flores-veladas.reacender-coro", "dependsOn": ["objective.floresta.flores-veladas.encontrar-tucum"], "unlocksExitIds": ["exit.floresta.flores-veladas.complete", "exit.floresta.flores-veladas.to-corrupted-mines"] }
   ],
   "exitConditions": [
-    { "exitId": "exit.floresta.flores-veladas.complete", "regionId": "region.floresta.flores.passagem-perfume", "requiresObjectiveIds": ["objective.floresta.flores-veladas.acalmar-jardim"] }
+    { "exitId": "exit.floresta.flores-veladas.complete", "regionId": "region.floresta.flores.passagem-perfume", "requiresObjectiveIds": ["objective.floresta.flores-veladas.acalmar-jardim"] },
+    { "exitId": "exit.floresta.flores-veladas.to-corrupted-mines", "regionId": "region.floresta.flores.passagem-perfume", "requiresObjectiveIds": ["objective.floresta.flores-veladas.acalmar-jardim"] }
   ],
   "encounters": [
     { "id": "encounter.floresta.flores-veladas.pollinators", "regionId": "region.floresta.flores.ninho-polinizadores", "archetypes": ["affinity", "applaud"], "waveCount": 2 }

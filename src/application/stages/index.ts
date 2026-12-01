@@ -14,3 +14,4 @@ export * from './UmbraCampaignRouteSlice';
 export * from './GameMacroCampaignAdapter';
 export * from './CampaignNarrativeAccessBinder';
 export * from './GameSessionService';
+export * from './MainCampaign';

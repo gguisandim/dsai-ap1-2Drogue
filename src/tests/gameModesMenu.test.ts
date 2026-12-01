@@ -23,6 +23,8 @@ describe('Game mode menu wiring', () => {
     expect(main).toContain("import { StageSelectScene } from './scenes/StageSelectScene'");
     expect(main).toContain('GameModesScene');
     expect(main).toContain('StageSelectScene');
+    expect(main).toContain('CampaignCompletionScene');
+    expect(main).toContain('CreditsScene');
   });
 
   it('starts classic, composed and individual sessions through the existing scene', () => {
@@ -39,6 +41,8 @@ describe('Game mode menu wiring', () => {
     expect(modes).toContain('startRandomCampaign');
     expect(modes).toContain('startCustomCampaign');
     expect(modes).toContain('startIndividualStage');
+    expect(modes).toContain('campaign-main');
+    expect(modes).toContain('startMainCampaign');
     expect(modes).not.toMatch(/CampaignCompositionService|CampaignGraphGenerator|CampaignRouter|StageLoader/);
   });
 

@@ -15,6 +15,7 @@ import {
 
 export const VEILED_GARDENS_CHAPTER_ID = 'chapter.floresta.flores-veladas';
 export const VEILED_GARDENS_EXIT_ID = 'exit.floresta.flores-veladas.complete';
+export const VEILED_GARDENS_MAIN_EXIT_ID = 'exit.floresta.flores-veladas.to-corrupted-mines';
 export const VEILED_GARDENS_IARAI_ID = 'npc.floresta.flores-veladas.iarai';
 export const VEILED_GARDENS_TUCUM_ID = 'npc.floresta.flores-veladas.tucum';
 export const VEILED_GARDENS_IARAI_DIALOGUE_ID = 'dialogue.floresta.flores-veladas.iarai';
@@ -38,12 +39,20 @@ export const VEILED_GARDENS_STAGE: StageModule = Object.freeze({
     layout: Object.freeze({ kind: 'authored' as const }),
     presentation: VEILED_GARDENS_PRESENTATION,
     presentationVariants: VEILED_GARDENS_PRESENTATION_VARIANTS,
-    exits: Object.freeze([Object.freeze({
-      id: VEILED_GARDENS_EXIT_ID,
-      anchor: Object.freeze({ kind: 'tile' as const, ...VEILED_GARDENS_EXIT }),
-      targetStageId: 'campaign.complete' as const,
-      condition: Object.freeze({ type: 'flag.equals' as const, flag: VEILED_GARDENS_RESTORED_FLAG, value: true }),
-    })]),
+    exits: Object.freeze([
+      Object.freeze({
+        id: VEILED_GARDENS_EXIT_ID,
+        anchor: Object.freeze({ kind: 'tile' as const, ...VEILED_GARDENS_EXIT }),
+        targetStageId: 'campaign.complete' as const,
+        condition: Object.freeze({ type: 'flag.equals' as const, flag: VEILED_GARDENS_RESTORED_FLAG, value: true }),
+      }),
+      Object.freeze({
+        id: VEILED_GARDENS_MAIN_EXIT_ID,
+        anchor: Object.freeze({ kind: 'tile' as const, ...VEILED_GARDENS_EXIT }),
+        targetStageId: 'stage.corrupted.minas',
+        condition: Object.freeze({ type: 'flag.equals' as const, flag: VEILED_GARDENS_RESTORED_FLAG, value: true }),
+      }),
+    ]),
     entryDialogueId: VEILED_GARDENS_ENTRY_DIALOGUE_ID,
     completionMissionId: VEILED_GARDENS_MISSION_ID,
     campaignCatalog: Object.freeze({
@@ -54,7 +63,7 @@ export const VEILED_GARDENS_STAGE: StageModule = Object.freeze({
       biomeIds: Object.freeze(['garden']),
       difficulty: Object.freeze({ minimum: 3, maximum: 6 }),
       allowedActIds: Object.freeze(['act-2', 'act-3']),
-      maximumPhysicalExits: 1 as const,
+      maximumPhysicalExits: 2 as const,
       revisit: 'checkpoint' as const,
       requiredEventIds: Object.freeze([]),
       requiredBeatIds: Object.freeze([]),
@@ -163,8 +172,23 @@ export const VEILED_GARDENS_STAGE: StageModule = Object.freeze({
       Object.freeze({ type: 'flag.set' as const, flag: VEILED_GARDENS_RESTORED_FLAG, value: true }),
       Object.freeze({ type: 'dialogue.start' as const, dialogueId: VEILED_GARDENS_RESTORED_DIALOGUE_ID }),
       Object.freeze({ type: 'exit.unlock' as const, exitId: VEILED_GARDENS_EXIT_ID }),
+      Object.freeze({ type: 'exit.unlock' as const, exitId: VEILED_GARDENS_MAIN_EXIT_ID }),
       Object.freeze({ type: 'stage.complete' as const, exitId: VEILED_GARDENS_EXIT_ID }),
       Object.freeze({ type: 'reward.grant' as const, reward: Object.freeze({ type: 'progression.unlock' as const, contentId: 'beat.region.floresta.flores.restored' }), operationId: 'operation.floresta.flores-veladas.restore.v1' }),
     ]) }),
+    Object.freeze({
+      id: 'event.floresta.flores-veladas.main-exit',
+      once: true,
+      when: 'stage.exit.requested' as const,
+      filter: Object.freeze({ field: 'exitId' as const, equals: VEILED_GARDENS_MAIN_EXIT_ID }),
+      condition: Object.freeze({
+        type: 'flag.equals' as const,
+        flag: VEILED_GARDENS_RESTORED_FLAG,
+        value: true,
+      }),
+      commands: Object.freeze([
+        Object.freeze({ type: 'stage.complete' as const, exitId: VEILED_GARDENS_MAIN_EXIT_ID }),
+      ]),
+    }),
   ]),
 });

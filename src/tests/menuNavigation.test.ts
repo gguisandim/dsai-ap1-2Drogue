@@ -12,7 +12,8 @@ describe('menu navigation and preferences', () => {
     expect(menuSource).toContain("label: 'NOVO JOGO'");
     expect(menuSource).not.toContain("label: 'NOVA CAMPANHA'");
     expect(menuSource).not.toContain("label: 'CRÉDITOS'");
-    expect(mainSource).not.toContain('CreditsScene');
+    expect(mainSource).toContain("import { CreditsScene } from './scenes/CreditsScene';");
+    expect(mainSource).toContain('CreditsScene,');
   });
 
   it('wraps focus while skipping disabled entries', () => {

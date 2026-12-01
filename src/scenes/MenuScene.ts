@@ -76,10 +76,14 @@ export class MenuScene extends Phaser.Scene {
     const canContinueMacro = macroSave?.campaignId === UMBRA_CAMPAIGN_ROUTE_SLICE.id &&
       macroSave.status === 'active';
     const canContinueComposed = this.menuState.savedCampaign?.status === 'active';
-    const canContinue = canContinueMacro || canContinueComposed;
+    const canContinueMain = this.menuState.savedMainCampaign?.status === 'active' &&
+      this.menuState.savedMainCampaignError === undefined;
+    const canContinue = canContinueMain || canContinueMacro || canContinueComposed;
     const hasExistingClassicSave = macroSave !== undefined;
     const cannotSafelyReplace = this.menuState.savedClassicCampaignError !== undefined;
-    const continueDetail = canContinueMacro && macroSave.currentStageId
+    const continueDetail = canContinueMain
+      ? `${this.menuState.savedMainCampaign?.currentStageId} · CAMPANHA PRINCIPAL`
+      : canContinueMacro && macroSave.currentStageId
       ? this.sessions.catalog?.get(macroSave.currentStageId)?.title ?? macroSave.currentStageId
       : canContinueComposed
         ? this.menuState.savedCampaign?.currentStageId
@@ -205,6 +209,11 @@ export class MenuScene extends Phaser.Scene {
   }
 
   private continueCampaign(): void {
+    if (this.menuState?.savedMainCampaign?.status === 'active' &&
+      this.menuState.savedMainCampaignError === undefined) {
+      this.transitionTo('GameModesScene', { continueSavedMainCampaign: true });
+      return;
+    }
     const saved = this.menuState?.savedClassicCampaign;
     if (saved?.campaignId === UMBRA_CAMPAIGN_ROUTE_SLICE.id && saved.status === 'active') {
       this.transitionTo('GameScene', {
