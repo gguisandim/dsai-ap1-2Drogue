@@ -106,3 +106,4 @@ Cada arquivo descreve uma parte do sistema antes do código correspondente entra
 | 2026-11-30 | [Galeria Sombria — Etapa 9.31](./2026-11-30-etapa-9-31-galeria-sombria.md) |
 | 2026-11-30 | [Santuário Proibido — Etapa 9.32](./2026-11-30-etapa-9-32-santuario-proibido.md) |
 | 2026-11-30 | [Consolidação do catálogo — Etapa 9.33](./2026-11-30-etapa-9-33-consolidacao-catalogo.md) |
+| 2026-11-30 | [Interface, responsividade e catálogo — Etapa 9.34](./2026-11-30-etapa-9-34-interface-catalogo.md) |
