@@ -37,7 +37,7 @@ contém 27 capturas, incluindo oito variantes. A ordenação real é por
 - [x] 9.29 Ithavoll. Implementação validada.
 - [x] 9.30 Átrio dos Ecos. Implementação validada.
 - [x] 9.31 Galeria Sombria. Implementação validada.
-- [ ] 9.32 Santuário Proibido
+- [x] 9.32 Santuário Proibido. Implementação validada.
 - [ ] 9.33 Consolidação
 
 ## Componentes e limites
@@ -146,6 +146,26 @@ em 104 suítes. A contagem usa fontes TS/JS em `src` e `scripts`; testes em
   de inicialização. 1.028 objetos finais, 18 de 19 efeitos ativos.
 - Validação: 9 testes dirigidos, 1.266 testes em 113 suítes, gates, build,
   validador do Pages, auditoria de segredos e verificação de whitespace.
+- GitHub Pages confirmou `16ecb0f` por [execução manual do workflow
+  existente](https://github.com/gguisandim/dsai-ap1-2Drogue/actions/runs/46550404857).
+
+### 9.32 Santuário Proibido
+
+- [SPEC](../SPEC/2026-11-30-etapa-9-32-santuario-proibido.md) ·
+  [Antes](evidence/etapa-9-32/antes.png) ·
+  [Depois](../src/assets/stage-summaries/verse-03-santuario--default.png).
+- Alvenaria escura, inscrições em bronze e luz dourada identificam a
+  câmara da chave. A primeira inspeção detectou baixo contraste entre
+  parede e piso. O atlas final escurece a alvenaria e distingue o relevo.
+- Três amostras WebGL por configuração. Montagem mediana 20,9 → 39,2 ms,
+  heap JS 47,17 → 47,36 MiB, frame mediano 16,7 ms e FPS médio mediano
+  60 em ambas. P95 mediano de 16,9 ms em ambas. 1.000 → 1.027 objetos,
+  com 18 de 18 efeitos ativos na versão moderna.
+- SHA-256 anterior `43f9df38474e35ffb1ff023a58202811824162cc5c1fd424d691bc0e3560652c`.
+  Atual `795ed06fa83642480b934f26a69850a441ba5a7a67aa803da47f804163056d13`.
+- Validação: 9 testes dirigidos na integração e 5 após o ajuste visual,
+  1.267 testes em 114 suítes, gates, build, validador do Pages, auditoria
+  de segredos e verificação de whitespace.
 
 ### 9.26 Inferno, lava e atmosfera
 

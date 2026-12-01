@@ -1,5 +1,11 @@
 # Diário de desenvolvimento
 
+## 2026-11-30 — Etapa 9.32, Santuário Proibido
+
+- A câmara da chave recebe inscrições em bronze, alvenaria com relevo e
+  luz localizada. O ajuste visual reforça o contraste entre piso e parede.
+  A porta de retorno, a chave, os encontros e a emboscada foram preservados.
+
 ## 2026-11-30 — Etapa 9.31, Galeria Sombria
 
 - Ardósia violeta, arcos e lanternas frias delimitam as câmaras.

@@ -8,14 +8,24 @@
 - Esforço: `desconhecido`
 - SPEC: `SPEC/2026-11-30-etapa-9-32-santuario-proibido.md`
 - Commit: `pendente`
-- Execução: `pendente`
+- Execução: `9 testes dirigidos e 5 após revisão; 1267 testes em 114 suites em série; gates, build, Pages, captura Phaser, auditoria e diff.`
 
 ## Arquivos modificados
 
 - `SPEC/2026-11-30-etapa-9-32-santuario-proibido.md`
 - `SPEC/README.md`
 - `prompts/99-etapa-9-32-santuario-proibido.md`
-
+- `docs/diario-de-desenvolvimento.md`
+- `docs/modernizacao-catalogo.md`
+- `docs/evidence/etapa-9-32/antes.png`
+- `src/assets/verse/sanctuary.svg`
+- `src/assets/stage-summaries/verse-03-santuario--default.png`
+- `src/data/VerseLevelData.ts`
+- `src/devtools/stage-summary-capture/StageSummaryCaptureScene.ts`
+- `src/scenes/BootScene.ts`
+- `src/stages/compatibility/SanctuaryPresentation.ts`
+- `src/stages/compatibility/LegacyStageAdapter.ts`
+- `src/tests/sanctuaryEnvironment.test.ts`
 
 ## Prompt efetivamente recebido
 

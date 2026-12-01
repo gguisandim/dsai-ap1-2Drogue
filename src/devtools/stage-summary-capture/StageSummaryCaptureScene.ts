@@ -18,6 +18,7 @@ const CAPTURE_FOCUS: Readonly<Record<string, { x: number; y: number; zoom?: numb
   level_10_ithavoll: { x: 20, y: 12, zoom: 0.63 },
   verse_01_atrium: { x: 22, y: 8, zoom: 0.66 },
   verse_02_galeria: { x: 25, y: 8.5, zoom: 0.59 },
+  verse_03_santuario: { x: 27, y: 9.5, zoom: 0.54 },
 };
 
 function previewMultiplier(options: URLSearchParams, name: string): number {

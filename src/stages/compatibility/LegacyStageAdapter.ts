@@ -10,6 +10,7 @@ import { StageRegistry } from '../runtime/StageRegistry';
 import { StageVisualRegistry } from '../runtime/StageVisualRegistry';
 import { ATRIUM_VISUALS } from './AtriumPresentation';
 import { GALLERY_VISUALS } from './GalleryPresentation';
+import { SANCTUARY_VISUALS } from './SanctuaryPresentation';
 import { PASSAGE_PRESENTATION, PASSAGE_VISUAL_RESOURCES } from './PassagePresentation';
 import { VESTIBULE_PRESENTATION, VESTIBULE_VISUAL_RESOURCES } from './VestibulePresentation';
 import { NAVE_PRESENTATION, NAVE_VISUAL_RESOURCES } from './NavePresentation';
@@ -52,7 +53,7 @@ const LEGACY_LEVEL_VISUAL_RESOURCES = {
   audioProfiles: LEGACY_LEVEL_VISUAL_PACKS.flatMap(pack => pack.audioProfiles ?? []),
 };
 
-const VERSE_VISUAL_PACKS = [ATRIUM_VISUALS.resources, GALLERY_VISUALS.resources];
+const VERSE_VISUAL_PACKS = [ATRIUM_VISUALS.resources, GALLERY_VISUALS.resources, SANCTUARY_VISUALS.resources];
 const VERSE_VISUAL_RESOURCES = {
   textures: VERSE_VISUAL_PACKS.flatMap(pack => pack.textures),
   tilesets: VERSE_VISUAL_PACKS.flatMap(pack => pack.tilesets),
@@ -80,6 +81,7 @@ const LEGACY_PRESENTATIONS = new Map<string, StagePresentationDefinition>([
   [LEVEL_10_ITHAVOLL.id, ITHAVOLL_PRESENTATION],
   ['verse_01_atrium', ATRIUM_VISUALS.presentation],
   ['verse_02_galeria', GALLERY_VISUALS.presentation],
+  ['verse_03_santuario', SANCTUARY_VISUALS.presentation],
 ]);
 
 export function createLegacyStageModule(
