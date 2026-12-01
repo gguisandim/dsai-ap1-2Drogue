@@ -215,7 +215,8 @@ export type WorldLabMarkerKind =
   | 'anchor'
   | 'section-exit'
   | 'physical-exit'
-  | 'decoration';
+  | 'decoration'
+  | 'decoration-animation';
 
 export interface WorldLabStageMarker {
   readonly id: string;
@@ -260,12 +261,21 @@ export interface WorldLabStageVisualPresentation {
   readonly npcSprites?: readonly WorldLabSpritePresentation[];
   readonly enemySprites?: readonly WorldLabSpritePresentation[];
   readonly effects?: readonly WorldLabEffectPresentation[];
+  readonly animations?: readonly WorldLabAmbientAnimationPresentation[];
+  readonly ambientBudget?: number;
   readonly artAssets?: readonly WorldLabArtAssetPresentation[];
   readonly audio?: {
     readonly profileId: string;
     readonly musicSoundId?: string;
     readonly ambientSoundId?: string;
     readonly eventSoundIds: Readonly<Record<string, string>>;
+    readonly emitters?: readonly {
+      readonly id: string;
+      readonly x: number;
+      readonly y: number;
+      readonly radius: number;
+      readonly volume: number;
+    }[];
   };
   readonly environment?: {
     readonly id: string;
@@ -307,6 +317,22 @@ export interface WorldLabEffectPresentation {
   readonly alpha: number;
   readonly depth: number;
   readonly count?: number;
+  readonly x?: number;
+  readonly y?: number;
+  readonly width?: number;
+  readonly height?: number;
+  readonly radius?: number;
+  readonly falloff?: 'soft' | 'focused';
+}
+
+export interface WorldLabAmbientAnimationPresentation {
+  readonly id: string;
+  readonly kind: 'rotate' | 'swing' | 'bob' | 'flicker';
+  readonly decorationId: string;
+  readonly periodMs: number;
+  readonly amplitude: number;
+  readonly phase?: number;
+  readonly syncGroup?: string;
 }
 
 export interface WorldLabSpritePresentation {
@@ -344,6 +370,7 @@ export interface WorldLabDecorationPresentation {
   readonly layer: string;
   readonly depth: number;
   readonly scale: number;
+  readonly occlusion?: { readonly minimumAlpha: number; readonly fadeMs: number };
 }
 
 export interface WorldLabAssetOrigin {

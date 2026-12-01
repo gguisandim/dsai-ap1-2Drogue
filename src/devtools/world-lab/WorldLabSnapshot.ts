@@ -78,7 +78,8 @@ function validEdge(value: unknown): value is WorldLabGraphEdgeView {
 
 function validMarker(value: unknown): value is WorldLabStageMarker {
   return isRecord(value) && text(value.id) &&
-    ['spawn', 'enemy', 'boss', 'item', 'npc', 'anchor', 'section-exit', 'physical-exit', 'decoration']
+    ['spawn', 'enemy', 'boss', 'item', 'npc', 'anchor', 'section-exit', 'physical-exit', 'decoration',
+      'decoration-animation']
       .includes(String(value.kind)) && integer(value.x) && integer(value.y) && text(value.label) &&
     (value.edgeId === undefined || text(value.edgeId)) &&
     (value.physicalExitId === undefined || text(value.physicalExitId));
@@ -145,6 +146,9 @@ function validStage(value: unknown): value is WorldLabStageView {
     (value.visualPresentation.artAssets !== undefined &&
       (!Array.isArray(value.visualPresentation.artAssets) ||
         !value.visualPresentation.artAssets.every(validArtAsset))) ||
+    (value.visualPresentation.animations !== undefined &&
+      (!Array.isArray(value.visualPresentation.animations) ||
+        !value.visualPresentation.animations.every(validAmbientAnimation))) ||
     (value.visualPresentation.audio !== undefined && !validVisualAudio(value.visualPresentation.audio)) ||
     (value.visualPresentation.environment !== undefined && !validVisualEnvironment(value.visualPresentation.environment)))) return false;
   const width = value.width as number;
@@ -159,6 +163,14 @@ function validStage(value: unknown): value is WorldLabStageView {
 
 function validDimensions(value: unknown): boolean {
   return isRecord(value) && finite(value.width) && value.width > 0 && finite(value.height) && value.height > 0;
+}
+
+function validAmbientAnimation(value: unknown): boolean {
+  return isRecord(value) && text(value.id) && text(value.decorationId) &&
+    ['rotate', 'swing', 'bob', 'flicker'].includes(String(value.kind)) &&
+    integer(value.periodMs) && value.periodMs > 0 && finite(value.amplitude) &&
+    (value.phase === undefined || (finite(value.phase) && value.phase >= 0 && value.phase <= 1)) &&
+    (value.syncGroup === undefined || text(value.syncGroup));
 }
 
 function validArtAsset(value: unknown): boolean {

@@ -201,6 +201,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
 .wl-marker--item circle { fill: #eac059; }
 .wl-marker--npc circle { fill: #61acd9; }
 .wl-marker--anchor circle, .wl-marker--section-exit circle { fill: #9d82d7; }
+.wl-marker--decoration-animation circle { fill: #d9a441; stroke: #fff6d6; stroke-width: 2; }
 .wl-marker--physical-exit { pointer-events: auto; cursor: pointer; }
 .wl-marker--physical-exit circle { fill: #45cec0; stroke: #f3fffc; stroke-width: 2; }
 .wl-stage-visual-meta { max-height: 70px; overflow: auto; padding: 6px 9px; border-bottom: 1px solid #1d2e39; background: #09141d; color: #8299a7; font: 9px/1.45 ui-monospace, monospace; }

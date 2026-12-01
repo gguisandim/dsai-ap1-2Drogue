@@ -7,6 +7,7 @@ import {
   type WorldLabGenerationResult,
 } from '../devtools/world-lab';
 import { WorldLabApp } from '../devtools/world-lab/ui/WorldLabApp';
+import { renderStageInspector } from '../devtools/world-lab/ui/StageInspectorView';
 
 describe('Umbra World Lab UI', () => {
   let documentModel: WorldLabDocument;
@@ -143,6 +144,23 @@ describe('Umbra World Lab UI', () => {
     expect(document.querySelector<HTMLSelectElement>('[data-role="stage-select"]')?.value).toBe(stageId);
     const frame = document.querySelector<HTMLIFrameElement>('iframe.wl-phaser-frame');
     expect(new URL(frame!.src).searchParams.get('stagePreview')).toBe(stageId);
+  });
+
+  it('opens the Nave ambient preview with adjustable lighting and quality', () => {
+    const stageId = 'level_02_nave';
+    const result = new WorldLabDataService({ focusStageId: stageId }).generate(documentModel.seed);
+    if (!result.ok) throw result.error;
+    const stage = result.value.stages.find(item => item.stageId === stageId);
+    expect(stage?.visualPresentation?.ambientBudget).toBe(24);
+    const root = document.querySelector<HTMLElement>('#root')!;
+    renderStageInspector(root, stage, {}, false, false, {
+      selectTile: () => undefined, selectPhysicalExit: () => undefined,
+    });
+    const form = root.querySelector('form')!;
+    expect(new FormData(form).get('stageId')).toBe(stageId);
+    expect(new FormData(form).get('stageSummaryAmbientLimit')).toBe('24');
+    expect(form.querySelector('select[name="stageSummaryLayer"] option[value="particles"]')).toBeTruthy();
+    expect(root.textContent).toContain('raio 224px');
   });
 });
 

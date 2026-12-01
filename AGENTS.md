@@ -118,6 +118,13 @@ Cada módulo deve ter IDs únicos, somente referências válidas, nenhuma depend
 
 ## Código gerado e assets
 
+- Modernizações artísticas de fases preservam integralmente os adversários
+  existentes, incluindo sprites, animações, cores, proporções, escala,
+  atributos, hitboxes, comportamento e mecânicas. O escopo artístico cobre
+  cenários, arquitetura, iluminação, atmosfera, elementos ambientais e
+  sistemas reutilizáveis. Qualquer alteração visual ou comportamental dos
+  adversários exige autorização humana explícita.
+
 - Não apague código gerado para reduzir LOC.
 - Não edite arquivos gerados manualmente. Altere o gerador e regenere de forma determinística.
 - Preserve IDs e índices gerados, salvo migração documentada.

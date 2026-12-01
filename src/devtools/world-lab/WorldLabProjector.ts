@@ -162,6 +162,19 @@ function entityMarkers(stage: LoadedStage): WorldLabStageMarker[] {
     id: `${stage.manifest.id}.decoration.${decoration.type}.${index}`,
     kind: 'decoration', x: decoration.x, y: decoration.y, label: decoration.type,
   }));
+  const animations = stage.presentation?.animations ?? [];
+  if (animations.length > 0) {
+    const overrides = stage.presentation?.decorationOverrides;
+    animations.forEach(animation => stage.level.decorations.forEach((decoration, index) => {
+      const resolved = overrides?.[decoration.type] ?? decoration.type;
+      if (resolved !== animation.decorationId) return;
+      markers.push({
+        id: `${stage.manifest.id}.animation.${animation.id}.${index}`,
+        kind: 'decoration-animation', x: decoration.x, y: decoration.y,
+        label: `${decoration.type} · ${animation.kind}`,
+      });
+    }));
+  }
   stage.npcs.forEach(npc => {
     if (npc.spawn.kind !== 'tile') return;
     markers.push({
@@ -334,6 +347,7 @@ function projectStage(input: WorldLabStageProjectionInput): WorldLabStageView {
         layer: decoration.layer,
         depth: decoration.depth,
         scale: decoration.defaultScale,
+        ...(decoration.occlusion ? { occlusion: decoration.occlusion } : {}),
       }))
       .sort((left, right) => compare(left.id, right.id))
     : [];
@@ -396,17 +410,37 @@ function projectStage(input: WorldLabStageProjectionInput): WorldLabStageView {
         ...(sprite.frame !== undefined ? { frame: sprite.frame } : {}),
         animations: Object.freeze(Object.values(sprite.animations).sort(compare)),
       })).sort((left, right) => compare(left.logicalId, right.logicalId))),
+      ...(presentation.ambientBudget !== undefined ? { ambientBudget: presentation.ambientBudget } : {}),
       effects: Object.freeze(presentation.effects.map(effect => Object.freeze({
         id: effect.id, kind: effect.kind, color: effect.color,
         alpha: effect.alpha, depth: effect.depth,
         ...(effect.count !== undefined ? { count: effect.count } : {}),
+        ...(presentation.ambientBudget !== undefined ? {
+          x: effect.x, y: effect.y, width: effect.width, height: effect.height,
+          radius: effect.radius, falloff: effect.falloff,
+        } : {}),
       }))),
+      ...(presentation.animations && presentation.animations.length > 0 ? {
+        animations: Object.freeze(presentation.animations.map(animation => Object.freeze({
+          id: animation.id,
+          kind: animation.kind,
+          decorationId: animation.decorationId,
+          periodMs: animation.periodMs,
+          amplitude: animation.amplitude,
+          ...(animation.phase !== undefined ? { phase: animation.phase } : {}),
+          ...(animation.syncGroup !== undefined ? { syncGroup: animation.syncGroup } : {}),
+        }))),
+      } : {}),
       ...(presentation.audio ? { audio: Object.freeze({
         profileId: presentation.audio.id,
         ...(presentation.audio.music ? { musicSoundId: presentation.audio.music.id } : {}),
         ...(presentation.audio.ambient ? { ambientSoundId: presentation.audio.ambient.id } : {}),
         eventSoundIds: Object.freeze(Object.fromEntries(Object.entries(presentation.audio.eventSounds)
           .map(([event, sound]) => [event, sound.id]))),
+        ...(presentation.audio.emitters ? { emitters: Object.freeze(presentation.audio.emitters.map(source => Object.freeze({
+          id: source.id, x: source.x, y: source.y, radius: source.radius,
+          volume: source.sound.volume * (presentation.audio?.masterVolume ?? 1),
+        }))) } : {}),
       }) } : {}),
       ...(presentation.environment ? { environment: Object.freeze({
         id: presentation.environment.id,

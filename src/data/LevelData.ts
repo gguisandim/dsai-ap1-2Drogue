@@ -1,5 +1,13 @@
 // src/data/LevelData.ts
 import { createVeiledGardensLevelDefinition } from '../stages/chapters/flores-veladas/veiledGardensMap';
+import { composeVestibuleDecorations } from './VestibuleEnvironment';
+import { composeNaveDecorations } from './NaveEnvironment';
+import { composeVigridDecorations } from './VigridEnvironment';
+import { composeColosseumDecorations } from './ColosseumEnvironment';
+import { composeClocktowerDecorations } from './ClocktowerEnvironment';
+import { composeInfernoDecorations } from './InfernoEnvironment';
+import { composeCryptDecorations } from './CryptEnvironment';
+import { composeLimboDecorations } from './LimboEnvironment';
 // Hand-crafted level definitions for the Bayonetta-inspired roguelike.
 // Each level has a tile map (40 wide × 25 tall), enemy placements, item placements,
 // decorations, and metadata.
@@ -93,7 +101,7 @@ export interface LevelDefinition {
 // ═══════════════════════════════════════════════════════════════════
 // LEVEL 1 — THE VESTIBULE (Tutorial)
 // ═══════════════════════════════════════════════════════════════════
-export const LEVEL_01_VESTIBULE: LevelDefinition = {
+const legacyVestibule: LevelDefinition = {
   id: 'level_01_vestibule',
   name: 'The Vestibule',
   description: 'The entrance hall of Vigrid Cathedral. A place of fading holiness, now corrupted by angelic zealots.',
@@ -177,10 +185,15 @@ export const LEVEL_01_VESTIBULE: LevelDefinition = {
   difficulty: 1,
 };
 
+export const LEVEL_01_VESTIBULE: LevelDefinition = {
+  ...legacyVestibule,
+  decorations: composeVestibuleDecorations(legacyVestibule),
+};
+
 // ═══════════════════════════════════════════════════════════════════
 // LEVEL 2 — THE NAVE
 // ═══════════════════════════════════════════════════════════════════
-export const LEVEL_02_NAVE: LevelDefinition = {
+const legacyNave: LevelDefinition = {
   id: 'level_02_nave',
   name: 'The Nave',
   description: 'The grand central hall of Vigrid Cathedral. Rows of shattered pews line the blood-stained marble floor.',
@@ -297,10 +310,15 @@ export const LEVEL_02_NAVE: LevelDefinition = {
   difficulty: 2,
 };
 
+export const LEVEL_02_NAVE: LevelDefinition = {
+  ...legacyNave,
+  decorations: composeNaveDecorations(legacyNave),
+};
+
 // ═══════════════════════════════════════════════════════════════════
 // LEVEL 3 — VIGRID STREETS
 // ═══════════════════════════════════════════════════════════════════
-export const LEVEL_03_VIGRID_STREETS: LevelDefinition = {
+const legacyVigrid: LevelDefinition = {
   id: 'level_03_vigrid_streets',
   name: 'Vigrid Streets',
   description: 'The cobblestone streets of the ancient Italian city of Vigrid, where angels descend from golden portals.',
@@ -403,10 +421,15 @@ export const LEVEL_03_VIGRID_STREETS: LevelDefinition = {
   difficulty: 3,
 };
 
+export const LEVEL_03_VIGRID_STREETS: LevelDefinition = {
+  ...legacyVigrid,
+  decorations: composeVigridDecorations(legacyVigrid),
+};
+
 // ═══════════════════════════════════════════════════════════════════
 // LEVEL 4 — THE COLOSSEUM RUINS
 // ═══════════════════════════════════════════════════════════════════
-export const LEVEL_04_COLOSSEUM: LevelDefinition = {
+const legacyColosseum: LevelDefinition = {
   id: 'level_04_colosseum',
   name: 'The Colosseum Ruins',
   description: 'An ancient Roman arena consumed by time and demonic energy. The sand still thirsts for blood.',
@@ -515,10 +538,15 @@ export const LEVEL_04_COLOSSEUM: LevelDefinition = {
   difficulty: 4,
 };
 
+export const LEVEL_04_COLOSSEUM: LevelDefinition = {
+  ...legacyColosseum,
+  decorations: composeColosseumDecorations(legacyColosseum),
+};
+
 // ═══════════════════════════════════════════════════════════════════
 // LEVEL 5 — THE CLOCKTOWER
 // ═══════════════════════════════════════════════════════════════════
-export const LEVEL_05_CLOCKTOWER: LevelDefinition = {
+const legacyClocktower: LevelDefinition = {
   id: 'level_05_clocktower',
   name: 'The Clocktower',
   description: 'Gears grind and pendulums swing in this towering mechanism. Angels lurk between the cogs of time itself.',
@@ -623,10 +651,15 @@ export const LEVEL_05_CLOCKTOWER: LevelDefinition = {
   difficulty: 5,
 };
 
+export const LEVEL_05_CLOCKTOWER: LevelDefinition = {
+  ...legacyClocktower,
+  decorations: composeClocktowerDecorations(legacyClocktower),
+};
+
 // ═══════════════════════════════════════════════════════════════════
 // LEVEL 6 — THE INFERNO DESCENT
 // ═══════════════════════════════════════════════════════════════════
-export const LEVEL_06_INFERNO: LevelDefinition = {
+const legacyInferno: LevelDefinition = {
   id: 'level_06_inferno',
   name: 'The Inferno Descent',
   description: 'A fiery chasm where demons reign. Rivers of molten rock flow beneath crumbling obsidian bridges.',
@@ -733,10 +766,15 @@ export const LEVEL_06_INFERNO: LevelDefinition = {
   difficulty: 6,
 };
 
+export const LEVEL_06_INFERNO: LevelDefinition = {
+  ...legacyInferno,
+  decorations: composeInfernoDecorations(legacyInferno),
+};
+
 // ═══════════════════════════════════════════════════════════════════
 // LEVEL 7 — THE WITCHES' CRYPT
 // ═══════════════════════════════════════════════════════════════════
-export const LEVEL_07_WITCHES_CRYPT: LevelDefinition = {
+const legacyWitchesCrypt: LevelDefinition = {
   id: 'level_07_witches_crypt',
   name: "The Witches' Crypt",
   description: 'A hidden underground mausoleum where the Umbra Witches once laid their dead. Dark magic still pulses through the stone.',
@@ -842,6 +880,11 @@ export const LEVEL_07_WITCHES_CRYPT: LevelDefinition = {
   difficulty: 7,
 };
 
+export const LEVEL_07_WITCHES_CRYPT: LevelDefinition = {
+  ...legacyWitchesCrypt,
+  decorations: composeCryptDecorations(legacyWitchesCrypt),
+};
+
 // ═══════════════════════════════════════════════════════════════════
 // LEVEL 8 — JARDINS DAS FLORES VELADAS (converted from Paradiso Gardens)
 // ═══════════════════════════════════════════════════════════════════
@@ -849,7 +892,7 @@ export const LEVEL_08_PARADISO: LevelDefinition = createVeiledGardensLevelDefini
 // ═══════════════════════════════════════════════════════════════════
 // LEVEL 9 — LIMBO CROSSING
 // ═══════════════════════════════════════════════════════════════════
-export const LEVEL_09_LIMBO: LevelDefinition = {
+const legacyLimbo: LevelDefinition = {
   id: 'level_09_limbo',
   name: 'Limbo Crossing',
   description: 'The space between realms. Reality fractures and warps. Nothing is what it seems in this distorted void.',
@@ -946,6 +989,11 @@ export const LEVEL_09_LIMBO: LevelDefinition = {
   ],
   parTime: 360,
   difficulty: 9,
+};
+
+export const LEVEL_09_LIMBO: LevelDefinition = {
+  ...legacyLimbo,
+  decorations: composeLimboDecorations(legacyLimbo),
 };
 
 // ═══════════════════════════════════════════════════════════════════

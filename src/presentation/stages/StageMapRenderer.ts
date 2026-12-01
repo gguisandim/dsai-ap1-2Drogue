@@ -7,6 +7,13 @@ import type {
   ResolvedStageTexture,
   StageLogicalTileId,
 } from '../../stages/contracts';
+import { createGradientLight, manageAmbientEffects, type AmbientObject } from './AmbientEffects';
+import {
+  createAmbientAnimationController,
+  type AmbientAnimationController,
+  type AmbientAnimationTarget,
+} from './AmbientAnimations';
+import { bindForegroundOcclusion, type OcclusionFocus } from './ForegroundOcclusion';
 
 export interface RenderedStageExitTile {
   readonly x: number;
@@ -17,7 +24,10 @@ export interface StageMapRenderResult {
   readonly images: readonly Phaser.GameObjects.Image[];
   readonly decorationImages: readonly Phaser.GameObjects.Image[];
   readonly environmentObjects: readonly Phaser.GameObjects.GameObject[];
+  readonly effectObjects: readonly AmbientObject[];
   readonly pendingExitTiles: readonly RenderedStageExitTile[];
+  readonly animationController?: AmbientAnimationController;
+  readonly animationCount: number;
 }
 
 export class StageMapRenderError extends Error {
@@ -193,10 +203,13 @@ export class StageMapRenderer {
     presentation: ResolvedStagePresentation,
     collisionGroup: Phaser.Physics.Arcade.StaticGroup,
     includeLegacyExit: boolean,
+    getFocus?: () => OcclusionFocus | undefined,
+    animationClock?: () => number,
   ): StageMapRenderResult {
     this.assertTextures(scene, presentation);
     const images: Phaser.GameObjects.Image[] = [];
     const decorationImages: Phaser.GameObjects.Image[] = [];
+    const animationTargets = new Map<string, AmbientAnimationTarget[]>();
     const environmentObjects: Phaser.GameObjects.GameObject[] = [];
     const foregroundDecorations: Phaser.GameObjects.Image[] = [];
     const pendingExitTiles: RenderedStageExitTile[] = [];
@@ -282,39 +295,79 @@ export class StageMapRenderer {
       if (placement.originX !== undefined || placement.originY !== undefined) {
         image.setOrigin(placement.originX ?? 0.5, placement.originY ?? 0.5);
       }
+      if (definition.occlusion && getFocus) bindForegroundOcclusion(scene, image, definition.occlusion, getFocus);
       images.push(image);
       decorationImages.push(image);
+      const animatedTargets = animationTargets.get(decorationId);
+      if (animatedTargets) animatedTargets.push(image);
+      else animationTargets.set(decorationId, [image]);
       const layer = placement.layer ?? definition.layer;
       if (layer === 'foreground') foregroundDecorations.push(image);
     });
 
     if (presentation.environment) {
       const environment = presentation.environment;
-      const width = scene.cameras.main.width;
-      const height = scene.cameras.main.height;
+      const camera = scene.cameras.main;
+      const zoom = camera.zoom > 0 ? camera.zoom : 1;
+      const width = camera.width / zoom;
+      const height = camera.height / zoom;
       const ambientOpacity = Math.min(0.3, Math.max(0, (1 - environment.lightIntensity) * 0.35));
       if (ambientOpacity > 0) {
         environmentObjects.push(scene.add.rectangle(
-          width / 2, height / 2, width, height, environment.ambientColor, ambientOpacity,
+          camera.width / 2, camera.height / 2, width, height,
+          environment.ambientColor, ambientOpacity,
         ).setScrollFactor(0).setDepth(3));
       }
       if (environment.fog && environment.fog.opacity > 0) {
         environmentObjects.push(scene.add.rectangle(
-          width / 2, height / 2, width, height, environment.fog.color, environment.fog.opacity,
+          camera.width / 2, camera.height / 2, width, height,
+          environment.fog.color, environment.fog.opacity,
         ).setScrollFactor(0).setDepth(environment.fog.depth));
       }
     }
 
-    environmentObjects.push(...this.renderEffects(
+    const effects = this.renderEffects(
       scene, level, presentation.effects, foregroundDecorations, tileSize,
-    ));
+    );
+    if (presentation.ambientBudget !== undefined) manageAmbientEffects(scene, effects, presentation.ambientBudget);
+    environmentObjects.push(...effects);
+
+    const animationController = this.attachAnimations(
+      scene, presentation, animationTargets, animationClock,
+    );
 
     return Object.freeze({
       images: Object.freeze(images),
       decorationImages: Object.freeze(decorationImages),
       environmentObjects: Object.freeze(environmentObjects),
+      effectObjects: effects,
       pendingExitTiles: Object.freeze(pendingExitTiles),
+      ...(animationController ? { animationController } : {}),
+      animationCount: animationController?.activeCount ?? 0,
     });
+  }
+
+  private attachAnimations(
+    scene: Phaser.Scene,
+    presentation: ResolvedStagePresentation,
+    targets: ReadonlyMap<string, readonly AmbientAnimationTarget[]>,
+    animationClock?: () => number,
+  ): AmbientAnimationController | undefined {
+    const controller = createAmbientAnimationController(presentation.animations ?? [], targets);
+    if (!controller) return undefined;
+    const clock = animationClock ?? (() => scene.time.now);
+    const update = (): void => {
+      controller.applyAt(clock());
+    };
+    const shutdown = (): void => {
+      scene.events.off('update', update);
+      controller.dispose();
+    };
+    scene.events.on('update', update);
+    scene.events.once('shutdown', shutdown);
+    scene.events.once('destroy', shutdown);
+    update();
+    return controller;
   }
 
   /**
@@ -441,8 +494,8 @@ export class StageMapRenderer {
     effects: readonly ResolvedStageEffect[],
     foregroundDecorations: readonly Phaser.GameObjects.Image[],
     tileSize: number,
-  ): readonly Phaser.GameObjects.GameObject[] {
-    const objects: Phaser.GameObjects.GameObject[] = [];
+  ): readonly AmbientObject[] {
+    const objects: AmbientObject[] = [];
     const tileCenter = (value: number): number => value * tileSize + tileSize / 2;
     effects.forEach(effect => {
       if (effect.kind === 'foliage-sway') {
@@ -482,9 +535,46 @@ export class StageMapRenderer {
         }
         return;
       }
+      if (effect.kind === 'lava-bubbles') {
+        const lavaTiles = level.tileMap.flatMap((row, y) => row.flatMap((tile, x) =>
+          tile === 4 ? [{ x, y }] : []));
+        const maximum = Math.min(effect.count ?? 24, lavaTiles.length);
+        for (let index = 0; index < maximum; index += 1) {
+          const tile = lavaTiles[
+            Math.floor(effectUnit(effect.id, index, 'tile') * lavaTiles.length) % lavaTiles.length
+          ];
+          const bubble = scene.add.circle(
+            tileCenter(tile.x) + (effectUnit(effect.id, index, 'jx') - 0.5) * tileSize * 0.6,
+            tileCenter(tile.y) + (effectUnit(effect.id, index, 'jy') - 0.5) * tileSize * 0.6,
+            tileSize * (0.09 + effectUnit(effect.id, index, 'r') * 0.09),
+            effect.color,
+            effect.alpha * (0.6 + effectUnit(effect.id, index, 'alpha') * 0.4),
+          ).setDepth(effect.depth);
+          objects.push(bubble);
+          this.animate(scene, bubble, {
+            y: bubble.y - tileSize * (0.25 + effectUnit(effect.id, index, 'rise') * 0.3),
+            alpha: 0,
+            scaleX: 1.7,
+            scaleY: 1.7,
+            duration: effect.durationMs + index * 37,
+            delay: index * 97,
+            ease: 'Sine.easeOut', repeat: -1,
+          });
+        }
+        return;
+      }
 
       const originX = tileCenter(effect.x ?? 0);
       const originY = tileCenter(effect.y ?? 0);
+      if (effect.falloff) {
+        const light = createGradientLight(scene, originX, originY, effect);
+        objects.push(light);
+        if (effect.amplitude) this.animate(scene, light, {
+          alpha: effect.alpha * (1 - effect.amplitude),
+          duration: effect.durationMs, ease: 'Sine.easeInOut', yoyo: true, repeat: -1,
+        });
+        return;
+      }
       if (effect.kind === 'pulse' || effect.kind === 'local-light') {
         const glow = scene.add.circle(
           originX, originY, effect.radius ?? 24, effect.color, effect.alpha,
@@ -525,14 +615,17 @@ export class StageMapRenderer {
       for (let index = 0; index < count; index += 1) {
         const x = originX - width / 2 + effectUnit(effect.id, index, 'x') * width;
         const y = originY - height / 2 + effectUnit(effect.id, index, 'y') * height;
-        const spirit = effect.kind === 'spirits';
+        const rising = effect.kind === 'spirits' || effect.kind === 'ember-rise';
+        const radius = effect.kind === 'ember-rise'
+          ? 1.2 + effectUnit(effect.id, index, 'r') * 1.4
+          : rising ? 2 + effectUnit(effect.id, index, 'r') * 2 : 1 + effectUnit(effect.id, index, 'r') * 1.6;
         const mote = scene.add.circle(
-          x, y, spirit ? 2 + effectUnit(effect.id, index, 'r') * 2 : 1 + effectUnit(effect.id, index, 'r') * 1.6,
+          x, y, radius,
           effect.color, effect.alpha * (0.55 + effectUnit(effect.id, index, 'a') * 0.45),
         ).setDepth(effect.depth);
         objects.push(mote);
         const direction = index % 2 === 0 ? 1 : -1;
-        this.animate(scene, mote, spirit ? {
+        this.animate(scene, mote, rising ? {
           y: y - height * (0.55 + effectUnit(effect.id, index, 'rise') * 0.45),
           x: x + direction * (effect.amplitude ?? 18),
           alpha: 0,

@@ -115,29 +115,52 @@ describe('GameScene dialogue modal integration', () => {
   it('lets the real controls guide dismiss its top-level interactive backdrop', () => {
     const { scene, state } = sceneShell();
     let dismiss: (() => void) | undefined;
-    const background: SceneState = {
+    const makeRectangle = () => ({
       setStrokeStyle: jest.fn(function (this: SceneState) { return this; }),
       setScrollFactor: jest.fn(function (this: SceneState) { return this; }),
       setDepth: jest.fn(function (this: SceneState) { return this; }),
+      setSize: jest.fn(function (this: SceneState) { return this; }),
       setInteractive: jest.fn(function (this: SceneState) { return this; }),
-      once: jest.fn((_event: string, callback: () => void) => {
-        dismiss = callback;
-        return background;
+      setFillStyle: jest.fn(function (this: SceneState) { return this; }),
+      on: jest.fn(function (this: SceneState) { return this; }),
+      once: jest.fn(function (this: SceneState, event: string, callback: () => void) {
+        if (event === 'pointerdown') dismiss = callback;
+        return this;
       }),
       destroy: jest.fn(),
-    };
+    });
+    const background = makeRectangle();
+    const buttonBackground = makeRectangle();
+    const values = new Map<string, unknown>();
     const panel = {
       setScrollFactor: jest.fn(function (this: SceneState) { return this; }),
       setDepth: jest.fn(function (this: SceneState) { return this; }),
       add: jest.fn(),
+      setData: jest.fn(function (this: SceneState, key: string, value: unknown) {
+        values.set(key, value);
+        return this;
+      }),
+      getData: jest.fn((key: string) => values.get(key)),
       destroy: jest.fn(),
     };
-    const text = { setOrigin: jest.fn(function (this: SceneState) { return this; }) };
+    const text = {
+      height: 20,
+      setOrigin: jest.fn(function (this: SceneState) { return this; }),
+      setY: jest.fn(function (this: SceneState) { return this; }),
+    };
     Object.assign(state, {
       add: {
-        rectangle: jest.fn(() => background),
+        rectangle: jest.fn()
+          .mockReturnValueOnce(background)
+          .mockReturnValueOnce(buttonBackground),
         container: jest.fn(() => panel),
         text: jest.fn(() => text),
+      },
+      cameras: { main: { width: 1280, height: 720 } },
+      input: { keyboard: { on: jest.fn(), off: jest.fn() } },
+      events: { once: jest.fn() },
+      tweens: {
+        add: jest.fn(({ onComplete }: { onComplete: () => void }) => onComplete()),
       },
       player: {
         combatInputEnabled: true,
@@ -156,7 +179,7 @@ describe('GameScene dialogue modal integration', () => {
 
     state.showControlsGuide();
 
-    expect(state.add.rectangle).toHaveBeenCalledWith(640, 390, 680, 330, 0x100b18, 0.96);
+    expect(state.add.rectangle).toHaveBeenNthCalledWith(1, 640, 360, 760, 1, 0x100b18, 0.96);
     expect(background.setInteractive).toHaveBeenCalledWith({ useHandCursor: true });
     expect(panel.add).toHaveBeenCalledWith(expect.not.arrayContaining([background]));
     expect(state.physics.world.pause).toHaveBeenCalledTimes(1);

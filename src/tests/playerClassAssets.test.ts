@@ -152,7 +152,8 @@ describe('authored Amazonian player-class assets', () => {
     expect(creator).toContain("setDisplaySize(260, 260)");
     expect(creator).toContain("wordWrap: { width: 330, useAdvancedWrap: true }");
     expect(creator).toContain("setOrigin(0.5, 0)");
-    expect(game).toContain("wordWrap: { width: 285, useAdvancedWrap: true }");
+    expect(game).toContain('const bodyWidth = panelWidth - 56;');
+    expect(game).toContain("wordWrap: { width: bodyWidth, useAdvancedWrap: true }");
     expect(game).toContain("fontSize: '12px'");
   });
 

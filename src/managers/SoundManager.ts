@@ -4,8 +4,17 @@
 // and boss roars dynamically without external audio assets.
 
 import type { ResolvedStageAudioProfile, ResolvedStageSound, StageAudioEvent } from '../stages/contracts';
+import { sampleSpatialAudio } from './SpatialStageAudio';
 
 export type StageAudioApplyStatus = 'started' | 'unchanged' | 'blocked' | 'disabled' | 'stopped';
+
+type ResolvedEmitter = NonNullable<ResolvedStageAudioProfile['emitters']>[number];
+interface StageAudioLoop {
+  oscillator: OscillatorNode;
+  gain: GainNode;
+  emitter?: ResolvedEmitter;
+  panner?: StereoPannerNode;
+}
 
 export class SoundManager {
   private static ctx: AudioContext | null = null;
@@ -19,7 +28,8 @@ export class SoundManager {
   private static effectsVolume = 0.9;
   private static desiredStageProfile?: ResolvedStageAudioProfile;
   private static activeStageProfileId?: string;
-  private static stageLoops: Array<{ oscillator: OscillatorNode; gain: GainNode }> = [];
+  private static stageLoops: StageAudioLoop[] = [];
+  private static nextSpatialUpdate = 0;
   private static retryHandler?: () => void;
 
   public static setEnabled(enabled: boolean): void {
@@ -110,9 +120,26 @@ export class SoundManager {
     [profile.music, profile.ambient].forEach(sound => {
       if (sound) this.stageLoops.push(this.createStageLoop(context, sound, profile.masterVolume));
     });
+    profile.emitters?.forEach(emitter => {
+      this.stageLoops.push(this.createStageLoop(context, emitter.sound, 0, emitter));
+    });
     this.activeStageProfileId = profile.id;
     this.removeStageAudioRetry();
     return 'started';
+  }
+
+  public static updateStageListener(x: number, y: number, paused = false): void {
+    const context = this.ctx;
+    const profile = this.desiredStageProfile;
+    if (!this.enabled || !context || !profile?.emitters ||
+        this.activeStageProfileId !== profile.id || (!paused && context.currentTime < this.nextSpatialUpdate)) return;
+    this.nextSpatialUpdate = context.currentTime + 0.08;
+    for (const { emitter, gain, panner } of this.stageLoops) {
+      if (!emitter) continue;
+      const sample = sampleSpatialAudio(emitter, { x, y }, emitter.sound.volume * profile.masterVolume);
+      gain.gain.setTargetAtTime(paused ? 0 : sample.gain, context.currentTime, 0.12);
+      panner?.pan.setTargetAtTime(sample.pan, context.currentTime, 0.12);
+    }
   }
 
   public static playStageEvent(event: StageAudioEvent): boolean {
@@ -165,21 +192,27 @@ export class SoundManager {
     context: AudioContext,
     sound: ResolvedStageSound,
     masterVolume: number,
-  ): { oscillator: OscillatorNode; gain: GainNode } {
+    emitter?: ResolvedEmitter,
+  ): StageAudioLoop {
     const oscillator = context.createOscillator();
     const gain = context.createGain();
     oscillator.type = sound.waveform;
     oscillator.frequency.setValueAtTime(sound.frequency, context.currentTime);
     gain.gain.setValueAtTime(sound.volume * masterVolume, context.currentTime);
     oscillator.connect(gain);
-    gain.connect(this.musicBus ?? context.destination);
+    const bus = this.musicBus ?? context.destination;
+    const panner = emitter && typeof context.createStereoPanner === 'function' ? context.createStereoPanner() : undefined;
+    if (panner) {
+      gain.connect(panner);
+      panner.connect(bus);
+    } else gain.connect(bus);
     oscillator.start();
-    return { oscillator, gain };
+    return { oscillator, gain, emitter, panner };
   }
 
   private static stopStageLoops(): void {
     const context = this.ctx;
-    this.stageLoops.forEach(({ oscillator, gain }) => {
+    this.stageLoops.forEach(({ oscillator, gain, panner }) => {
       try {
         if (context) {
           gain.gain.cancelScheduledValues(context.currentTime);
@@ -188,11 +221,13 @@ export class SoundManager {
         } else oscillator.stop();
         oscillator.disconnect();
         gain.disconnect();
+        panner?.disconnect();
       } catch {
         // A browser may already have disposed a node during scene shutdown.
       }
     });
     this.stageLoops = [];
+    this.nextSpatialUpdate = 0;
     this.activeStageProfileId = undefined;
   }
 

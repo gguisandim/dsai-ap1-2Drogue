@@ -119,6 +119,7 @@ export type {
   StageResumeState,
   LoadedStage,
   ChapterVisualResources,
+  ResolvedStageAmbientAnimation,
   ResolvedStageDecorationVisual,
   ResolvedStageAudioProfile,
   ResolvedStageEnvironment,
@@ -128,6 +129,8 @@ export type {
   ResolvedStageSprite,
   ResolvedStageTexture,
   ResolvedStageTileVisual,
+  StageAmbientAnimationDefinition,
+  StageAmbientAnimationKind,
   StageDecorationVisualDefinition,
   StageAudioEvent,
   StageAudioProfileDefinition,
@@ -257,7 +260,7 @@ export {
 export type { CampaignCompositionIdentityParts } from './runtime/CampaignCompositionService';
 export { PhysicalExitResolver } from './runtime/PhysicalExitResolver';
 export { CampaignExitBinder } from './runtime/CampaignExitBinder';
-export { createLegacyStageModule, registerLegacyStages } from './compatibility/LegacyStageAdapter';
+export { createLegacyStageModule, registerLegacyStages, resolveLegacyVersePresentation } from './compatibility/LegacyStageAdapter';
 export { MIGRATED_LEGACY_STAGE_IDS } from './compatibility/LegacyStageAdapter';
 export { LegacyLevelAdapter } from './compatibility/LegacyLevelAdapter';
 export { ProceduralStageAdapter } from './compatibility/ProceduralStageAdapter';

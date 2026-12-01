@@ -1,5 +1,280 @@
 # Diário de desenvolvimento
 
+## 2026-11-30 — Retomada da Etapa 9.34, interface responsiva e catálogo
+
+- Retomada na `main` preservando alterações locais válidas. A interrupção
+  ocorreu durante a compilação, quando o catálogo novo lia `encounter` como
+  obrigatório; o encounter opcional agora é tratado corretamente.
+- O layout compartilhado mede pilhas e fileiras de ações. Tutorial, diálogo,
+  HUD, loja, catálogo e Forja foram ajustados; abas e submenus usam o fundo
+  florestal comum. O catálogo inclui NPCs de fases carregáveis, encontros
+  únicos nomeados e os personagens e armas já registrados, sem variantes
+  visuais genéricas duplicadas.
+- O tutorial apresenta COMEÇAR, testado por teclado e toque. A checagem real
+  no Chromium cobre seis viewports, abas/paginação, diálogo de fase
+  e loja, além dos modos e criação de personagem. As capturas comparativas
+  estão em
+  [etapa-9-34](screenshots/evidence/etapa-9-34).
+- O conteúdo dos adversários e as regras de combate foram preservados.
+  Os gates e o build (com typecheck) passaram; a suíte completa aprovou 1.279
+  testes em 116 suítes. O Pages validou 95 arquivos, 94 assets e 92 URLs; a
+  auditoria de segredos e `git diff --check` também passaram. Jest registrou
+  aviso de encerramento forçado de um worker, apesar do código de saída 0. Não
+  há script de lint configurado. A publicação e a verificação do workflow
+  remoto ficam pendentes do commit/push; veja o
+  [checkpoint](modernizacao-catalogo.md).
+
+## 2026-11-30 — Etapa 9.33, consolidação do catálogo
+
+- O seletor usa as capturas finais da Torre do Relógio e do Inferno.
+  A regressão carrega as 19 fases e as oito variantes, valida os 27
+  PNG e verifica o gameplay e os sprites das dez fases contra a base.
+  O [checkpoint](modernizacao-catalogo.md) reúne as evidências,
+  a contagem de código e os limites das medições visuais.
+
+## 2026-11-30 — Etapa 9.32, Santuário Proibido
+
+- A câmara da chave recebe inscrições em bronze, alvenaria com relevo e
+  luz localizada. O ajuste visual reforça o contraste entre piso e parede.
+  A porta de retorno, a chave, os encontros e a emboscada foram preservados.
+
+## 2026-11-30 — Etapa 9.31, Galeria Sombria
+
+- Ardósia violeta, arcos e lanternas frias delimitam as câmaras.
+  A névoa segue o corredor com iluminação em gradiente. O seletor e
+  a travessia direta preservam a amboscada e as duas portas. O
+  [relatório](modernizacao-catalogo.md) reúne capturas e amostras.
+
+## 2026-11-30 — Etapa 9.30, Átrio dos Ecos
+
+- Pedra verde, bronze e placas memoriais marcam a primeira câmara. O
+  adaptador resolve as mesmas texturas e efeitos no seletor e na travessia
+  direta, preservando as portas, adversários e itens. O pacote e o
+  compositor ficam disponíveis para Galeria e Santuário.
+
+## 2026-11-30 — Etapa 9.29, Torre de Ithavoll
+
+- Piso e alvenaria dourados, feixes pulsantes, estrelas e selo animado
+  organizam a composição da sala. A definição legada de gameplay
+  permanece integral. A captura e as amostras estão vinculadas no
+  [checkpoint](modernizacao-catalogo.md).
+
+## 2026-11-30 — Etapa 9.28, Travessia do Limbo
+
+- Mármore lascado e balizas ciano marcam as pontes. O vazio ganhou textura
+  própria. A evolução do relógio ambiental anima relógios, detritos e
+  portais e mantém a leitura dos perigos. Os adversários seguem o registro
+  legado. O [relatório consolidado](modernizacao-catalogo.md) registra as
+  capturas e as amostras.
+
+## 2026-11-30 — Retomada da Etapa 9.27, Cripta das Bruxas
+
+- O OpenCode deixou a SPEC, o ajuste de viewport e a implementação local
+  de cinco conjuntos decorativos. O Codex preservou os arquivos e concluiu
+  as capturas, a inspeção visual e a validação da retomada.
+- O teste de integração confirma os adversários legados e a preservação do
+  mapa, ondas e itens. A imagem final não apresenta as faixas retangulares
+  que motivaram a correção. A prévia que veio da sessão anterior foi guardada.
+- O [checkpoint](modernizacao-catalogo.md) registra a comparação de
+  desempenho. A aprovação visual humana permanece pendente.
+
+## 2026-11-30 — Etapa 9.26, Inferno, lava e atmosfera
+
+- O Inferno recebeu um atlas próprio de obsidiana, basalto e magma, com piso,
+  parede, pilar e lava em 16 quadros. As decorações autorais mantêm posição,
+  escala e rotação; a composição setorial acrescenta chaminés de magma,
+  espirais de obsidiana, braseiros, quedas de lava e lajes rachadas em quatro
+  nichos, com espaçamento mínimo de três tiles e reserva de atores, patrulhas,
+  ondas, itens e adereços autorais.
+- Dois efeitos ambientais reutilizáveis foram adicionados: bolhas de lava
+  amostradas deterministicamente dos tiles de hazard e brasas ascensionais em
+  área declarada. Ambos são validados pelo registro visual, usam o orçamento
+  ambiental e não alteram o mapa lógico. As animações existentes cintilam as
+  chamas, oscilam as correntes e deslocam os geysers.
+- Os adversários, o mapa lógico, as colisões, as ondas, os itens, a progressão
+  e a trilha original permanecem idênticos à referência legada.
+- A [captura anterior](evidence/etapa-9-26/antes.png) e a
+  [captura atual](evidence/etapa-9-26/depois.png) usam a mesma câmera WebGL,
+  460 × 250, sem atores ou HUD, com a animação congelada em 1.300 ms.
+  A aprovação visual humana está pendente.
+- Cinco amostras por configuração, com 45 intervalos de frame por amostra,
+  no mesmo Chromium headless, enquadramento e build de desenvolvimento.
+  O legado foi medido resolvendo a apresentação legada no mesmo mapa.
+  As métricas usam medianas por configuração, exceto o pior FPS instantâneo
+  observado e a contagem de efeitos após a amostragem.
+
+| Configuração | Montagem | FPS médio | Pior FPS | Frame mediano / p95 | Heap JS | Objetos | Efeitos ativos / criados | Animações |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Legada | 18,4 ms | 60,0 | 58,5 | 16,7 / 16,9 ms | 44,95 MiB | 1.604 | 0 / 0 | 0 |
+| Inferno modernizado | 27,1 ms | 60,0 | 20,0 | 16,7 / 16,9 ms | 46,57 MiB | 1.684 | 36 / 47 | 8 |
+
+O pior FPS de 20,0 ocorreu na primeira amostra moderna, um outlier de
+inicialização; as demais amostras ficaram entre 58,8 e 59,5. As medições
+incluem todos os objetos de cenário montados e a prévia ambiental em repouso.
+O heap é o da página Chromium. A prévia não mede combate, memória de GPU nem
+chamadas de desenho.
+
+Passaram 4 testes dirigidos, 1.258 testes em 108 suítes, build, gates,
+auditoria de segredos e verificação de whitespace.
+
+## 2026-11-30 — Etapa 9.25, Torre do Relógio
+
+- A Torre recebeu um atlas próprio de latão, cobre, madeira escura e pedra,
+  com piso, parede, pilar e mecanismos em 16 quadros. As decorações autorais
+  mantêm posição, escala e rotação; a composição setorial acrescenta rodas de
+  escape, contrapesos e válvulas em quatro nichos, com espaçamento mínimo de
+  três tiles e reserva de atores, patrulhas, ondas e itens.
+- Um contrato declarativo de animação ambiental aceita rotação contínua,
+  oscilação, deslocamento vertical e cintilação por adereço. Período,
+  amplitude, fase e grupo de sincronização são validados pelo registro visual.
+  O controlador compartilha o relógio da cena, preserva a pose-base e libera
+  as inscrições no encerramento. O World Lab projeta as animações, expõe seus
+  parâmetros no inspetor e marca os adereços animados. A captura aceita um
+  instante determinístico para a evidência.
+- Os adversários, o mapa lógico, as colisões, as ondas, os itens, a progressão
+  e a trilha original permanecem idênticos à referência legada.
+- A [captura anterior](evidence/etapa-9-25/antes.png) e a
+  [captura atual](evidence/etapa-9-25/depois.png) usam a mesma câmera WebGL,
+  460 × 250, sem atores ou HUD, com a animação congelada em 1.300 ms.
+  A aprovação visual humana está pendente.
+- Cinco amostras por configuração, com 45 intervalos de frame por amostra,
+  no mesmo Chromium headless, enquadramento e build de desenvolvimento.
+  O legado foi medido resolvendo a apresentação legada no mesmo mapa.
+  As métricas usam medianas por configuração, exceto o pior FPS instantâneo
+  observado e a contagem de efeitos após a amostragem.
+
+| Configuração | Montagem | FPS médio | Pior FPS | Frame mediano / p95 | Heap JS | Objetos | Efeitos ativos / criados | Animações |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Legada | 27,2 ms | 60,0 | 58,1 | 16,7 / 16,8 ms | 44,23 MiB | 1.000 | 0 / 0 | 0 |
+| Torre modernizada | 37,9 ms | 60,0 | 52,1 | 16,7 / 16,8 ms | 46,17 MiB | 1.059 | 22 / 27 | 10 |
+
+As medições incluem todos os objetos de cenário montados e a prévia
+ambiental em repouso. O heap é o da página Chromium. A prévia não mede
+combate, memória de GPU nem chamadas de desenho.
+
+Passaram 4 testes dirigidos, 1.254 testes em 107 suítes, build, gates,
+auditoria de segredos e verificação de whitespace.
+
+## 2026-11-30 — Etapa 9.24, Ruínas do Coliseu
+
+- O Coliseu recebeu um atlas próprio de arenito queimado, degraus de
+  travertino e ferro envelhecido. As decorações autorais existentes mantêm
+  posição e escala; a composição setorial acrescenta seis troféus e escombros
+  nos anéis superior e inferior, com espaçamento mínimo de três tiles e
+  reserva das posições de atores, patrulhas, ondas e itens.
+- O perfil espacial aditivo sintetiza três fontes no registro de áudio
+  existente. Distância e deslocamento horizontal controlam ganho e panorama
+  estéreo com transição suave; pausa, retomada, desativação e saída liberam
+  osciladores e panners. O World Lab projeta posição, raio e ganho das fontes
+  e desenha as regiões no inspetor. Partículas e luzes reutilizam o orçamento
+  ambiental de 20 efeitos.
+- Os adversários, o mapa lógico, as colisões, as ondas, os itens, a
+  progressão e a trilha original permanecem idênticos à referência legada.
+- A [captura anterior](evidence/etapa-9-24/antes.png) e a
+  [captura atual](evidence/etapa-9-24/depois.png) usam a mesma câmera WebGL,
+  460 × 250, sem atores ou HUD. Somente o resumo do Coliseu foi regenerado.
+  A aprovação visual humana está pendente.
+- Três amostras por configuração, com 45 intervalos de frame por amostra,
+  no mesmo Chromium headless, enquadramento e build de desenvolvimento.
+  O legado foi medido resolvendo a apresentação legada no mesmo mapa.
+  As métricas usam medianas por configuração, exceto o pior FPS instantâneo
+  observado e a contagem de efeitos após a amostragem.
+
+| Configuração | Montagem | FPS médio | Pior FPS | Frame mediano / p95 | Heap JS | Objetos | Efeitos ativos / criados |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Legada | 32,8 ms | 60,0 | 59,5 | 16,7 / 16,8 ms | 44,36 MiB | 1.028 | 0 / 0 |
+| Coliseu modernizado | 43,3 ms | 60,0 | 58,8 | 16,7 / 16,8 ms | 45,67 MiB | 1.079 | 20 / 26 |
+
+As medições incluem todos os objetos de cenário montados e a prévia
+ambiental em repouso. O heap é o da página Chromium. A prévia não mede
+combate, memória de GPU nem chamadas de desenho.
+
+Passaram 5 testes dirigidos, 1.250 testes em 106 suítes, build, gates,
+auditoria de segredos e verificação de whitespace.
+
+## 2026-11-30 — Etapa 9.23, Ruas de Vigrid
+
+- A praça recebeu passagens de pedra, estuque, telhas, toldos e quatro
+  fachadas de primeiro plano. As fachadas ajustam a ordem visual e a
+  opacidade perto do jogador, usando os mesmos limites na prévia do World
+  Lab. A iluminação reaproveita gradientes, motas e o orçamento da 9.22.
+- O mapa, os adversários legados e as ondas permanecem preservados.
+  A [auditoria e o checklist](modernizacao-catalogo.md) registram as
+  capturas, os hashes e a comparação de desempenho.
+
+## 2026-11-30 — Etapa 9.22, Nave da Catedral de Vigrid
+
+- A Nave recebeu mármore com veios, colunas, bancos, mosaicos, detalhes em
+  bronze e água em pixel art. As posições dos adereços existentes foram
+  mantidas e a composição regional distribui 11 novos ornamentos. O teste
+  compara todos os visuais dos adversários com a referência legada.
+- A iluminação tem duas curvas de atenuação, fontes estáticas e pulsantes.
+  Os gradientes sobrepostos delimitam as zonas da entrada, da água e do
+  altar. A Nave usa um limite de 24 efeitos visíveis. O renderizador oculta
+  e pausa efeitos afastados da câmera. O inspetor estrutural do World Lab
+  mostra as fontes e abre a prévia com intensidade, alcance, camada e limite
+  ajustáveis, além de exibir a contagem de efeitos ativos.
+- A [captura anterior](evidence/etapa-9-22/antes.png) e a
+  [captura atual](../src/assets/stage-summaries/level-02-nave--default.png)
+  usam a mesma câmera WebGL, a 460 × 250, sem atores ou HUD. Somente o resumo
+  da Nave foi regenerado. A aprovação visual humana está pendente.
+- Três amostras por configuração, com 45 intervalos de frame por amostra,
+  no mesmo Chromium headless, enquadramento e build de desenvolvimento.
+  O legado foi medido resolvendo a apresentação legada no mesmo mapa.
+  As métricas abaixo usam medianas por configuração, exceto o pior FPS
+  instantâneo observado e a contagem de efeitos após a amostragem.
+
+| Configuração | Montagem | FPS médio | Pior FPS | Frame mediano / p95 | Heap JS | Objetos | Efeitos ativos / criados |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Legada | 18,7 ms | 60,0 | 58,1 | 16,7 / 16,9 ms | 43,25 MiB | 1.000 | 0 / 0 |
+| Nave, limite 24 | 21,2 ms | 60,0 | 58,8 | 16,7 / 16,9 ms | 45,09 MiB | 1.080 | 23 / 32 |
+| Nave, limite 8 | 16,7 ms | 60,0 | 57,8 | 16,7 / 16,9 ms | 45,44 MiB | 1.080 | 8 / 32 |
+
+Os números incluem todos os objetos de cenário montados e medem a prévia
+ambiental em repouso. O heap é o da página Chromium. A prévia não mede
+combate, memória de GPU nem chamadas de desenho. O orçamento limita a
+atividade dos efeitos sem variar sua alocação inicial.
+
+Passaram 33 testes dirigidos, 1.243 testes em 104 suítes, build, gates,
+validação do Pages, auditoria de segredos e verificação de whitespace.
+
+## 2026-11-30 — Etapa 9.21.1, adversários do Vestíbulo
+
+- A avaliação humana aprovou o cenário da 9.21 e reprovou a substituição
+  visual dos adversários. A remoção das substituições do Vestíbulo volta a
+  usar a configuração legada de todos os arquétipos. O Affinity vermelho
+  volta a usar `enemy_melee_anim`, o tint `0xf2cf68`, a escala 1 e os
+  quadros de movimento, ataque e dano registrados pelo Boot original.
+- O cenário aprovado, o resumo do seletor e os dados de gameplay
+  permanecem idênticos. O AGENTS.md passa a exigir autorização humana
+  explícita para alterar a apresentação ou o comportamento de adversários.
+- As duas evidências WebGL usam o cenário aprovado e exibem quadros de
+  movimento, ataque e dano de Affinity na escala e com o tint do jogo.
+  [Apresentação reprovada](evidence/etapa-9-21-1/affinity-reprovado.png) ·
+  [Apresentação restaurada](evidence/etapa-9-21-1/affinity-restaurado.png)
+- A validação aprovou 20 testes dirigidos, 1.238 testes na suíte completa,
+  build, gates, validação do Pages, auditoria de segredos e whitespace.
+
+## 2026-11-27 — Etapa 9.21, Vestíbulo de Vigrid
+
+- O Vestíbulo recebeu um atlas de mármore, alvenaria, colunas, vitrais e
+  ornamentos em pixel art. Os 14 adereços originais mantêm suas posições.
+  Doze novos elementos ocupam bordas autorizadas entre entrada, alas e saída.
+- A composição agora aceita adjacência ortogonal e exclui posições reservadas
+  por itens, inimigos, ondas e patrulhas. As seis luzes acompanham a posição
+  resolvida das luminárias. Os adversários reutilizam a apresentação Puny
+  da Passagem, com tons próprios e os mesmos parâmetros de combate do Vestíbulo.
+- O ambiente foi inspecionado pelas [capturas WebGL antes](evidence/etapa-9-21/antes.png)
+  e [depois](../src/assets/stage-summaries/level-01-vestibule--default.png),
+  com o mesmo enquadramento de 460 × 250. Somente o resumo do Vestíbulo foi
+  regenerado. A homologação humana segue pendente.
+- Em uma amostra por versão, a montagem passou de 46,3 para 53,1 ms e o
+  heap JavaScript do Chromium de 43,09 para 44,15 MiB. A medição não cobre
+  FPS em combate, recursos nativos ou memória da GPU.
+- A execução de fechamento em 2026-11-30 aprovou 1.238 testes em 103 suítes.
+  Também passaram os 23 testes dirigidos, gates, build, validação do
+  artefato do Pages, auditoria de segredos e verificação de whitespace.
+
 ## 2026-11-27 — Etapa 9.20, A Passagem Esquecida
 
 - A cripta recebeu alvenaria em pixel art, variações de piso e parede,

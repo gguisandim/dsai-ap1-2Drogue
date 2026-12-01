@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" shape-rendering="crispEdges">
+  <defs>
+    <g id="floor">
+      <path fill="#1b141c" d="M0 0h32v32H0z"/>
+      <path fill="#251c28" d="M0 0h16v16H0zm16 16h16v16H16z"/>
+      <path fill="#120d13" d="M0 15h32v2H0zM15 0h2v32h-2z"/>
+      <path fill="#3a2a36" d="M3 3h3v2H3zm22 5h4v2h-4zM6 22h5v2H6zm19 4h4v2h-4z"/>
+      <path fill="#6b2a18" d="M8 9h2v6H8zm17 13h2v5h-2z"/>
+    </g>
+    <g id="wall">
+      <path fill="#2a1a1a" d="M0 0h32v32H0z"/>
+      <path fill="#3d2620" d="M0 2h30v9H0zm0 13h30v9H0z"/>
+      <path fill="#5a3628" d="M0 2h30v2H0zm0 13h30v2H0z"/>
+      <path fill="#170e0d" d="M0 11h30v2H0zm0 11h30v2H0zM4 2h2v9H4zm20 0h2v9h-2zM10 15h2v9h-2zm16 0h2v9h-2z"/>
+      <path fill="#c24a12" d="M8 5h1v3H8zm14 16h1v3h-1z"/>
+    </g>
+    <g id="pillar">
+      <path fill="#140f16" d="M0 0h32v32H0z"/>
+      <path fill="#2c2230" d="M7 4h18v24H7z"/>
+      <path fill="#44354a" d="M7 4h4v24H7zM21 4h4v24h-4z"/>
+      <path fill="#6b556e" d="M4 2h24v4H4zm0 24h24v4H4z"/>
+      <path fill="#d24a14" d="M12 9h2v6h-2zm7 8h2v7h-2zM14 20h5v2h-5z"/>
+    </g>
+    <g id="lava">
+      <path fill="#8a1c00" d="M0 0h32v32H0z"/>
+      <path fill="#e24a00" d="M0 4h32v24H0z"/>
+      <path fill="#ff8a1c" d="M0 8h32v14H0z"/>
+      <path fill="#2a120c" d="M2 2h8v4H2zm18 6h10v4H20zM4 24h12v5H4zm19-4h6v6h-6z"/>
+      <path fill="#ffc24a" d="M6 12h4v3H6zm15 6h5v3h-5zM13 20h4v3h-4z"/>
+      <path fill="#fff0b0" d="M7 13h2v1H7zm16 7h2v1h-2z"/>
+    </g>
+    <g id="magma-vent">
+      <path fill="#1a1014" d="M2 18h28v12H2z"/>
+      <path fill="#3a2420" d="M5 14h22v6H5z"/>
+      <path fill="#5c3428" d="M8 10h16v5H8z"/>
+      <path fill="#d24a12" d="M12 6h8v6h-8z"/>
+      <path fill="#ff8a1c" d="M14 4h4v6h-4z"/>
+      <path fill="#ffe0a0" d="M15 4h2v3h-2z"/>
+      <path fill="#2a1a16" d="M0 20h6v8H0zm26 0h6v8h-6z"/>
+    </g>
+    <g id="obsidian-spire">
+      <path fill="#140f16" d="M14 2h4v30h-4z"/>
+      <path fill="#2c2230" d="M10 8h12v24H10z"/>
+      <path fill="#44354a" d="M10 8h4v24h-4z"/>
+      <path fill="#6b556e" d="M13 3h6v5h-6z"/>
+      <path fill="#b03a10" d="M15 12h2v8h-2z"/>
+      <path fill="#2a1a16" d="M4 26h8v6H4zm16 0h8v6h-8z"/>
+    </g>
+    <g id="ember-brazier">
+      <path fill="#2a1a16" d="M8 22h16v8H8z"/>
+      <path fill="#4a2a20" d="M6 20h20v4H6z"/>
+      <path fill="#6b3a28" d="M10 26h4v4h-4zm8 0h4v4h-4z"/>
+      <path fill="#c24a12" d="M10 12h12v8H10z"/>
+      <path fill="#ff8a1c" d="M12 8h8v6h-8z"/>
+      <path fill="#ffc24a" d="M14 4h4v6h-4z"/>
+      <path fill="#fff0b0" d="M15 3h2v4h-2z"/>
+    </g>
+    <g id="lava-fall">
+      <path fill="#1a1014" d="M2 0h28v6H2z"/>
+      <path fill="#e24a00" d="M10 6h12v24H10z"/>
+      <path fill="#ff8a1c" d="M13 6h6v22h-6z"/>
+      <path fill="#ffc24a" d="M15 8h2v18h-2z"/>
+      <path fill="#d24a12" d="M6 28h20v4H6z"/>
+      <path fill="#3a2420" d="M4 24h6v6H4zm18 0h6v6h-6z"/>
+    </g>
+    <g id="bone-altar">
+      <path fill="#1a1014" d="M4 24h24v8H4z"/>
+      <path fill="#4a2a20" d="M6 20h20v4H6z"/>
+      <path fill="#c9b58a" d="M11 8h10v12H11z"/>
+      <path fill="#8a7656" d="M11 8h10v3H11z"/>
+      <path fill="#2a1a16" d="M14 12h2v3h-2zm4 0h2v3h-2zm-3 6h4v2h-4z"/>
+      <path fill="#b03a10" d="M6 16h3v6H6zm17 0h3v6h-3z"/>
+    </g>
+    <g id="chain-hook">
+      <path fill="#5a4a42" d="M14 0h4v6h-4zM12 6h8v6h-8zM14 12h4v6h-4zM12 18h8v6h-8z"/>
+      <path fill="#8a7a6a" d="M15 1h2v3h-2zm-1 5h4v3h-4zm1 5h2v3h-2zm-1 5h4v3h-4z"/>
+      <path fill="#3a2f2a" d="M8 24h16v4H8z"/>
+      <path fill="#8a7a6a" d="M10 26h4v6h-4zm8 0h4v6h-4z"/>
+      <path fill="#c24a12" d="M13 24h6v2h-6z"/>
+    </g>
+    <g id="cracked-slab">
+      <path fill="#251c28" d="M0 0h32v32H0z"/>
+      <path fill="#3a2a36" d="M2 2h28v28H2z"/>
+      <path fill="#120d13" d="M4 4h24v2H4zm0 22h24v2H4z"/>
+      <path fill="#d24a12" d="M6 6h2v8H6zm4 6h8v2H10zm8 4h2v10h-2zm-10 4h8v2h-8z"/>
+      <path fill="#ff8a1c" d="M7 7h1v6H7zm7 6h5v1h-5zm6 4h1v8h-1z"/>
+    </g>
+    <g id="skull-pile">
+      <path fill="#1a1014" d="M2 22h28v10H2z"/>
+      <path fill="#3a2420" d="M5 18h22v5H5z"/>
+      <path fill="#c9b58a" d="M8 8h16v12H8z"/>
+      <path fill="#8a7656" d="M8 8h16v3H8zM8 17h16v3H8z"/>
+      <path fill="#2a1a16" d="M11 11h3v4h-3zm7 0h3v4h-3zm-3 6h4v2h-4z"/>
+      <path fill="#b03a10" d="M9 11h1v3H9zm13 0h1v3h-1z"/>
+      <path fill="#5a4a42" d="M6 20h4v4H6zm16 0h4v4h-4z"/>
+    </g>
+  </defs>
+  <g transform="translate(0 0)"><use href="#floor"/></g>
+  <g transform="translate(32 0)"><use href="#floor"/><path fill="#ff6a00" d="M5 7h3v2H5zm19 13h4v2h-4zM12 25h3v2h-3z"/></g>
+  <g transform="translate(64 0)"><use href="#wall"/></g>
+  <g transform="translate(96 0)"><use href="#wall"/><path fill="#ff8a1c" d="M6 6h2v4H6zm19 16h2v4h-2z"/></g>
+  <g transform="translate(0 32)"><use href="#pillar"/></g>
+  <g transform="translate(32 32)"><use href="#pillar"/><path fill="#ff8a1c" d="M12 8h2v5h-2zm7 11h2v6h-2z"/></g>
+  <g transform="translate(64 32)"><use href="#lava"/></g>
+  <g transform="translate(96 32)"><use href="#lava"/><path fill="#fff0b0" d="M5 6h3v2H5zm14 9h4v2h-4zM9 23h3v2H9z"/></g>
+  <g transform="translate(0 64)"><use href="#magma-vent"/></g>
+  <g transform="translate(32 64)"><use href="#obsidian-spire"/></g>
+  <g transform="translate(64 64)"><use href="#ember-brazier"/></g>
+  <g transform="translate(96 64)"><use href="#lava-fall"/></g>
+  <g transform="translate(0 96)"><use href="#bone-altar"/></g>
+  <g transform="translate(32 96)"><use href="#chain-hook"/></g>
+  <g transform="translate(64 96)"><use href="#cracked-slab"/></g>
+  <g transform="translate(96 96)"><use href="#skull-pile"/></g>
+</svg>

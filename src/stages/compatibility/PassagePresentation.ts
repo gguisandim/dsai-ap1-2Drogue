@@ -2,8 +2,8 @@ import type {
   ChapterVisualResources,
   StageDecorationVisualDefinition,
   StagePresentationDefinition,
-  StageSpriteDefinition,
 } from '../contracts';
+import { legacyPunyEnemy, legacyPunyTexture } from './LegacyPunyAppearance';
 
 const atlas = 'texture.passage.masonry';
 const tileset = 'tileset.passage.masonry';
@@ -20,30 +20,14 @@ const decorations: readonly StageDecorationVisualDefinition[] = [
   { id: 'passage.brazier', textureId: atlas, frame: 8, layer: 'foreground', depth: 4.1, scaleClass: 'prop' },
 ];
 
-function enemy(role: string, model: 'warrior' | 'archer', tint: number): StageSpriteDefinition {
-  const animation = `puny_${model}`;
-  return {
-    id: `sprite.passage.${role}`,
-    textureId: `texture.passage.${model}`,
-    tint,
-    scaleClass: 'character',
-    animations: {
-      walk: `${animation}_walk`,
-      attack: `${animation}_attack`,
-      hurt: `${animation}_hurt`,
-      death: `passage_${model}_death`,
-    },
-  };
-}
-
-const guard = enemy('guard', 'warrior', 0xbad0be);
-const watcher = enemy('watcher', 'archer', 0xd9ae9c);
+const guard = legacyPunyEnemy('passage', 'guard', 'warrior', 0xbad0be);
+const watcher = legacyPunyEnemy('passage', 'watcher', 'archer', 0xd9ae9c);
 
 export const PASSAGE_VISUAL_RESOURCES: ChapterVisualResources = {
   textures: [
     { id: atlas, textureKey: 'passage_masonry', frameWidth: 32, frameHeight: 32, frameCount: 9, sourceWidth: 96, sourceHeight: 96, pixelArt: true },
-    { id: 'texture.passage.warrior', textureKey: 'puny_warrior_128', frameWidth: 128, frameHeight: 114, frameCount: 12 },
-    { id: 'texture.passage.archer', textureKey: 'puny_archer_128', frameWidth: 128, frameHeight: 114, frameCount: 12 },
+    legacyPunyTexture('passage', 'warrior'),
+    legacyPunyTexture('passage', 'archer'),
   ],
   tilesets: [{
     id: tileset,

@@ -1,4 +1,7 @@
 import Phaser from 'phaser';
+import { createForestMenuBackdrop } from '../presentation/ForestMenuBackdrop';
+import { createPanelButton, MENU_PANEL } from '../presentation/PanelButton';
+import { layoutButtonRow } from '../presentation/PanelLayout';
 import { ALL_LEVELS, LevelDefinition } from '../data/LevelData';
 import { GENERATED_EDITOR_TOOL_COUNT, LevelEditorModel, TileKind } from '../tools';
 
@@ -47,10 +50,11 @@ export class EditorScene extends Phaser.Scene {
   }
 
   public create(): void {
-    this.cameras.main.setBackgroundColor('#100b18');
+    createForestMenuBackdrop(this);
     this.model = new LevelEditorModel(this.cloneLevel(ALL_LEVELS[this.levelIndex]));
 
-    this.add.rectangle(640, 42, 1280, 84, 0x1b1226);
+    const { width } = this.scale.gameSize;
+    this.add.rectangle(width / 2, 42, width, 84, MENU_PANEL.fill, 0.92);
     this.add.text(28, 18, 'FORJA DE FASES', {
       fontFamily: 'Courier New, monospace', fontSize: '30px', color: '#f6d77a', fontStyle: 'bold',
     });
@@ -58,14 +62,17 @@ export class EditorScene extends Phaser.Scene {
       fontFamily: 'Courier New, monospace', fontSize: '12px', color: '#b89dc7',
     });
 
-    this.levelText = this.add.text(700, 20, '', {
-      fontFamily: 'Courier New, monospace', fontSize: '17px', color: '#decfe5', align: 'right',
-    }).setOrigin(1, 0);
-    this.createButton(730, 40, '◀ FASE', () => this.changeLevel(-1));
-    this.createButton(850, 40, 'FASE ▶', () => this.changeLevel(1));
-    this.createButton(970, 40, 'VALIDAR', () => this.validateLevel());
-    this.createButton(1090, 40, 'EXPORTAR', () => this.exportLevel());
-    this.createButton(1210, 40, 'MENU', () => this.scene.start('MenuScene'));
+    this.levelText = this.add.text(300, 17, '', {
+      fontFamily: 'Courier New, monospace', fontSize: '15px', color: '#decfe5',
+      wordWrap: { width: 340, useAdvancedWrap: true },
+    });
+    this.createActionRow(664, 21, width - 692, [
+      ['◀ FASE', () => this.changeLevel(-1)],
+      ['FASE ▶', () => this.changeLevel(1)],
+      ['VALIDAR', () => this.validateLevel()],
+      ['EXPORTAR', () => this.exportLevel()],
+      ['MENU', () => this.scene.start('MenuScene')],
+    ]);
 
     this.add.text(this.originX, 96, 'MAPA — clique para pintar • SHIFT+clique para preencher • botão direito seleciona', {
       fontFamily: 'Courier New, monospace', fontSize: '12px', color: '#8f7b99',
@@ -105,14 +112,19 @@ export class EditorScene extends Phaser.Scene {
   }
 
   private createSidePanel(): void {
-    this.add.rectangle(977, 330, 540, 410, 0x1b1226, 0.92).setStrokeStyle(2, 0x4b3558);
+    const left = 707;
+    const right = this.scale.gameSize.width - 33;
+    this.add.rectangle((left + right) / 2, 330, right - left, 410, MENU_PANEL.fill, 0.92)
+      .setStrokeStyle(2, MENU_PANEL.border);
     this.add.text(730, 140, 'FERRAMENTAS RÁPIDAS', {
       fontFamily: 'Courier New, monospace', fontSize: '18px', color: '#f6d77a', fontStyle: 'bold',
     });
-    this.createButton(790, 190, 'DESFAZER [Z]', () => this.performUndo(), 128);
-    this.createButton(930, 190, 'REFAZER [Y]', () => this.performRedo(), 128);
-    this.createButton(1070, 190, 'BORDA', () => this.paintBorder(), 128);
-    this.createButton(1210, 190, 'LIMPAR', () => this.clearInterior(), 128);
+    this.createActionRow(left + 23, 171, right - left - 46, [
+      ['DESFAZER [Z]', () => this.performUndo()],
+      ['REFAZER [Y]', () => this.performRedo()],
+      ['BORDA', () => this.paintBorder()],
+      ['LIMPAR', () => this.clearInterior()],
+    ]);
 
     this.add.text(730, 230, 'ATALHOS', {
       fontFamily: 'Courier New, monospace', fontSize: '13px', color: '#b89dc7', fontStyle: 'bold',
@@ -272,14 +284,11 @@ export class EditorScene extends Phaser.Scene {
     });
   }
 
-  private createButton(x: number, y: number, label: string, action: () => void, width = 108): void {
-    const rectangle = this.add.rectangle(x, y, width, 38, 0x2d2038).setStrokeStyle(2, 0x765683).setInteractive({ useHandCursor: true });
-    this.add.text(x, y, label, {
-      fontFamily: 'Courier New, monospace', fontSize: '12px', color: '#decfe5', fontStyle: 'bold',
-    }).setOrigin(0.5);
-    rectangle.on('pointerover', () => rectangle.setFillStyle(0x49304f));
-    rectangle.on('pointerout', () => rectangle.setFillStyle(0x2d2038));
-    rectangle.on('pointerdown', action);
+  private createActionRow(x: number, y: number, width: number, actions: readonly (readonly [string, () => void])[]): void {
+    layoutButtonRow({ x, y, width, height: 38 }, actions.length, 10).forEach((bounds, index) => {
+      const [label, action] = actions[index];
+      createPanelButton(this, bounds.x, bounds.y, bounds.width, bounds.height, label, action);
+    });
   }
 
   private isInsideGrid(x: number, y: number): boolean {

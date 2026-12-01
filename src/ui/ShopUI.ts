@@ -34,17 +34,19 @@ export class ShopUI {
     this.container.add(overlay);
 
     // Shop Panel Container
-    const panel = this.scene.add.rectangle(width / 2, height / 2, 700, 500, 0x1a0f2b, 0.95);
+    const panelWidth = Math.min(700, width - 48);
+    const panelHeight = Math.min(500, height - 48);
+    const panel = this.scene.add.rectangle(width / 2, height / 2, panelWidth, panelHeight, 0x1a0f2b, 0.95);
     panel.setStrokeStyle(3, 0xd4af37, 1);
     this.container.add(panel);
 
     // Title — Gates of Hell
-    const title = this.scene.add.text(width / 2, height / 2 - 220, "THE GATES OF HELL", {
+    const title = this.scene.add.text(width / 2 - panelWidth / 2 + 20, height / 2 - 220, "THE GATES OF HELL", {
       fontFamily: 'Cinzel, Georgia, serif',
       fontSize: '28px',
       color: '#ffd700',
       fontStyle: 'bold'
-    }).setOrigin(0.5);
+    }).setOrigin(0, 0.5);
     this.container.add(title);
 
     const subtitle = this.scene.add.text(width / 2, height / 2 - 190, "Rodin's Treasury of Demon Arms & Relics", {
@@ -65,10 +67,12 @@ export class ShopUI {
     this.container.add(this.haloText);
 
     // Close Button (Press ESC or Click X)
-    const closeBtn = this.scene.add.text(width / 2 + 320, height / 2 - 220, "[X]", {
+    const closeBtn = this.scene.add.text(width / 2 + panelWidth / 2 - 28, height / 2 - panelHeight / 2 + 24, "[X]", {
       fontSize: '22px',
       color: '#ff3366',
-      fontStyle: 'bold'
+      fontStyle: 'bold',
+      backgroundColor: '#301326',
+      padding: { x: 8, y: 4 },
     }).setOrigin(0.5).setInteractive({ useHandCursor: true });
     closeBtn.on('pointerdown', () => this.toggle(false));
     this.container.add(closeBtn);
@@ -109,30 +113,40 @@ export class ShopUI {
 
     // Display first 5 shop entries visually
     shopList.slice(0, 5).forEach((entry, idx) => {
-      const itemBg = this.scene.add.rectangle(width / 2, startY, 640, 60, 0x2d1a40, 0.8);
+      const itemWidth = Math.min(640, width - 80);
+      const itemBg = this.scene.add.rectangle(width / 2, startY, itemWidth, 64, 0x2d1a40, 0.8);
       itemBg.setStrokeStyle(1, 0x663399, 1);
       this.container.add(itemBg);
 
-      const nameTxt = this.scene.add.text(width / 2 - 300, startY - 15, entry.name, {
+      const contentLeft = width / 2 - itemWidth / 2 + 20;
+      const textWidth = Math.max(1, Math.min(330, width / 2 - 90));
+      const nameTxt = this.scene.add.text(contentLeft, startY, entry.name, {
         fontSize: '16px',
         color: '#ffffff',
-        fontStyle: 'bold'
+        fontStyle: 'bold',
+        wordWrap: { width: textWidth, useAdvancedWrap: true },
       });
       this.container.add(nameTxt);
 
       const descTxt = this.scene.add.text(
-        width / 2 - 300,
-        startY + 5,
-        entry.supported ? entry.desc.substring(0, 55) + '...' : 'Efeito indisponível nesta versão.',
+        contentLeft,
+        startY,
+        entry.supported ? entry.desc : 'Efeito indisponível nesta versão.',
         {
           fontSize: '12px',
-          color: entry.supported ? '#bb99dd' : '#776688'
+          color: entry.supported ? '#bb99dd' : '#776688',
+          wordWrap: { width: textWidth, useAdvancedWrap: true },
+          lineSpacing: 2,
         },
       );
       this.container.add(descTxt);
+      const rowHeight = Math.max(64, nameTxt.height + descTxt.height + 24);
+      itemBg.setSize(itemWidth, rowHeight);
+      nameTxt.setY(startY - rowHeight / 2 + 8);
+      descTxt.setY(nameTxt.y + nameTxt.height + 4);
 
       const buyBtn = this.scene.add.text(
-        width / 2 + 220,
+        width / 2 + itemWidth / 2 - 72,
         startY,
         entry.supported ? `BUY (${entry.price} ⏣)` : 'INDISPONÍVEL',
         {
@@ -149,7 +163,7 @@ export class ShopUI {
       }
       this.container.add(buyBtn);
 
-      startY += 70;
+      startY += rowHeight + 8;
     });
   }
 

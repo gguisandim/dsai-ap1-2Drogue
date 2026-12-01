@@ -56,7 +56,9 @@ export type StageEffectKind =
   | 'spirits'
   | 'local-light'
   | 'water-shimmer'
-  | 'foliage-sway';
+  | 'foliage-sway'
+  | 'lava-bubbles'
+  | 'ember-rise';
 
 /**
  * Declarative, visual-only effect. Coordinates and extents use logical tiles;
@@ -76,6 +78,25 @@ export interface StageEffectDefinition {
   readonly count?: number;
   readonly radius?: number;
   readonly amplitude?: number;
+  readonly falloff?: 'soft' | 'focused';
+}
+
+export type StageAmbientAnimationKind = 'rotate' | 'swing' | 'bob' | 'flicker';
+
+/**
+ * Declarative, visual-only animation bound to a registered decoration.
+ * Amplitudes use degrees per period for `rotate`, degrees for `swing`,
+ * pixels for `bob` and a 0..1 alpha fraction for `flicker`.
+ */
+export interface StageAmbientAnimationDefinition {
+  readonly id: string;
+  readonly kind: StageAmbientAnimationKind;
+  readonly decorationId: string;
+  readonly periodMs: number;
+  readonly amplitude: number;
+  /** Normalized 0..1 offset inside the period. */
+  readonly phase?: number;
+  readonly syncGroup?: string;
 }
 
 export interface StageVisualTextureDefinition {
@@ -113,6 +134,11 @@ export interface StageTilesetDefinition {
   readonly tiles: Readonly<Record<StageLogicalTileId, StageTileVisualDefinition>>;
 }
 
+export interface StageDecorationOcclusion {
+  readonly minimumAlpha: number;
+  readonly fadeMs: number;
+}
+
 export interface StageDecorationVisualDefinition {
   readonly id: string;
   readonly textureId: string;
@@ -124,6 +150,7 @@ export interface StageDecorationVisualDefinition {
   readonly tint?: number;
   readonly anchor?: StageVisualAnchor;
   readonly scaleClass?: StageVisualScaleClass;
+  readonly occlusion?: StageDecorationOcclusion;
 }
 
 export interface StageVisualThemeDefinition {
@@ -164,12 +191,22 @@ export interface StageSoundDefinition {
   readonly volume: number;
 }
 
+export interface StageAudioEmitterDefinition {
+  readonly id: string;
+  readonly soundId: string;
+  readonly x: number;
+  readonly y: number;
+  readonly radius: number;
+}
+
 export interface StageAudioProfileDefinition {
   readonly id: string;
   readonly musicSoundId?: string;
   readonly ambientSoundId?: string;
   readonly eventSoundIds?: Readonly<Partial<Record<StageAudioEvent, string>>>;
   readonly masterVolume: number;
+  /** Positions and attenuation radius are expressed in tiles. */
+  readonly emitters?: readonly StageAudioEmitterDefinition[];
 }
 
 export interface StageFogDefinition {
@@ -204,6 +241,8 @@ export interface StagePresentationDefinition {
   readonly audioProfileId?: string;
   readonly environmentId?: string;
   readonly effects?: readonly StageEffectDefinition[];
+  readonly animations?: readonly StageAmbientAnimationDefinition[];
+  readonly ambientBudget?: number;
 }
 
 export interface ResolvedStageTexture {
@@ -234,6 +273,7 @@ export interface ResolvedStageDecorationVisual {
   readonly layer: StageVisualLayer;
   readonly depth: number;
   readonly defaultScale: number;
+  readonly occlusion?: StageDecorationOcclusion;
   readonly tint?: number;
   readonly frame?: number;
   readonly frameWidth?: number;
@@ -286,6 +326,7 @@ export interface ResolvedStageAudioProfile {
   readonly ambient?: ResolvedStageSound;
   readonly eventSounds: Readonly<Partial<Record<StageAudioEvent, ResolvedStageSound>>>;
   readonly masterVolume: number;
+  readonly emitters?: readonly (Omit<StageAudioEmitterDefinition, 'soundId'> & { readonly sound: ResolvedStageSound })[];
 }
 
 export interface ResolvedStageEnvironment {
@@ -296,6 +337,8 @@ export interface ResolvedStageEnvironment {
 }
 
 export interface ResolvedStageEffect extends StageEffectDefinition {}
+
+export interface ResolvedStageAmbientAnimation extends StageAmbientAnimationDefinition {}
 
 export interface ResolvedStagePresentation {
   readonly themeId: string;
@@ -311,4 +354,6 @@ export interface ResolvedStagePresentation {
   readonly audio?: ResolvedStageAudioProfile;
   readonly environment?: ResolvedStageEnvironment;
   readonly effects: readonly ResolvedStageEffect[];
+  readonly animations?: readonly ResolvedStageAmbientAnimation[];
+  readonly ambientBudget?: number;
 }

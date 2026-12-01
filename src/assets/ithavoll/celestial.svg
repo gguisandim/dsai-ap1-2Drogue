@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="96" viewBox="0 0 128 96" shape-rendering="crispEdges">
+  <defs>
+    <g id="plate"><path fill="#554b38" d="M0 0h32v32H0z"/><path fill="#c8ae80" d="M1 1h30v30H1z"/><path fill="#e2cf9e" d="M1 1h30v2H1zm0 2h2v28H1z"/><path fill="#a78962" d="M2 28h29v3H2zm26-25h3v25h-3z"/><path fill="#93805f" d="M5 7h6v1H5zm13 15h7v1h-7z"/></g>
+    <g id="wall"><path fill="#61513b" d="M0 0h32v32H0z"/><path fill="#a18959" d="M1 3h30v26H1z"/><path fill="#cea971" d="M1 3h30v3H1zm0 19h30v3H1z"/><path fill="#827048" d="M5 7h2v15H5zm20 0h2v15h-2z"/></g>
+  </defs>
+  <g transform="translate(0 0)"><use href="#plate"/></g>
+  <g transform="translate(32 0)"><use href="#plate"/><path fill="#a98b54" d="M11 9h10v2H11zm0 12h10v2H11zM8 13h2v6H8zm14 0h2v6h-2z"/></g>
+  <g transform="translate(64 0)"><use href="#wall"/></g>
+  <g transform="translate(96 0)"><use href="#wall"/><path fill="#fff2b3" d="M2 2h28v2H2zm0 26h28v2H2z"/></g>
+  <g transform="translate(0 32)"><path fill="#604b34" d="M7 25h19v4H7zM11 6h12v20H11z"/><path fill="#e4d3a2" d="M9 5h16v3H9zm3 3h9v17h-9zm-4 17h17v3H8z"/><path fill="#fbebbd" d="M13 9h3v16h-3z"/></g>
+  <g transform="translate(32 32)"><use href="#plate"/><path fill="#988052" d="M7 24h18v5H7zM12 5h8v19h-8z"/><path fill="#ead69d" d="M8 4h16v3H8zm5 3h5v17h-5z"/></g>
+  <g transform="translate(64 32)"><path fill="#25353c" d="M0 0h32v32H0z"/><path fill="#496269" d="M0 2h5v2H0zm8 1h11v2H8zm-3 9h9v2H5zm13 7h13v2H18zm-13 9h11v2H5z"/></g>
+  <g transform="translate(96 32)"><path fill="#facd67" opacity=".3" d="M13 2h6l7 25H6z"/><path fill="#fff0b1" opacity=".65" d="M15 2h2l3 25h-8z"/></g>
+  <g transform="translate(0 64)"><path fill="none" stroke="#f5db83" stroke-width="1" d="M8 3h16l5 5v16l-5 5H8l-5-5V8zm8 3 10 10-10 10L6 16zm-3 7h6v6h-6z"/></g>
+  <g transform="translate(32 64)"><path fill="#ebcf84" d="M4 8h1v4H4zm-1 1h3v1H3zM23 5h1v5h-1zm-2 2h5v1h-5zM12 20h1v5h-1zm-2 2h5v1h-5zM25 25h2v2h-2z"/></g>
+  <g transform="translate(64 64)"><path fill="#b09264" d="M6 19h4v-3h5v-4h2v4h5v3h4v4H6z"/><path fill="#f4df91" d="M10 18h4v2h-4zm8 0h4v2h-4zM15 12h2v10h-2z"/></g>
+  <g transform="translate(96 64)"><use href="#wall"/><path fill="#756649" d="M8 6h16v26H8z"/><path fill="#d3b873" d="M10 8h12v3H10zm0 7h12v2H10zm0 7h12v2H10z"/></g>
+</svg>

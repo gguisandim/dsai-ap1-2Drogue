@@ -43,6 +43,49 @@ export class BootScene extends Phaser.Scene {
       frameWidth: 32,
       frameHeight: 32,
     });
+    this.load.spritesheet('vestibule_cathedral', new URL('../assets/vestibule/cathedral.svg', import.meta.url).href, {
+      frameWidth: 32,
+      frameHeight: 32,
+    });
+    this.load.spritesheet('nave_marble', new URL('../assets/nave/marble.svg', import.meta.url).href, {
+      frameWidth: 32,
+      frameHeight: 32,
+    });
+    this.load.spritesheet('vigrid_streets', new URL('../assets/vigrid/streets.svg', import.meta.url).href, {
+      frameWidth: 32,
+      frameHeight: 32,
+    });
+    this.load.spritesheet('colosseum_sandstone', new URL('../assets/colosseum/sandstone.svg', import.meta.url).href, {
+      frameWidth: 32,
+      frameHeight: 32,
+    });
+    this.load.spritesheet('clocktower_brass', new URL('../assets/clocktower/brass.svg', import.meta.url).href, {
+      frameWidth: 32,
+      frameHeight: 32,
+    });
+    this.load.spritesheet('inferno_obsidian', new URL('../assets/inferno/obsidian.svg', import.meta.url).href, {
+      frameWidth: 32,
+      frameHeight: 32,
+    });
+    this.load.spritesheet('crypt_stone', new URL('../assets/crypt/crypt_stone.svg', import.meta.url).href, {
+      frameWidth: 32,
+      frameHeight: 32,
+    });
+    this.load.spritesheet('limbo_astral', new URL('../assets/limbo/astral.svg', import.meta.url).href, {
+      frameWidth: 32, frameHeight: 32,
+    });
+    this.load.spritesheet('ithavoll_celestial', new URL('../assets/ithavoll/celestial.svg', import.meta.url).href, {
+      frameWidth: 32, frameHeight: 32,
+    });
+    this.load.spritesheet('verse_atrium_stone', new URL('../assets/verse/atrium.svg', import.meta.url).href, {
+      frameWidth: 32, frameHeight: 32,
+    });
+    this.load.spritesheet('verse_gallery_stone', new URL('../assets/verse/gallery.svg', import.meta.url).href, {
+      frameWidth: 32, frameHeight: 32,
+    });
+    this.load.spritesheet('verse_sanctuary_stone', new URL('../assets/verse/sanctuary.svg', import.meta.url).href, {
+      frameWidth: 32, frameHeight: 32,
+    });
     if (!this.isStageSummaryCaptureRequested()) preloadStageSummaryAssets(this);
   }
 

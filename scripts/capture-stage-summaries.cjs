@@ -6,13 +6,30 @@ const path = require('node:path');
 const { spawn } = require('node:child_process');
 
 const REPO = path.resolve(__dirname, '..');
-const OUTPUT_DIR = path.join(REPO, 'src', 'assets', 'stage-summaries');
 const CLI_ARGS = process.argv.slice(2);
-const STAGE_FILTER = CLI_ARGS.includes('--stage')
-  ? CLI_ARGS[CLI_ARGS.indexOf('--stage') + 1]
-  : undefined;
-if (CLI_ARGS.includes('--stage') && !STAGE_FILTER) {
-  throw new Error('--stage requires a stage ID.');
+function argument(name) {
+  const index = CLI_ARGS.indexOf(name);
+  if (index === -1) return undefined;
+  const value = CLI_ARGS[index + 1];
+  if (!value || value.startsWith('--')) throw new Error(`${name} requires a value.`);
+  return value;
+}
+const STAGE_FILTER = argument('--stage');
+const OUTPUT = argument('--output-dir');
+const OUTPUT_DIR = OUTPUT ? path.resolve(REPO, OUTPUT) : path.join(REPO, 'src', 'assets', 'stage-summaries');
+const SAMPLES = Number(argument('--samples') ?? '1');
+const AMBIENT_LIMIT = argument('--ambient-limit');
+const ANIMATION_MS = argument('--animation-ms');
+const LEGACY = CLI_ARGS.includes('--legacy-presentation');
+if (!Number.isInteger(SAMPLES) || SAMPLES < 1 || SAMPLES > 12) throw new Error('--samples must be from 1 to 12.');
+if (AMBIENT_LIMIT !== undefined && (!Number.isInteger(Number(AMBIENT_LIMIT)) || Number(AMBIENT_LIMIT) < 1 || Number(AMBIENT_LIMIT) > 64)) {
+  throw new Error('--ambient-limit must be from 1 to 64.');
+}
+if (ANIMATION_MS !== undefined && (!Number.isInteger(Number(ANIMATION_MS)) || Number(ANIMATION_MS) < 0)) {
+  throw new Error('--animation-ms must be a non-negative integer.');
+}
+if ((LEGACY || AMBIENT_LIMIT !== undefined || ANIMATION_MS !== undefined) && !OUTPUT) {
+  throw new Error('Alternate presentations require --output-dir to preserve selector assets.');
 }
 
 require('ts-node').register({ project: path.join(REPO, 'tsconfig.cli.json') });
@@ -199,7 +216,8 @@ async function run() {
   if (!browserPath) {
     throw new Error('No local Chromium or Edge browser was found; set UMBRA_BROWSER to its executable.');
   }
-  const targets = captureTargets();
+  const summaries = captureTargets();
+  const targets = summaries.flatMap(target => Array.from({ length: SAMPLES }, () => target));
   const devPort = await freePort();
   const cdpPort = await freePort();
   const profileDir = path.join(os.tmpdir(), `umbra-stage-summary-${process.pid}`);
@@ -222,6 +240,7 @@ async function run() {
     fs.mkdirSync(profileDir, { recursive: true });
     browser = spawn(browserPath, [
       '--headless=new',
+      '--enable-precise-memory-info',
       `--remote-debugging-port=${cdpPort}`,
       '--remote-debugging-address=127.0.0.1',
       '--remote-allow-origins=*',
@@ -256,6 +275,10 @@ async function run() {
       if (target.presentationVariantId) {
         query.set('presentationVariant', target.presentationVariantId);
       }
+      if (SAMPLES > 1) query.set('stageSummaryProfile', '1');
+      if (LEGACY) query.set('stageSummaryLegacy', '1');
+      if (AMBIENT_LIMIT !== undefined) query.set('stageSummaryAmbientLimit', AMBIENT_LIMIT);
+      if (ANIMATION_MS !== undefined) query.set('stageSummaryAnimationMs', ANIMATION_MS);
       const url = `http://127.0.0.1:${devPort}/?${query.toString()}`;
       const page = await requestJson(`http://127.0.0.1:${cdpPort}/json/new?${encodeURIComponent(url)}`, {
         method: 'PUT',
@@ -318,17 +341,26 @@ async function run() {
         fs.writeFileSync(filePath, bytes);
         const validated = checkPng(filePath);
         const hash = require('node:crypto').createHash('sha256').update(validated).digest('hex');
-        hashes.set(hash, (hashes.get(hash) ?? 0) + 1);
+        const names = hashes.get(hash) ?? new Set();
+        names.add(target.fileName);
+        hashes.set(hash, names);
         const setupTime = Number.isFinite(state.renderSetupMs) ? ` setup=${state.renderSetupMs.toFixed(1)}ms` : '';
-        console.log(`${index + 1}/${targets.length} ${target.stageId} [${target.presentationVariantId ?? 'default'}] ${target.fileName} ${state.renderer}${setupTime}`);
+        const heap = Number.isFinite(state.rendererHeapBytes)
+          ? ` heap=${(state.rendererHeapBytes / 1024 ** 2).toFixed(2)}MiB`
+          : '';
+        console.log(`${index + 1}/${targets.length} ${target.stageId} [${target.presentationVariantId ?? 'default'}] ${target.fileName} ${state.renderer}${setupTime}${heap}`);
+        if (state.profile) console.log(`PROFILE ${JSON.stringify({
+          stageId: target.stageId, renderer: state.renderer, setupMs: state.renderSetupMs,
+          heapBytes: state.rendererHeapBytes, ...state.profile,
+        })}`);
       } finally {
         cdp.close();
         cdp = undefined;
         await fetch(`http://127.0.0.1:${cdpPort}/json/close/${page.id}`).catch(() => undefined);
       }
     }
-    const duplicates = [...hashes.entries()].filter(([, count]) => count > 1).length;
-    console.log(`Captured ${targets.length} stage/variant summaries; ${duplicates} duplicate PNG hash(es).`);
+    const duplicates = [...hashes.values()].filter(names => names.size > 1).length;
+    console.log(`Captured ${summaries.length} stage/variant summaries in ${targets.length} render(s); ${duplicates} duplicate PNG hash(es).`);
   } finally {
     cdp?.close();
     await Promise.all([stopChild(browser), stopChild(vite)]);

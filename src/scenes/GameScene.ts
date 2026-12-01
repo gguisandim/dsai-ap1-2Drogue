@@ -3,6 +3,8 @@
 // item pickups, Shop UI, Level Progression, and bullet projectile collisions.
 
 import Phaser from 'phaser';
+import { createPanelButton } from '../presentation/PanelButton';
+import { layoutStack } from '../presentation/PanelLayout';
 import { CombatProjectile, Player } from '../entities/Hero';
 import { Summon, SummonConfig } from '../entities/Summon';
 import { Enemy } from '../entities/Enemy';
@@ -46,6 +48,7 @@ import type {
 import {
   LEGACY_RESOLVED_NPC_SPRITE,
   LEGACY_RESOLVED_STAGE_PRESENTATION,
+  resolveLegacyVersePresentation,
   StageEncounterResolver,
 } from '../stages';
 import type {
@@ -514,7 +517,13 @@ export class GameScene extends Phaser.Scene {
       mana: this.player.magic,
       maximumMana: this.player.maxMagic,
     });
+    const pauseSpatialAudio = () => SoundManager.updateStageListener(this.player.x / 32 - 0.5, this.player.y / 32 - 0.5, true);
+    const resumeSpatialAudio = () => SoundManager.updateStageListener(this.player.x / 32 - 0.5, this.player.y / 32 - 0.5, false);
+    this.events.on(Phaser.Scenes.Events.PAUSE, pauseSpatialAudio);
+    this.events.on(Phaser.Scenes.Events.RESUME, resumeSpatialAudio);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      this.events.off(Phaser.Scenes.Events.PAUSE, pauseSpatialAudio);
+      this.events.off(Phaser.Scenes.Events.RESUME, resumeSpatialAudio);
       this.simulationBridge.dispose();
       this.combatBridge.dispose();
       SoundManager.stopStageAudio();
@@ -1131,7 +1140,8 @@ export class GameScene extends Phaser.Scene {
   private buildMapFromDefinition(level: LevelDefinition): void {
     const loaded = [this.modularLoadedStage, this.macroLoadedStage]
       .find(stage => stage?.level.id === level.id);
-    this.activeStagePresentation = loaded?.presentation ?? LEGACY_RESOLVED_STAGE_PRESENTATION;
+    this.activeStagePresentation = loaded?.presentation ?? resolveLegacyVersePresentation(level) ??
+      LEGACY_RESOLVED_STAGE_PRESENTATION;
     void SoundManager.applyStageAudio(this.activeStagePresentation.audio);
     const rendered = (this.stageMapRenderer ?? new StageMapRenderer()).render(
       this,
@@ -1139,6 +1149,7 @@ export class GameScene extends Phaser.Scene {
       this.activeStagePresentation,
       this.wallTiles,
       !this.campaignRouter,
+      () => this.player?.active ? this.player : undefined,
     );
     this.floorImages.push(...rendered.images);
     this.floorImages.push(...rendered.environmentObjects);
@@ -1253,7 +1264,8 @@ export class GameScene extends Phaser.Scene {
   }
 
   private createHUD(): void {
-    const hudBg = this.add.rectangle(640, 34, 1280, 68, 0x05020a, 0.85);
+    const { width } = this.cameras.main;
+    const hudBg = this.add.rectangle(width / 2, 34, width, 68, 0x05020a, 0.85);
     hudBg.setScrollFactor(0);
     hudBg.setDepth(950);
 
@@ -1271,11 +1283,12 @@ export class GameScene extends Phaser.Scene {
       fontStyle: 'bold'
     }).setScrollFactor(0).setDepth(960);
 
-    this.haloHudText = this.add.text(420, 15, "HALOS: 5000 ⏣", {
+    this.haloHudText = this.add.text(405, 15, "HALOS: 5000 ⏣", {
       fontFamily: 'Courier, monospace',
       fontSize: '18px',
       color: '#ffd700',
-      fontStyle: 'bold'
+      fontStyle: 'bold',
+      wordWrap: { width: 180, useAdvancedWrap: true },
     }).setScrollFactor(0).setDepth(960);
 
     this.progressionHudText = this.add.text(20, 50, 'NÍVEL 1  XP 0/0', {
@@ -1290,14 +1303,15 @@ export class GameScene extends Phaser.Scene {
       fontSize: '12px',
       color: '#ffffff',
       lineSpacing: -1,
-      wordWrap: { width: 285, useAdvancedWrap: true },
+      wordWrap: { width: 235, useAdvancedWrap: true },
     }).setScrollFactor(0).setDepth(960);
 
-    this.comboHudText = this.add.text(920, 10, "ESPECIAL: -", {
+    this.comboHudText = this.add.text(870, 10, "ESPECIAL: -", {
       fontFamily: 'Courier, monospace',
       fontSize: '13px',
       color: '#ffcc00',
-      fontStyle: 'bold'
+      fontStyle: 'bold',
+      wordWrap: { width: 220, useAdvancedWrap: true },
     }).setScrollFactor(0).setDepth(960);
 
     const shopBtn = this.add.text(1165, 15, "[ LOJA (B) ]", {
@@ -1315,7 +1329,9 @@ export class GameScene extends Phaser.Scene {
       color: '#ffd700',
       fontStyle: 'bold',
       stroke: '#000000',
-      strokeThickness: 6
+      strokeThickness: 6,
+      align: 'center',
+      wordWrap: { width: 960, useAdvancedWrap: true },
     }).setOrigin(0.5).setScrollFactor(0).setDepth(970).setAlpha(0);
 
     // Level Cleared Banner
@@ -1325,18 +1341,24 @@ export class GameScene extends Phaser.Scene {
       color: '#00ffcc',
       fontStyle: 'bold',
       backgroundColor: '#110522',
-      padding: { x: 20, y: 10 }
+      padding: { x: 20, y: 10 },
+      align: 'center',
+      wordWrap: { width: 900, useAdvancedWrap: true },
     }).setOrigin(0.5).setScrollFactor(0).setDepth(970).setVisible(false);
 
     // Objective tracker (what to do next)
-    this.objectiveText = this.add.text(640, 62, '', {
+    this.objectiveText = this.add.text(640, 74, '', {
       fontFamily: 'Courier, monospace',
-      fontSize: '16px',
+      fontSize: '14px',
       color: '#f6d77a',
       fontStyle: 'bold',
       stroke: '#000000',
       strokeThickness: 3,
-    }).setOrigin(0.5).setScrollFactor(0).setDepth(960);
+      align: 'center',
+      wordWrap: { width: 960, useAdvancedWrap: true },
+      backgroundColor: '#06120f',
+      padding: { x: 10, y: 5 },
+    }).setOrigin(0.5, 0).setScrollFactor(0).setDepth(960);
 
     // Interaction prompt for the nearest POI (generic; no per-stage text).
     this.interactionPromptText = this.add.text(640, 700, '', {
@@ -1819,6 +1841,9 @@ export class GameScene extends Phaser.Scene {
   }
 
   public override update(time: number, delta: number): void {
+    if (this.activeStagePresentation?.audio?.emitters && this.player?.active) {
+      SoundManager.updateStageListener(this.player.x / 32 - 0.5, this.player.y / 32 - 0.5, this.physics.world.isPaused);
+    }
     // Early returns for menus, death and transitions must also hide the charge UI.
     this.arrowChargeBar.setVisible(false);
     this.comboManager.update();
@@ -2114,34 +2139,61 @@ export class GameScene extends Phaser.Scene {
     this.player.combatInputEnabled = false;
     this.physics.world.pause();
     this.simulationBridge.setPaused(true);
-    const bg = this.add.rectangle(640, 390, 680, 330, 0x100b18, 0.96)
+    const { width, height } = this.cameras.main;
+    const panelWidth = Math.min(760, width - 48);
+    const bodyWidth = panelWidth - 56;
+    const panel = this.add.container(width / 2, height / 2).setScrollFactor(0).setDepth(990);
+    const bg = this.add.rectangle(width / 2, height / 2, panelWidth, 1, 0x100b18, 0.96)
       .setStrokeStyle(4, this.player.heroClass.accentColor)
       .setScrollFactor(0)
-      .setDepth(990);
-    const panel = this.add.container(640, 390).setScrollFactor(0).setDepth(991);
-    const title = this.add.text(0, -135, `${this.player.heroClass.name} — ${this.player.heroClass.title}`, {
+      .setDepth(989);
+    const title = this.add.text(0, 0, `${this.player.heroClass.name} — ${this.player.heroClass.title}`, {
       fontFamily: 'Courier New, monospace', fontSize: '28px', color: '#f6d77a', fontStyle: 'bold',
-    }).setOrigin(0.5);
-    const classInfo = this.add.text(0, -92,
+      align: 'center', wordWrap: { width: bodyWidth, useAdvancedWrap: true },
+    }).setOrigin(0.5, 0);
+    const classInfo = this.add.text(0, 0,
       `${this.player.heroClass.weaponName}\nDIREITO: ${this.player.heroClass.specialName} - ${this.player.heroClass.specialDescription}`, {
       fontFamily: 'Courier New, monospace', fontSize: '14px', color: '#cbb8d4', align: 'center',
-      wordWrap: { width: 610 },
-    }).setOrigin(0.5);
-    const commands = this.add.text(0, 15,
+      wordWrap: { width: bodyWidth, useAdvancedWrap: true },
+    }).setOrigin(0.5, 0);
+    const commands = this.add.text(0, 0,
       'WASD / SETAS   MOVER\nMOUSE           MIRAR\nBOTÃO ESQUERDO  ATACAR / SEGURAR\nBOTÃO DIREITO   ULTIMATE\nJ               ATACAR   •   K ULTIMATE\nESPAÇO          ESQUIVAR E ATRAVESSAR INIMIGOS\nCONDUTOR        SEGURE PARA DISPARAR ATÉ A MANA ACABAR\nLÂMINA          SEGURE PARA AUMENTAR O ALCANCE DO ARREMESSO\nB               LOJA   •   ESC MENU', {
-      fontFamily: 'Courier New, monospace', fontSize: '18px', color: '#ffffff', lineSpacing: 8, align: 'left',
-    }).setOrigin(0.5);
-    const hint = this.add.text(0, 140, 'CLIQUE PARA COMEÇAR', {
-      fontFamily: 'Courier New, monospace', fontSize: '13px', color: '#a990b6',
-    }).setOrigin(0.5);
-    panel.add([title, classInfo, commands, hint]);
-    bg.setInteractive({ useHandCursor: true }).once('pointerdown', () => {
-      bg.destroy();
-      panel.destroy(true);
-      this.controlsGuideOpen = false;
-      this.player.combatInputEnabled = true;
-      this.physics.world.resume();
-      this.simulationBridge.setPaused(false);
-    });
+      fontFamily: 'Courier New, monospace', fontSize: '18px', color: '#ffffff', lineSpacing: 7, align: 'left',
+      wordWrap: { width: bodyWidth, useAdvancedWrap: true },
+    }).setOrigin(0.5, 0);
+    const blocks = [title, classInfo, commands];
+    const buttonHeight = 48;
+    const layout = layoutStack([...blocks.map(block => block.height), buttonHeight], 24, 15);
+    bg.setSize(panelWidth, layout.height);
+    blocks.forEach((block, index) => block.setY(layout.tops[index] - layout.height / 2));
+    const startGuide = () => {
+      if (!this.controlsGuideOpen || panel.getData('starting')) return;
+      panel.setData('starting', true);
+      this.tweens.add({
+        targets: [panel, bg],
+        alpha: 0,
+        duration: 120,
+        onComplete: () => {
+          bg.destroy();
+          panel.destroy(true);
+          this.controlsGuideOpen = false;
+          this.player.combatInputEnabled = true;
+          this.physics.world.resume();
+          this.simulationBridge.setPaused(false);
+        },
+      });
+    };
+    const start = createPanelButton(
+      this,
+      0,
+      layout.tops[3] - layout.height / 2 + buttonHeight / 2,
+      220,
+      buttonHeight,
+      'COMEÇAR',
+      startGuide,
+      true,
+    );
+    panel.add([...blocks, start.background, start.text]);
+    bg.setInteractive({ useHandCursor: true }).once('pointerdown', startGuide);
   }
 }

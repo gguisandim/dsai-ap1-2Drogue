@@ -44,6 +44,7 @@ describe('stage selection presentation', () => {
   it('maps every loadable catalog stage and declared presentation variant', () => {
     const service = new GameSessionService();
     const entries = service.catalog?.list().filter(entry => entry.loadability === 'loadable') ?? [];
+    expect(entries).toHaveLength(19);
     expect(Object.keys(STAGE_SUMMARY_CATALOG).sort())
       .toEqual(entries.map(entry => entry.stageId).sort());
 
@@ -53,14 +54,20 @@ describe('stage selection presentation', () => {
       const declaredVariants = Object.keys(module?.manifest.presentationVariants ?? {}).sort();
       expect([...STAGE_SUMMARY_CATALOG[entry.stageId]].sort()).toEqual(declaredVariants);
       expect(resolveStageSummaryAsset(entry.stageId)).toBeDefined();
+      expect({ stageId: entry.stageId, ok: service.startIndividualStage(entry.stageId).ok })
+        .toEqual({ stageId: entry.stageId, ok: true });
       declaredVariants.forEach(variantId => {
         expect(resolveStageSummaryAsset(entry.stageId, variantId)).toBeDefined();
+        expect({ variantId, ok: service.startIndividualStage(entry.stageId, { presentationVariantId: variantId }).ok })
+          .toEqual({ variantId, ok: true });
       });
     });
   });
 
   it('stores a valid 460 by 250 PNG capture for every mapped presentation', () => {
     const assets = listStageSummaryAssets();
+    expect(assets).toHaveLength(27);
+    expect(assets.filter(item => item.presentationVariantId !== undefined)).toHaveLength(8);
     const fileNames = assets.map(item => item.asset.fileName);
     expect(new Set(fileNames).size).toBe(fileNames.length);
     const defaultHashes = assets
