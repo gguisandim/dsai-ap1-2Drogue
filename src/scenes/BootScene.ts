@@ -66,6 +66,9 @@ export class BootScene extends Phaser.Scene {
       frameWidth: 32,
       frameHeight: 32,
     });
+    this.load.spritesheet('limbo_astral', new URL('../assets/limbo/astral.svg', import.meta.url).href, {
+      frameWidth: 32, frameHeight: 32,
+    });
     if (!this.isStageSummaryCaptureRequested()) preloadStageSummaryAssets(this);
   }
 

@@ -8,13 +8,25 @@
 - Esforço: `desconhecido`
 - SPEC: `SPEC/2026-11-30-etapa-9-28-limbo.md`
 - Commit: `pendente`
-- Execução: `pendente`
+- Execução: `9 testes dirigidos, 1.263 testes em 110 suítes, build, gates, validação Pages, git diff --check, auditoria de segredos e seis amostras WebGL`
 
 ## Arquivos modificados
 
 - `SPEC/2026-11-30-etapa-9-28-limbo.md`
 - `SPEC/README.md`
 - `prompts/95-etapa-9-28-limbo.md`
+- `docs/diario-de-desenvolvimento.md`
+- `docs/modernizacao-catalogo.md`
+- `docs/evidence/etapa-9-28/antes.png`
+- `src/assets/limbo/astral.svg`
+- `src/assets/stage-summaries/level-09-limbo--default.png`
+- `src/data/LevelData.ts`
+- `src/data/LimboEnvironment.ts`
+- `src/devtools/stage-summary-capture/StageSummaryCaptureScene.ts`
+- `src/scenes/BootScene.ts`
+- `src/stages/compatibility/LegacyStageAdapter.ts`
+- `src/stages/compatibility/LimboPresentation.ts`
+- `src/tests/limboEnvironment.test.ts`
 
 
 ## Prompt efetivamente recebido

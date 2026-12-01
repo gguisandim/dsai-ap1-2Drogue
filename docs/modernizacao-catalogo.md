@@ -33,7 +33,7 @@ contém 27 capturas, incluindo oito variantes. A ordenação real é por
 - [x] 9.25 Torre do Relógio, mecanismos ambientais sincronizados. Implementação validada.
 - [x] 9.26 Inferno, lava, atmosfera e qualidade. Implementação validada.
 - [x] 9.27 Cripta das Bruxas, narrativa ambiental. Implementação validada.
-- [ ] 9.28 Limbo
+- [x] 9.28 Limbo. Implementação validada.
 - [ ] 9.29 Ithavoll
 - [ ] 9.30 Átrio dos Ecos
 - [ ] 9.31 Galeria Sombria
@@ -82,6 +82,24 @@ em 104 suítes. A contagem usa fontes TS/JS em `src` e `scripts`; testes em
 - 20 testes dirigidos e 1.262 testes em 109 suítes. Build, gates e
   validação do Pages aprovados. A prévia anterior foi preservada em
   [previa-opencode.png](evidence/etapa-9-27/previa-opencode.png).
+- Publicada na main e no Pages como `4f05cd1`, com
+  [execução 46543409546](https://github.com/gguisandim/dsai-ap1-2Drogue/actions/runs/46543409546).
+
+### 9.28 Travessia do Limbo
+
+- [SPEC](../SPEC/2026-11-30-etapa-9-28-limbo.md) ·
+  [Antes](evidence/etapa-9-28/antes.png) ·
+  [Depois](../src/assets/stage-summaries/level-09-limbo--default.png).
+- O atlas distingue as plataformas e o vazio. Seis balizas de beira
+  são distribuídas com espaçamento e reservas. Portais, relógios e
+  detritos reutilizam o controlador de animações.
+- Três amostras WebGL por configuração. Montagem mediana 23,7 → 48,0 ms,
+  heap JS 46,08 → 45,77 MiB e frame mediano 16,7 ms em ambas.
+  FPS médio mediano de 60 nas duas apresentações. Pior FPS instantâneo
+  de 58,8 → 58,5. A configuração final montou 1.051 objetos,
+  25 de 29 efeitos ativos e três grupos de animação. Sem medição em combate.
+- 9 testes dirigidos e 1.263 testes em 110 suítes. Build, gates, validação
+  do Pages, auditoria de segredos e whitespace aprovados.
 
 ### 9.26 Inferno, lava e atmosfera
 

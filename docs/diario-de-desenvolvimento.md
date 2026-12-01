@@ -1,5 +1,13 @@
 # Diário de desenvolvimento
 
+## 2026-11-30 — Etapa 9.28, Travessia do Limbo
+
+- Mármore lascado e balizas ciano marcam as pontes. O vazio ganhou textura
+  própria. A evolução do relógio ambiental anima relógios, detritos e
+  portais e mantém a leitura dos perigos. Os adversários seguem o registro
+  legado. O [relatório consolidado](modernizacao-catalogo.md) registra as
+  capturas e as amostras.
+
 ## 2026-11-30 — Retomada da Etapa 9.27, Cripta das Bruxas
 
 - O OpenCode deixou a SPEC, o ajuste de viewport e a implementação local

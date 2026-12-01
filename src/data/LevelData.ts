@@ -7,6 +7,7 @@ import { composeColosseumDecorations } from './ColosseumEnvironment';
 import { composeClocktowerDecorations } from './ClocktowerEnvironment';
 import { composeInfernoDecorations } from './InfernoEnvironment';
 import { composeCryptDecorations } from './CryptEnvironment';
+import { composeLimboDecorations } from './LimboEnvironment';
 // Hand-crafted level definitions for the Bayonetta-inspired roguelike.
 // Each level has a tile map (40 wide × 25 tall), enemy placements, item placements,
 // decorations, and metadata.
@@ -891,7 +892,7 @@ export const LEVEL_08_PARADISO: LevelDefinition = createVeiledGardensLevelDefini
 // ═══════════════════════════════════════════════════════════════════
 // LEVEL 9 — LIMBO CROSSING
 // ═══════════════════════════════════════════════════════════════════
-export const LEVEL_09_LIMBO: LevelDefinition = {
+const legacyLimbo: LevelDefinition = {
   id: 'level_09_limbo',
   name: 'Limbo Crossing',
   description: 'The space between realms. Reality fractures and warps. Nothing is what it seems in this distorted void.',
@@ -988,6 +989,11 @@ export const LEVEL_09_LIMBO: LevelDefinition = {
   ],
   parTime: 360,
   difficulty: 9,
+};
+
+export const LEVEL_09_LIMBO: LevelDefinition = {
+  ...legacyLimbo,
+  decorations: composeLimboDecorations(legacyLimbo),
 };
 
 // ═══════════════════════════════════════════════════════════════════
